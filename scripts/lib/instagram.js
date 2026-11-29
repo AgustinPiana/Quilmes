@@ -58,3 +58,11 @@ export async function publicarHistoria(url) {
   const { id } = await ig(`/${usuario()}/media`, { method: 'POST', body: { image_url: url, media_type: 'STORIES' } });
   return publicarContenedor(id);
 }
+
+/** Prueba las credenciales sin publicar: devuelve la cuenta y cuántas publicaciones le quedan hoy (Meta permite 50 por día). */
+export async function verificar() {
+  const cuenta = await ig(`/${usuario()}?fields=id,username`);
+  let cupo = null;
+  try { cupo = (await ig(`/${usuario()}/content_publishing_limit?fields=quota_usage,config`)).data?.[0] || null; } catch { /* no todas las cuentas lo informan */ }
+  return { host: HOST(), ...cuenta, cupo };
+}

@@ -2,6 +2,7 @@
 //
 //   node scripts/hoy.js generar  [AAAA-MM-DD]   arma las placas en public/hoy/<fecha>/ (con Playwright)
 //   node scripts/hoy.js publicar [AAAA-MM-DD]   las publica (necesita IG_USER_ID e IG_ACCESS_TOKEN)
+//   node scripts/hoy.js verificar               prueba las credenciales sin publicar nada
 //
 // Las imágenes se publican desde su URL pública en GitHub (raw.githubusercontent.com), así que entre
 // "generar" y "publicar" la tarea de GitHub sube las placas al repo.
@@ -11,7 +12,7 @@ import path from 'node:path';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { partidosDelDia, textoPublicacion } from '../public/hoy-datos.js';
-import { hayCredenciales, publicarPosteo, publicarHistoria } from './lib/instagram.js';
+import { hayCredenciales, publicarPosteo, publicarHistoria, verificar } from './lib/instagram.js';
 
 const RAIZ = fileURLToPath(new URL('../public/', import.meta.url));
 const REGISTRO = path.join(RAIZ, 'hoy', 'publicado.json');
@@ -109,4 +110,11 @@ async function publicar() {
 
 if (modo === 'generar') await generar();
 else if (modo === 'publicar') await publicar();
-else { console.error('Uso: node scripts/hoy.js generar|publicar [AAAA-MM-DD]'); process.exit(2); }
+else if (modo === 'verificar') {
+  if (!hayCredenciales()) { console.error('Faltan los secretos IG_USER_ID / IG_ACCESS_TOKEN en GitHub.'); process.exit(1); }
+  try {
+    const v = await verificar();
+    console.log(`✔ Credenciales OK: cuenta @${v.username} (id ${v.id}), servidor ${v.host}${v.cupo ? `, publicaciones usadas hoy: ${v.cupo.quota_usage}` : ''}`);
+  } catch (e) { console.error(`✘ Instagram rechazó las credenciales: ${e.message}`); process.exit(1); }
+}
+else { console.error('Uso: node scripts/hoy.js generar|publicar|verificar [AAAA-MM-DD]'); process.exit(2); }

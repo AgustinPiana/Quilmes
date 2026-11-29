@@ -11,6 +11,10 @@ on:
       fecha:
         description: 'Fecha a publicar (AAAA-MM-DD). Vacío = hoy.'
         required: false
+      solo_verificar:
+        description: 'Solo probar la conexión con Instagram (no publica nada)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,22 +31,38 @@ jobs:
     env:
       FECHA: ${{ github.event.inputs.fecha }}
     steps:
+      - if: ${{ github.event.inputs.solo_verificar == 'true' }}
+        uses: actions/checkout@v4
+      - name: Probar la conexión con Instagram (sin publicar)
+        if: ${{ github.event.inputs.solo_verificar == 'true' }}
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_HOST: ${{ secrets.IG_API_HOST }}
+        run: node scripts/hoy.js verificar
+
       - uses: actions/checkout@v4
+        if: ${{ github.event.inputs.solo_verificar != 'true' }}
 
       - uses: actions/setup-node@v4
+        if: ${{ github.event.inputs.solo_verificar != 'true' }}
         with:
           node-version: 22
           cache: npm
 
       - run: npm ci
+        if: ${{ github.event.inputs.solo_verificar != 'true' }}
 
       - name: Instalar navegador para las placas
+        if: ${{ github.event.inputs.solo_verificar != 'true' }}
         run: npx playwright install --with-deps chromium
 
       - name: Armar las placas del día
+        if: ${{ github.event.inputs.solo_verificar != 'true' }}
         run: node scripts/hoy.js generar $FECHA
 
       - name: Subir las placas al repo
+        if: ${{ github.event.inputs.solo_verificar != 'true' }}
         run: |
           if [ -z "$(git status --porcelain -- public/hoy)" ]; then echo "Sin placas nuevas."; exit 0; fi
           git config user.name "github-actions[bot]"
@@ -53,6 +73,7 @@ jobs:
           git push
 
       - name: Publicar en Instagram
+        if: ${{ github.event.inputs.solo_verificar != 'true' }}
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -60,7 +81,7 @@ jobs:
         run: PLACAS_REF=$(git rev-parse HEAD) node scripts/hoy.js publicar $FECHA
 
       - name: Guardar el registro de lo publicado
-        if: always()
+        if: ${{ github.event.inputs.solo_verificar != 'true' && always() }}
         run: |
           if [ -z "$(git status --porcelain -- public/hoy)" ]; then exit 0; fi
           git config user.name "github-actions[bot]"
