@@ -102,3 +102,19 @@ export async function verificar() {
 
 /** Pista para diagnosticar sin mostrar el secreto: cómo empieza el token y cuánto mide. */
 export const pistaToken = () => `token "${token().slice(0, 4)}…" de ${token().length} caracteres, servidor ${HOST()}`;
+
+/** Qué ve el token: quién es, qué permisos tiene y a qué páginas / cuentas de Instagram accede. Sin datos secretos. */
+export async function diagnostico() {
+  const intentar = async (p) => { try { return await ig(p); } catch (e) { return { error: e.message.replace(/^Instagram ([^)]*) /, '') }; } };
+  const yo = await intentar('/me?fields=id,name');
+  const permisos = await intentar('/me/permissions');
+  const paginas = await intentar('/me/accounts?fields=name,instagram_business_account{id,username}');
+  const otorgados = (permisos.data || []).filter((p) => p.status === 'granted').map((p) => p.permission);
+  return {
+    quien: yo.error ? `(no se pudo leer: ${yo.error})` : `${yo.name || 'sin nombre'} (id ${yo.id})`,
+    permisos: permisos.error ? `(no se pudo leer: ${permisos.error})` : otorgados.join(', ') || '(ninguno)',
+    faltan: ['instagram_basic', 'instagram_content_publish'].filter((p) => !permisos.error && !otorgados.includes(p)),
+    paginas: paginas.error ? `(no se pudo leer: ${paginas.error})`
+      : (paginas.data || []).map((p) => `${p.name}${p.instagram_business_account ? ` → Instagram @${p.instagram_business_account.username} (id ${p.instagram_business_account.id})` : ' → sin Instagram vinculado'}`).join('; ') || '(ninguna)',
+  };
+}

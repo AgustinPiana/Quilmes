@@ -12,7 +12,7 @@ import path from 'node:path';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { partidosDelDia, textoPublicacion } from '../public/hoy-datos.js';
-import { hayCredenciales, publicarPosteo, publicarHistoria, verificar, pistaToken } from './lib/instagram.js';
+import { hayCredenciales, publicarPosteo, publicarHistoria, verificar, pistaToken, diagnostico } from './lib/instagram.js';
 
 const RAIZ = fileURLToPath(new URL('../public/', import.meta.url));
 const REGISTRO = path.join(RAIZ, 'hoy', 'publicado.json');
@@ -116,6 +116,16 @@ else if (modo === 'verificar') {
     const v = await verificar();
     console.log(`✔ Credenciales OK: cuenta @${v.username} (id ${v.id}), servidor ${v.host}${v.cupo ? `, publicaciones usadas hoy: ${v.cupo.quota_usage}` : ''}`);
     if (v.distinto) console.log(`  Nota: IG_USER_ID no era el de la cuenta; usé la cuenta ${v.origen}. Podés cambiar el secreto IG_USER_ID por ${v.id} (no es obligatorio: el bot la encuentra solo).`);
-  } catch (e) { console.error(`✘ Instagram rechazó las credenciales (${pistaToken()}): ${e.message}`); process.exit(1); }
+  } catch (e) {
+    console.error(`✘ Instagram rechazó las credenciales (${pistaToken()}): ${e.message}`);
+    const d = await diagnostico();
+    console.error('
+Diagnóstico del token:');
+    console.error(`  Usuario:  ${d.quien}`);
+    console.error(`  Permisos: ${d.permisos}`);
+    if (d.faltan.length) console.error(`  FALTAN:   ${d.faltan.join(', ')} → volvé a generar el token tildando esos permisos`);
+    console.error(`  Páginas:  ${d.paginas}`);
+    process.exit(1);
+  }
 }
 else { console.error('Uso: node scripts/hoy.js generar|publicar|verificar [AAAA-MM-DD]'); process.exit(2); }
