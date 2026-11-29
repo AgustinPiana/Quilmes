@@ -1,0 +1,71 @@
+name: Hoy juega Quilmes
+
+on:
+  schedule:
+    # 09:07 y 09:37 de Argentina (12:07 y 12:37 UTC). Lo principal lo dispara cron-job.org a las 09:00;
+    # estas son de respaldo. El registro de publicado evita publicar dos veces.
+    - cron: '7 12 * * *'
+    - cron: '37 12 * * *'
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha a publicar (AAAA-MM-DD). Vacío = hoy.'
+        required: false
+
+permissions:
+  contents: write
+
+# Misma cola que "Actualizar datos": nunca suben cambios al mismo tiempo
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  hoy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FECHA: ${{ github.event.inputs.fecha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Instalar navegador para las placas
+        run: npx playwright install --with-deps chromium
+
+      - name: Armar las placas del día
+        run: node scripts/hoy.js generar $FECHA
+
+      - name: Subir las placas al repo
+        run: |
+          if [ -z "$(git status --porcelain -- public/hoy)" ]; then echo "Sin placas nuevas."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/hoy
+          git commit -m "Placas Hoy juega Quilmes $(TZ=America/Argentina/Buenos_Aires date '+%d/%m')"
+          git pull --rebase
+          git push
+
+      - name: Publicar en Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_HOST: ${{ secrets.IG_API_HOST }}
+        run: PLACAS_REF=$(git rev-parse HEAD) node scripts/hoy.js publicar $FECHA
+
+      - name: Guardar el registro de lo publicado
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain -- public/hoy)" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/hoy
+          git commit -m "Hoy juega Quilmes: publicado $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
+          git pull --rebase
+          git push

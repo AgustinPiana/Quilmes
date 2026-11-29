@@ -71,3 +71,18 @@ Todo lo que cambia año a año está en `config.json`:
 
 - Fútbol femenino e inferiores: AFA no los publica en formato de datos (solo noticias y PDF).
 - Playoffs de hockey: son torneos aparte en AHBA; se agregan sumando su código en `config.json`.
+
+## Bot "Hoy juega Quilmes" (Instagram)
+
+Todos los días a las 09:00 arma **una placa por partido** de ese día (cualquier deporte) y la publica en Instagram
+como **historia** (1080×1920) y en un **posteo** del feed (1080×1350; si hay varios partidos, un carrusel).
+Si ese día no juega Quilmes, no publica nada.
+
+- Placa: `public/placa.html` (se puede ver en el navegador: `/placa.html?fecha=2026-11-29`).
+- Bot: `scripts/hoy.js` (`generar` arma las imágenes con Playwright, `publicar` las sube con la API gratuita de Meta).
+- Tarea: `.github/workflows/hoy-juega.yml`. Las placas quedan en `public/hoy/<fecha>/` y lo publicado en `public/hoy/publicado.json`
+  (nunca publica dos veces lo mismo).
+- Sin credenciales funciona en **modo prueba**: arma y guarda las placas, pero no publica.
+
+Para publicar, en GitHub → *Settings → Secrets and variables → Actions* cargar:
+`IG_USER_ID`, `IG_ACCESS_TOKEN` y, si el token es de "Instagram login", `IG_API_HOST=graph.instagram.com`.

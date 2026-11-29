@@ -1,0 +1,76 @@
+/* Placa "Hoy juega Quilmes": tipografía grande y líneas, sin cajas. */
+@font-face {
+  font-family: Archivo;
+  src: url(fonts/archivo-variable.woff2) format('woff2-variations'), url(fonts/archivo-variable.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+}
+:root { --azul: #232f5f; --hondo: #182250; --blanco: #ffffff; --tenue: #a6b0d6; --linea: rgba(255, 255, 255, .22); }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0b1030; }
+body { font-family: Archivo, system-ui, sans-serif; color: var(--blanco); }
+#placas { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+.solo #placas { padding: 0; gap: 0; }
+
+.placa {
+  position: relative;
+  width: 1080px; height: 1920px;
+  background: var(--azul);
+  padding: 110px 96px 90px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.placa.feed { height: 1350px; padding: 80px 88px 70px; }
+/* Vista previa: placas en chico */
+body:not(.solo) .placa { zoom: .4; }
+
+/* Escudo grande de fondo, apenas visible */
+.placa .fondo { position: absolute; right: -170px; bottom: 150px; width: 820px; opacity: .07; }
+.placa.feed .fondo { width: 640px; right: -140px; bottom: 60px; }
+
+/* Encabezado: HOY JUEGA / QUILMES */
+.cab { display: grid; gap: 6px; padding-bottom: 46px; border-bottom: 3px solid var(--blanco); }
+.cab small { font: 700 40px/1 Archivo; font-stretch: 125%; letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); }
+.cab strong { font: 900 150px/.84 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.045em; }
+.feed .cab { padding-bottom: 34px; }
+.feed .cab small { font-size: 32px; }
+.feed .cab strong { font-size: 136px; }
+.cab strong { white-space: nowrap; }
+
+/* Deporte y categoría */
+.dep { display: flex; align-items: center; gap: 22px; margin-top: 48px; }
+.dep svg { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.dep b { font: 900 64px/1 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; }
+.dep span { font: 600 34px/1.2 Archivo; letter-spacing: .06em; text-transform: uppercase; color: var(--tenue); }
+.dep div { display: grid; gap: 10px; }
+.feed .dep { margin-top: 34px; }
+.feed .dep b { font-size: 52px; }
+.feed .dep span { font-size: 28px; }
+
+/* El cruce */
+.cruce { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 26px; container-type: inline-size; }
+.cruce .eq { font: 900 min(150px, calc(100cqw / (var(--n, 7) * 1.02)))/.92 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.035em; }
+.cruce .eq.otro { color: var(--tenue); }
+.cruce .vs { display: flex; align-items: center; gap: 24px; font: 700 34px/1 Archivo; letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); }
+.cruce .vs::after { content: ''; flex: 1; height: 2px; background: var(--linea); }
+.cruce .vs .escudo { width: 64px; }
+.feed .cruce .eq { font-size: min(120px, calc(100cqw / (var(--n, 7) * 1.02))); }
+
+/* Hora, cancha y torneo */
+.datos { display: grid; grid-template-columns: auto 1fr; gap: 0 56px; align-items: end; padding-top: 42px; border-top: 3px solid var(--blanco); }
+.datos .hora { font: 800 230px/.8 Archivo; font-stretch: 62%; letter-spacing: -.02em; }
+.datos .hora small { display: block; margin-top: 18px; font: 700 30px/1 Archivo; font-stretch: 100%; letter-spacing: .24em; text-transform: uppercase; color: var(--tenue); }
+.datos ul { list-style: none; margin: 0; padding: 0 0 6px; display: grid; gap: 22px; }
+.datos li { display: grid; gap: 6px; font: 700 36px/1.2 Archivo; }
+.datos li span { font: 600 24px/1 Archivo; letter-spacing: .22em; text-transform: uppercase; color: var(--tenue); }
+.feed .datos { padding-top: 32px; }
+.feed .datos .hora { font-size: 170px; }
+.feed .datos li { font-size: 30px; }
+
+.pie { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 48px; font: 700 28px/1 Archivo; letter-spacing: .06em; color: var(--tenue); white-space: nowrap; }
+.pie span:last-child { text-transform: uppercase; letter-spacing: .16em; }
+.pie .escudo { width: 44px; }
+.feed .pie { margin-top: 32px; font-size: 24px; }
+
+.escudo { display: block; aspect-ratio: 612 / 694; }
+.vacio { color: #fff; font: 600 28px/1.4 Archivo; padding: 40px; }
