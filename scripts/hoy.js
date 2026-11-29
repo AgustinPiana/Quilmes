@@ -119,8 +119,7 @@ else if (modo === 'verificar') {
   } catch (e) {
     console.error(`✘ Instagram rechazó las credenciales (${pistaToken()}): ${e.message}`);
     const d = await diagnostico();
-    console.error('
-Diagnóstico del token:');
+    console.error('\nDiagnóstico del token:');
     console.error(`  Usuario:  ${d.quien}`);
     console.error(`  Permisos: ${d.permisos}`);
     if (d.faltan.length) console.error(`  FALTAN:   ${d.faltan.join(', ')} → volvé a generar el token tildando esos permisos`);
