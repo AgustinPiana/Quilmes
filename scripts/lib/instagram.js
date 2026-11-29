@@ -30,6 +30,30 @@ async function ig(path, { method = 'GET', body } = {}) {
   return data;
 }
 
+/**
+ * ID de la cuenta de Instagram a usar. Si IG_USER_ID no es una cuenta de Instagram (pasa seguido que se pegue
+ * el de la página de Facebook, la app o el usuario del sistema), la busca: la cuenta vinculada a esa página
+ * o, si no, la primera cuenta de Instagram a la que tiene acceso el token.
+ */
+let resuelta = null;
+export async function cuentaIG() {
+  if (resuelta) return resuelta;
+  const id = usuario();
+  const intentar = async (p) => { try { return await ig(p); } catch { return null; } };
+  let c = await intentar(`/${id}?fields=id,username`);
+  if (c?.username) return (resuelta = { id: c.id, username: c.username, origen: 'IG_USER_ID' });
+  if (HOST() === 'graph.facebook.com') {
+    c = await intentar(`/${id}?fields=name,instagram_business_account{id,username}`);
+    if (c?.instagram_business_account) return (resuelta = { ...c.instagram_business_account, origen: `vinculada a la página "${c.name}"` });
+    const paginas = (await intentar('/me/accounts?fields=name,instagram_business_account{id,username}'))?.data || [];
+    const p = paginas.find((x) => x.instagram_business_account);
+    if (p) return (resuelta = { ...p.instagram_business_account, origen: `vinculada a la página "${p.name}"` });
+  }
+  const meta = await intentar(`/${id}?metadata=1&fields=id`);
+  const tipo = meta?.metadata?.type ? ` (Meta dice que ese ID es de tipo "${meta.metadata.type}")` : '';
+  throw new Error(`IG_USER_ID no es una cuenta de Instagram${tipo} y no encontré ninguna cuenta de Instagram vinculada al token. Revisá que la cuenta esté asignada al usuario del sistema (Asignar activos → Cuentas de Instagram) o vinculada a una página.`);
+}
+
 /** Instagram procesa cada imagen antes de poder publicarla. */
 async function esperar(id) {
   for (let i = 0; i < 20; i++) {
@@ -43,14 +67,14 @@ async function esperar(id) {
 
 async function publicarContenedor(creationId) {
   await esperar(creationId);
-  const { id } = await ig(`/${usuario()}/media_publish`, { method: 'POST', body: { creation_id: creationId } });
+  const { id } = await ig(`/${(await cuentaIG()).id}/media_publish`, { method: 'POST', body: { creation_id: creationId } });
   return id;
 }
 
 /** Posteo en el feed: 1 imagen o carrusel (2 a 10). Las URLs tienen que ser JPEG públicos. */
 export async function publicarPosteo(urls, caption) {
   if (!urls.length || urls.length > 10) throw new Error('Un posteo lleva entre 1 y 10 imágenes');
-  const base = `/${usuario()}/media`;
+  const base = `/${(await cuentaIG()).id}/media`;
   if (urls.length === 1) {
     const { id } = await ig(base, { method: 'POST', body: { image_url: urls[0], caption } });
     return publicarContenedor(id);
@@ -64,16 +88,16 @@ export async function publicarPosteo(urls, caption) {
 
 /** Una historia por imagen (las historias no llevan texto: todo va en la placa). */
 export async function publicarHistoria(url) {
-  const { id } = await ig(`/${usuario()}/media`, { method: 'POST', body: { image_url: url, media_type: 'STORIES' } });
+  const { id } = await ig(`/${(await cuentaIG()).id}/media`, { method: 'POST', body: { image_url: url, media_type: 'STORIES' } });
   return publicarContenedor(id);
 }
 
 /** Prueba las credenciales sin publicar: devuelve la cuenta y cuántas publicaciones le quedan hoy (Meta permite 50 por día). */
 export async function verificar() {
-  const cuenta = await ig(`/${usuario()}?fields=id,username`);
+  const cuenta = await cuentaIG();
   let cupo = null;
-  try { cupo = (await ig(`/${usuario()}/content_publishing_limit?fields=quota_usage,config`)).data?.[0] || null; } catch { /* no todas las cuentas lo informan */ }
-  return { host: HOST(), ...cuenta, cupo };
+  try { cupo = (await ig(`/${cuenta.id}/content_publishing_limit?fields=quota_usage,config`)).data?.[0] || null; } catch { /* no todas las cuentas lo informan */ }
+  return { host: HOST(), ...cuenta, cupo, distinto: cuenta.id !== usuario() };
 }
 
 /** Pista para diagnosticar sin mostrar el secreto: cómo empieza el token y cuánto mide. */

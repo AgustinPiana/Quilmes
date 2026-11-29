@@ -115,6 +115,7 @@ else if (modo === 'verificar') {
   try {
     const v = await verificar();
     console.log(`✔ Credenciales OK: cuenta @${v.username} (id ${v.id}), servidor ${v.host}${v.cupo ? `, publicaciones usadas hoy: ${v.cupo.quota_usage}` : ''}`);
+    if (v.distinto) console.log(`  Nota: IG_USER_ID no era el de la cuenta; usé la cuenta ${v.origen}. Podés cambiar el secreto IG_USER_ID por ${v.id} (no es obligatorio: el bot la encuentra solo).`);
   } catch (e) { console.error(`✘ Instagram rechazó las credenciales (${pistaToken()}): ${e.message}`); process.exit(1); }
 }
 else { console.error('Uso: node scripts/hoy.js generar|publicar|verificar [AAAA-MM-DD]'); process.exit(2); }
