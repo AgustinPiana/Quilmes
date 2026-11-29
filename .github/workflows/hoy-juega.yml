@@ -2,8 +2,8 @@ name: Hoy juega Quilmes
 
 on:
   schedule:
-    # 09:07 y 09:37 de Argentina (12:07 y 12:37 UTC). Lo principal lo dispara cron-job.org a las 09:00;
-    # estas son de respaldo. El registro de publicado evita publicar dos veces.
+    # Respaldo: lo principal lo dispara la tarea "Actualizar datos" de las 09:00 (cron-job.org).
+    # El registro de publicado evita publicar dos veces.
     - cron: '7 12 * * *'
     - cron: '37 12 * * *'
   workflow_dispatch:
@@ -19,9 +19,10 @@ on:
 permissions:
   contents: write
 
-# Misma cola que "Actualizar datos": nunca suben cambios al mismo tiempo
+# Cola propia: si compartiera la de "Actualizar datos", una actualización nueva podría reemplazar al bot en espera.
+# Las dos tareas hacen git pull --rebase antes de subir, así que no se pisan.
 concurrency:
-  group: actualizar-datos
+  group: hoy-juega
   cancel-in-progress: false
 
 jobs:
