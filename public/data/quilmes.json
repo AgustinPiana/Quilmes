@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-29T20:52:18.318Z",
+  "generado": "2026-11-29T23:00:40.286Z",
   "secciones": [
     {
       "id": "futbol",
@@ -674,7 +674,7 @@
           "estado": "Finalizado"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -954,7 +954,7 @@
       },
       "partidos": [
         {
-          "fecha": "2026-07-13T14:00:00-03:00",
+          "fecha": "2026-07-13T12:00:00-03:00",
           "ronda": "Fecha 1",
           "local": "Quilmes",
           "visitante": "Central Córdoba",
@@ -965,7 +965,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-07-23T14:00:00-03:00",
+          "fecha": "2026-07-23T12:00:00-03:00",
           "ronda": "Fecha 2",
           "local": "Estudiantes de La Plata",
           "visitante": "Quilmes",
@@ -976,7 +976,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-08-05T14:00:00-03:00",
+          "fecha": "2026-08-05T12:00:00-03:00",
           "ronda": "Fecha 3",
           "local": "Quilmes",
           "visitante": "Colón",
@@ -987,7 +987,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-08-13T14:00:00-03:00",
+          "fecha": "2026-08-13T12:00:00-03:00",
           "ronda": "Fecha 4",
           "local": "Quilmes",
           "visitante": "Platense",
@@ -998,7 +998,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-08-19T14:00:00-03:00",
+          "fecha": "2026-08-19T12:00:00-03:00",
           "ronda": "Fecha 5",
           "local": "Atlético de Rafaela",
           "visitante": "Quilmes",
@@ -1009,7 +1009,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-08-26T14:00:00-03:00",
+          "fecha": "2026-08-26T12:00:00-03:00",
           "ronda": "Fecha 6",
           "local": "Quilmes",
           "visitante": "Independiente",
@@ -1020,7 +1020,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-09-03T18:00:00-03:00",
+          "fecha": "2026-09-03T16:00:00-03:00",
           "ronda": "Fecha 7",
           "local": "Boca Juniors",
           "visitante": "Quilmes",
@@ -1031,7 +1031,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-09-08T14:00:00-03:00",
+          "fecha": "2026-09-08T12:00:00-03:00",
           "ronda": "Fecha 8",
           "local": "Quilmes",
           "visitante": "Ferro Carril Oeste",
@@ -1042,7 +1042,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-09-16T14:00:00-03:00",
+          "fecha": "2026-09-16T12:00:00-03:00",
           "ronda": "Fecha 9",
           "local": "Huracán",
           "visitante": "Quilmes",
@@ -1053,7 +1053,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-09-23T14:00:00-03:00",
+          "fecha": "2026-09-23T12:00:00-03:00",
           "ronda": "Fecha 10",
           "local": "Aldosivi",
           "visitante": "Quilmes",
@@ -1064,7 +1064,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-09-30T14:00:00-03:00",
+          "fecha": "2026-09-30T12:00:00-03:00",
           "ronda": "Fecha 11",
           "local": "Quilmes",
           "visitante": "Estudiantes RC",
@@ -1075,7 +1075,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-10-06T14:00:00-03:00",
+          "fecha": "2026-10-06T12:00:00-03:00",
           "ronda": "Fecha 12",
           "local": "Defensa y Justicia",
           "visitante": "Quilmes",
@@ -1086,7 +1086,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-10-13T14:00:00-03:00",
+          "fecha": "2026-10-13T12:00:00-03:00",
           "ronda": "Fecha 13",
           "local": "Quilmes",
           "visitante": "Newell's Old Boys",
@@ -1097,7 +1097,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-10-21T14:00:00-03:00",
+          "fecha": "2026-10-21T12:00:00-03:00",
           "ronda": "Fecha 14",
           "local": "Lanús",
           "visitante": "Quilmes",
@@ -1108,7 +1108,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-10-29T14:00:00-03:00",
+          "fecha": "2026-10-29T12:00:00-03:00",
           "ronda": "Fecha 15",
           "local": "Quilmes",
           "visitante": "Belgrano",
@@ -1119,7 +1119,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-11-04T13:00:00-03:00",
+          "fecha": "2026-11-04T11:00:00-03:00",
           "ronda": "Fecha 16",
           "local": "Deportivo Riestra",
           "visitante": "Quilmes",
@@ -1130,7 +1130,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-11-10T13:00:00-03:00",
+          "fecha": "2026-11-10T11:00:00-03:00",
           "ronda": "Fecha 17",
           "local": "Quilmes",
           "visitante": "Independiente Rivadavia",
@@ -1141,7 +1141,7 @@
           "estado": "Finalizado"
         },
         {
-          "fecha": "2026-11-17T15:00:00-03:00",
+          "fecha": "2026-11-17T13:00:00-03:00",
           "ronda": "Fecha 18",
           "local": "San Martín SJ",
           "visitante": "Quilmes",
@@ -1152,7 +1152,7 @@
           "estado": "Finalizado"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -1574,7 +1574,7 @@
           "lugar": "Centro Recreativo 19 de Mayo AEFIP"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -1857,7 +1857,7 @@
           "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -2048,7 +2048,7 @@
         "categoria": "Caballeros +35",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -2263,7 +2263,8 @@
         "nivel": "Segunda"
       },
       "actualizado": "2026-11-29T20:52:18.318Z",
-      "desactualizado": false
+      "desactualizado": true,
+      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +45 Segunda"
     },
     {
       "id": "tenis-152-16-4-a",
@@ -2475,7 +2476,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Cuarta"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -2691,7 +2692,8 @@
         "nivel": "Intermedia"
       },
       "actualizado": "2026-11-29T20:52:18.318Z",
-      "desactualizado": false
+      "desactualizado": true,
+      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +55 Intermedia"
     },
     {
       "id": "tenis-152-21-2-a",
@@ -2907,7 +2909,8 @@
         "nivel": "Segunda"
       },
       "actualizado": "2026-11-29T20:52:18.318Z",
-      "desactualizado": false
+      "desactualizado": true,
+      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +55 Segunda"
     },
     {
       "id": "tenis-152-83-2-a",
@@ -3118,7 +3121,8 @@
         "nivel": "Segunda"
       },
       "actualizado": "2026-11-29T20:52:18.318Z",
-      "desactualizado": false
+      "desactualizado": true,
+      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +65 Segunda"
     },
     {
       "id": "tenis-152-83-2-b",
@@ -3328,7 +3332,8 @@
         "nivel": "Segunda"
       },
       "actualizado": "2026-11-29T20:52:18.318Z",
-      "desactualizado": false
+      "desactualizado": true,
+      "error": "AAT: no encontré a QUILMES ATLETICO-B en Caballeros +65 Segunda"
     },
     {
       "id": "tenis-152-23-1-a",
@@ -3587,7 +3592,8 @@
         "nivel": "Primera"
       },
       "actualizado": "2026-11-29T20:52:18.318Z",
-      "desactualizado": false
+      "desactualizado": true,
+      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +75 Primera"
     },
     {
       "id": "tenis-147-96-2-a",
@@ -3791,7 +3797,7 @@
         "categoria": "Caballeros +40",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -4004,7 +4010,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -4198,7 +4204,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Tercera"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -4387,7 +4393,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Quinta"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -4601,7 +4607,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Primera"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -4791,7 +4797,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -4993,7 +4999,7 @@
         "categoria": "Caballeros +70",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -5162,7 +5168,7 @@
         "categoria": "Caballeros +80",
         "nivel": "Unica"
       },
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -7534,7 +7540,8 @@
       ],
       "partidos": [],
       "actualizado": "2026-11-29T20:52:18.318Z",
-      "desactualizado": false
+      "desactualizado": true,
+      "error": "FENABA: la API respondió HTML en vez de datos (\"<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf…\")"
     },
     {
       "id": "hockey-caballeros",
@@ -8081,7 +8088,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -8108,157 +8115,157 @@
           {
             "pos": 1,
             "equipo": "S.I.T.A.S.",
-            "pts": 51,
-            "pj": 21,
-            "pg": 16,
+            "pts": 54,
+            "pj": 22,
+            "pg": 17,
             "pe": 3,
             "pp": 2,
-            "gf": 100,
-            "gc": 22,
-            "dif": 78,
+            "gf": 102,
+            "gc": 23,
+            "dif": 79,
             "esQuilmes": false
           },
           {
             "pos": 2,
             "equipo": "BERAZATEGUI",
-            "pts": 45,
-            "pj": 21,
-            "pg": 14,
+            "pts": 48,
+            "pj": 22,
+            "pg": 15,
             "pe": 3,
             "pp": 4,
-            "gf": 76,
-            "gc": 36,
-            "dif": 40,
+            "gf": 83,
+            "gc": 37,
+            "dif": 46,
             "esQuilmes": false
           },
           {
             "pos": 3,
             "equipo": "SAGLZ",
-            "pts": 44,
-            "pj": 21,
-            "pg": 13,
+            "pts": 47,
+            "pj": 22,
+            "pg": 14,
             "pe": 5,
             "pp": 3,
-            "gf": 69,
-            "gc": 35,
-            "dif": 34,
+            "gf": 74,
+            "gc": 36,
+            "dif": 38,
             "esQuilmes": false
           },
           {
             "pos": 4,
             "equipo": "S. BARBARA B",
-            "pts": 42,
-            "pj": 21,
-            "pg": 13,
+            "pts": 45,
+            "pj": 22,
+            "pg": 14,
             "pe": 3,
             "pp": 5,
-            "gf": 70,
-            "gc": 36,
-            "dif": 34,
+            "gf": 78,
+            "gc": 38,
+            "dif": 40,
             "esQuilmes": false
           },
           {
             "pos": 5,
-            "equipo": "QUILMES B",
-            "pts": 33,
-            "pj": 21,
-            "pg": 8,
-            "pe": 9,
-            "pp": 4,
-            "gf": 38,
-            "gc": 23,
-            "dif": 15,
-            "esQuilmes": true
+            "equipo": "BCO. PROVINCIA B",
+            "pts": 35,
+            "pj": 22,
+            "pg": 10,
+            "pe": 5,
+            "pp": 7,
+            "gf": 52,
+            "gc": 48,
+            "dif": 4,
+            "esQuilmes": false
           },
           {
             "pos": 6,
-            "equipo": "BCO. PROVINCIA B",
-            "pts": 32,
-            "pj": 21,
-            "pg": 9,
-            "pe": 5,
-            "pp": 7,
-            "gf": 48,
-            "gc": 47,
-            "dif": 1,
-            "esQuilmes": false
+            "equipo": "QUILMES B",
+            "pts": 33,
+            "pj": 22,
+            "pg": 8,
+            "pe": 9,
+            "pp": 5,
+            "gf": 39,
+            "gc": 25,
+            "dif": 14,
+            "esQuilmes": true
           },
           {
             "pos": 7,
             "equipo": "MARTÍN GÜEMES",
             "pts": 29,
-            "pj": 21,
+            "pj": 22,
             "pg": 9,
             "pe": 2,
-            "pp": 10,
-            "gf": 53,
-            "gc": 57,
-            "dif": -4,
+            "pp": 11,
+            "gf": 54,
+            "gc": 61,
+            "dif": -7,
             "esQuilmes": false
           },
           {
             "pos": 8,
             "equipo": "CERRO PILAR",
             "pts": 26,
-            "pj": 21,
+            "pj": 22,
             "pg": 7,
             "pe": 5,
-            "pp": 9,
+            "pp": 10,
             "gf": 45,
-            "gc": 52,
-            "dif": -7,
+            "gc": 53,
+            "dif": -8,
             "esQuilmes": false
           },
           {
             "pos": 9,
             "equipo": "LUJAN R.C.",
             "pts": 20,
-            "pj": 21,
+            "pj": 22,
             "pg": 6,
             "pe": 2,
-            "pp": 13,
-            "gf": 49,
-            "gc": 61,
-            "dif": -12,
+            "pp": 14,
+            "gf": 51,
+            "gc": 69,
+            "dif": -18,
             "esQuilmes": false
           },
           {
             "pos": 10,
             "equipo": "MUN. F. VARELA",
-            "pts": 16,
-            "pj": 21,
-            "pg": 5,
+            "pts": 19,
+            "pj": 22,
+            "pg": 6,
             "pe": 1,
             "pp": 15,
-            "gf": 42,
+            "gf": 43,
             "gc": 90,
-            "dif": -48,
+            "dif": -47,
             "esQuilmes": false
           },
           {
             "pos": 11,
             "equipo": "EST. LA PLATA",
             "pts": 14,
-            "pj": 21,
+            "pj": 22,
             "pg": 4,
             "pe": 2,
-            "pp": 15,
-            "gf": 47,
-            "gc": 79,
-            "dif": -32,
+            "pp": 16,
+            "gf": 48,
+            "gc": 86,
+            "dif": -38,
             "esQuilmes": false
           },
           {
             "pos": 12,
             "equipo": "CAMPANA B.C.",
             "pts": 5,
-            "pj": 21,
+            "pj": 22,
             "pg": 1,
             "pe": 2,
-            "pp": 18,
-            "gf": 17,
-            "gc": 116,
-            "dif": -99,
+            "pp": 19,
+            "gf": 18,
+            "gc": 121,
+            "dif": -103,
             "esQuilmes": false
           }
         ]
@@ -8551,7 +8558,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/d/e/4de215aba42e7477.png"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -9099,7 +9106,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -9647,7 +9654,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -10195,7 +10202,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     },
     {
@@ -10743,9 +10750,17 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-11-29T20:52:18.318Z",
+      "actualizado": "2026-11-29T23:00:40.286Z",
       "desactualizado": false
     }
   ],
-  "errores": []
+  "errores": [
+    "tenis-152-16-2-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +45 Segunda",
+    "tenis-152-21-7-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +55 Intermedia",
+    "tenis-152-21-2-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +55 Segunda",
+    "tenis-152-83-2-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +65 Segunda",
+    "tenis-152-83-2-b: AAT: no encontré a QUILMES ATLETICO-B en Caballeros +65 Segunda",
+    "tenis-152-23-1-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +75 Primera",
+    "natacion-master: FENABA: la API respondió HTML en vez de datos (\"<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf…\")"
+  ]
 }
