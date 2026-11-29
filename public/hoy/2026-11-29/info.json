@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-11-29",
+  "caption": "Hoy juega Quilmes, domingo 29 de noviembre.\n\nHockey · Caballeros B\nQuilmes B vs S.I.T.A.S., 16:00 h\n\nFixture, resultados y tablas de todos los deportes: quilmes-agenda.vercel.app\n\n#Quilmes #ElDecano #QuilmesAC",
+  "partidos": [
+    {
+      "secId": "hockey-caballeros-b",
+      "deporte": "hockey",
+      "deporteNombre": "Hockey",
+      "categoria": "Caballeros B",
+      "propio": "Quilmes B",
+      "rival": "S.I.T.A.S.",
+      "esLocal": true,
+      "fecha": "2026-11-29T16:00:00-03:00",
+      "hora": "16:00",
+      "lugar": "",
+      "torneo": "Metropolitano B · Copa de Plata · Fecha 22",
+      "diaTexto": "domingo 29 de noviembre",
+      "diaCorto": "dom 29 nov"
+    }
+  ]
+}
