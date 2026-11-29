@@ -12,7 +12,7 @@ import path from 'node:path';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { partidosDelDia, textoPublicacion } from '../public/hoy-datos.js';
-import { hayCredenciales, publicarPosteo, publicarHistoria, verificar } from './lib/instagram.js';
+import { hayCredenciales, publicarPosteo, publicarHistoria, verificar, pistaToken } from './lib/instagram.js';
 
 const RAIZ = fileURLToPath(new URL('../public/', import.meta.url));
 const REGISTRO = path.join(RAIZ, 'hoy', 'publicado.json');
@@ -115,6 +115,6 @@ else if (modo === 'verificar') {
   try {
     const v = await verificar();
     console.log(`✔ Credenciales OK: cuenta @${v.username} (id ${v.id}), servidor ${v.host}${v.cupo ? `, publicaciones usadas hoy: ${v.cupo.quota_usage}` : ''}`);
-  } catch (e) { console.error(`✘ Instagram rechazó las credenciales: ${e.message}`); process.exit(1); }
+  } catch (e) { console.error(`✘ Instagram rechazó las credenciales (${pistaToken()}): ${e.message}`); process.exit(1); }
 }
 else { console.error('Uso: node scripts/hoy.js generar|publicar|verificar [AAAA-MM-DD]'); process.exit(2); }

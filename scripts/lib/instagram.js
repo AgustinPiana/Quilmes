@@ -2,22 +2,31 @@
 // Necesita una cuenta profesional y estas variables:
 //   IG_USER_ID       ID de la cuenta de Instagram
 //   IG_ACCESS_TOKEN  token (de usuario del sistema, que no vence, o de "Instagram login")
-//   IG_API_HOST      graph.facebook.com (por defecto) o graph.instagram.com si el token es de "Instagram login"
+//   IG_API_HOST      (opcional) el servidor sale solo del token: IGAA… → graph.instagram.com, EAA… → graph.facebook.com
 
-const HOST = () => process.env.IG_API_HOST || 'graph.facebook.com';
+// Token y ID tal como se pegaron, sin espacios, saltos de línea ni comillas que se cuelen al copiar.
+const limpio = (v) => String(v || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+const token = () => limpio(process.env.IG_ACCESS_TOKEN);
+const usuario = () => limpio(process.env.IG_USER_ID);
+// El servidor sale del propio token: "IGAA…" es de "inicio de sesión de Instagram" (graph.instagram.com);
+// "EAA…" es de Facebook / usuario del sistema (graph.facebook.com). IG_API_HOST solo se usa si el token no lo dice.
+const HOST = () => {
+  if (/^IG/.test(token())) return 'graph.instagram.com';
+  if (/^EA/.test(token())) return 'graph.facebook.com';
+  return limpio(process.env.IG_API_HOST).replace(/^https?:\/\//, '').replace(/\/.*$/, '') || 'graph.facebook.com';
+};
 const API = () => `https://${HOST()}/v23.0`;
-const usuario = () => process.env.IG_USER_ID;
 
-export const hayCredenciales = () => !!(process.env.IG_USER_ID && process.env.IG_ACCESS_TOKEN);
+export const hayCredenciales = () => !!(usuario() && token());
 
 async function ig(path, { method = 'GET', body } = {}) {
   const r = await fetch(`${API()}${path}`, {
     method,
-    headers: { Authorization: `Bearer ${process.env.IG_ACCESS_TOKEN}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { Authorization: `Bearer ${token()}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await r.json();
-  if (!r.ok || data.error) throw new Error(`Instagram ${path}: ${data.error?.message || r.statusText}`);
+  if (!r.ok || data.error) throw new Error(`Instagram (${HOST()}) ${path.replace(usuario(), '<cuenta>')}: ${data.error?.message || r.statusText}`);
   return data;
 }
 
@@ -66,3 +75,6 @@ export async function verificar() {
   try { cupo = (await ig(`/${usuario()}/content_publishing_limit?fields=quota_usage,config`)).data?.[0] || null; } catch { /* no todas las cuentas lo informan */ }
   return { host: HOST(), ...cuenta, cupo };
 }
+
+/** Pista para diagnosticar sin mostrar el secreto: cómo empieza el token y cuánto mide. */
+export const pistaToken = () => `token "${token().slice(0, 4)}…" de ${token().length} caracteres, servidor ${HOST()}`;
