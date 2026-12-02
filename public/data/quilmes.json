@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-02T20:45:32.509Z",
+  "generado": "2026-12-02T23:00:40.510Z",
   "secciones": [
     {
       "id": "futbol",
@@ -674,7 +674,7 @@
           "estado": "Finalizado"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -1152,7 +1152,7 @@
           "estado": "Finalizado"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -1574,7 +1574,7 @@
           "lugar": "Centro Recreativo 19 de Mayo AEFIP"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -1586,7 +1586,7 @@
       "descripcion": "El Superior es el torneo de mayores de FEBAMBA, la federación que organiza el básquet del área metropolitana. Se juega por etapas y zonas regionales.",
       "fuente": "FEBAMBA",
       "tabla": {
-        "nombre": "PRECLASIFICATORIO ORO SUR 1 · ORO SUR 1",
+        "nombre": "COPA ORO · SUR 1",
         "columnas": [
           "pts",
           "pj",
@@ -1595,7 +1595,125 @@
           "pf",
           "pc"
         ],
-        "filas": []
+        "filas": [
+          {
+            "pos": 1,
+            "equipo": "LANUS",
+            "pj": 16,
+            "pg": 14,
+            "pp": 2,
+            "pf": 1249,
+            "pc": 955,
+            "pts": 30,
+            "pct": 87.5,
+            "escudo": "https://www.febamba.com/escudos/63/94315",
+            "esQuilmes": false
+          },
+          {
+            "pos": 2,
+            "equipo": "BERAZATEGUI",
+            "pj": 16,
+            "pg": 13,
+            "pp": 3,
+            "pf": 1124,
+            "pc": 900,
+            "pts": 29,
+            "pct": 81.2,
+            "escudo": "https://www.febamba.com/escudos/225/95081",
+            "esQuilmes": false
+          },
+          {
+            "pos": 3,
+            "equipo": "VARELA JRS",
+            "pj": 16,
+            "pg": 12,
+            "pp": 4,
+            "pf": 1138,
+            "pc": 998,
+            "pts": 28,
+            "pct": 75,
+            "escudo": "https://www.febamba.com/escudos/104/95057",
+            "esQuilmes": false
+          },
+          {
+            "pos": 4,
+            "equipo": "COOPERARIOS DE QUILMES",
+            "pj": 16,
+            "pg": 8,
+            "pp": 8,
+            "pf": 1071,
+            "pc": 1115,
+            "pts": 24,
+            "pct": 50,
+            "escudo": "https://www.febamba.com/escudos/405/97708",
+            "esQuilmes": false
+          },
+          {
+            "pos": 5,
+            "equipo": "C.S.D.y C. Moreno",
+            "pj": 16,
+            "pg": 6,
+            "pp": 10,
+            "pf": 1119,
+            "pc": 1096,
+            "pts": 22,
+            "pct": 37.5,
+            "escudo": "https://www.febamba.com/escudos/293/94941",
+            "esQuilmes": false
+          },
+          {
+            "pos": 6,
+            "equipo": "QUILMES ATLETICO CLUB",
+            "pj": 15,
+            "pg": 7,
+            "pp": 8,
+            "pf": 1017,
+            "pc": 1020,
+            "pts": 22,
+            "pct": 46.6,
+            "escudo": "https://www.febamba.com/escudos/82/94325",
+            "esQuilmes": true
+          },
+          {
+            "pos": 7,
+            "equipo": "JUVENTUD UNIDA",
+            "pj": 16,
+            "pg": 6,
+            "pp": 10,
+            "pf": 959,
+            "pc": 1118,
+            "pts": 22,
+            "pct": 37.5,
+            "escudo": "https://www.febamba.com/escudos/2676/97008",
+            "esQuilmes": false
+          },
+          {
+            "pos": 8,
+            "equipo": "BERNAL",
+            "pj": 16,
+            "pg": 5,
+            "pp": 11,
+            "pf": 947,
+            "pc": 1055,
+            "pts": 21,
+            "pct": 31.2,
+            "escudo": "https://www.febamba.com/escudos/278/97355",
+            "esQuilmes": false
+          },
+          {
+            "pos": 9,
+            "equipo": "LOS ANDES",
+            "pj": 15,
+            "pg": 0,
+            "pp": 15,
+            "pf": 818,
+            "pc": 1185,
+            "pts": 15,
+            "pct": 0,
+            "escudo": "https://www.febamba.com/escudos/156/94441",
+            "esQuilmes": false
+          }
+        ]
       },
       "partidos": [
         {
@@ -1725,7 +1843,7 @@
           "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -1916,7 +2034,7 @@
         "categoria": "Caballeros +35",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -2130,7 +2248,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -2343,7 +2461,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Cuarta"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -2558,7 +2676,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -2774,7 +2892,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -2985,7 +3103,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -3206,7 +3324,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -3465,7 +3583,7 @@
         "categoria": "Caballeros +75",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -3670,7 +3788,7 @@
         "categoria": "Caballeros +40",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -3883,7 +4001,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -4077,7 +4195,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Tercera"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -4266,7 +4384,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Quinta"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -4480,7 +4598,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -4670,7 +4788,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -4872,7 +4990,7 @@
         "categoria": "Caballeros +70",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -5041,7 +5159,7 @@
         "categoria": "Caballeros +80",
         "nivel": "Unica"
       },
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -7412,7 +7530,7 @@
         }
       ],
       "partidos": [],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -7960,7 +8078,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -8430,7 +8548,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/d/e/4de215aba42e7477.png"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -8978,7 +9096,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -9526,7 +9644,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -10074,7 +10192,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     },
     {
@@ -10622,7 +10740,7 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-12-02T20:45:32.509Z",
+      "actualizado": "2026-12-02T23:00:40.510Z",
       "desactualizado": false
     }
   ],
