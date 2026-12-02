@@ -27,6 +27,8 @@
 /* Banda curva de abajo */
 .d2 > .ola { left: 0; bottom: 0; width: 100%; height: 640px; }
 .d2.feed > .ola { height: 470px; }
+.d2 > .ola.media { height: 420px; }
+.d2.feed > .ola.media { height: 330px; }
 .d2 > .ola.baja { height: 300px; }
 .d2.feed > .ola.baja { height: 230px; }
 
@@ -144,6 +146,8 @@
 .d2.feed .d2-lista { margin-top: 26px; gap: 8px; }
 .d2.feed .d2-lista li { height: 116px; }
 .d2.feed .d2-sub b { font-size: 28px; }
-/* En el resultado la fecha ("25 OCT") es más ancha que una hora: un poco más chica para que el torneo respire */
-.d2[data-tipo="resultado"] .d2-info .grande { font-size: 180px; }
-.d2.feed[data-tipo="resultado"] .d2-info .grande { font-size: 128px; }
+/* En el resultado no va fecha grande: solo la pastilla de local/visitante junto al torneo */
+.d2[data-tipo="resultado"] .d2-info { align-items: center; }
+.d2[data-tipo="resultado"] .d2-info .grande em { margin-top: 0; }
+.d2[data-tipo="resultado"] .d2-marcador { padding-bottom: 260px; --t: 380px !important; }
+.d2.feed[data-tipo="resultado"] .d2-marcador { padding-bottom: 210px; --t: 240px !important; }
