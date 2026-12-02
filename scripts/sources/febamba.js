@@ -65,7 +65,10 @@ async function buscarTabla(cfg) {
     for (const grupo of grupos || []) {
       const html = await fetchText(urlSubPagina(cfg, { seccion: 'tabla-posiciones', faseId: fase.idFase, grupoId: grupo.idGrupo }));
       if (!html.includes(cfg.nombreEquipo)) continue;
-      return { nombre: `${limpiar(fase.nombre)} · ${limpiar(grupo.nombre)}`, filas: parseTabla(html, cfg.nombreEquipo) };
+      // Los playoffs / preclasificatorios no tienen tabla: se sigue buscando la última fase que sí la tiene.
+      const filas = parseTabla(html, cfg.nombreEquipo);
+      if (!filas.length) continue;
+      return { nombre: `${limpiar(fase.nombre)} · ${limpiar(grupo.nombre)}`, filas };
     }
   }
   return null;
