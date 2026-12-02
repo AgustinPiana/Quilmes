@@ -13,7 +13,7 @@ body { font-family: Archivo, system-ui, sans-serif; }
 
 .placa {
   --fondo: #232f5f; --texto: #fff; --tenue: #a6b0d6; --linea: rgba(255, 255, 255, .22);
-  --verde: #5fd394; --rojo: #ff7b72; --gris: #c9cfe6;
+  
   position: relative;
   width: 1080px; height: 1920px;
   background: var(--fondo); color: var(--texto);
@@ -22,24 +22,29 @@ body { font-family: Archivo, system-ui, sans-serif; }
   overflow: hidden;
 }
 .placa.feed { height: 1350px; padding: 80px 88px 70px; }
-.placa > *:not(.motivo):not(.fondo) { position: relative; }
+.placa > *:not(.motivo):not(.fondo):not(.pelota) { position: relative; }
 /* Vista previa: placas en chico */
 body:not(.solo) .placa { zoom: .4; }
 
 /* Fondo: dibujo del deporte o escudo grande, apenas visibles */
-.placa .motivo { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--texto); opacity: .09; }
-.placa[data-dep="basquet"] .motivo { opacity: .08; }
-.placa[data-dep="hockey"] .motivo, .placa[data-dep="tenis"] .motivo { opacity: .13; }
+.placa .motivo { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--texto); opacity: .055; }
+/* La pelota del deporte: grande, cortada por el borde, detrás del cruce */
+.placa .pelota { position: absolute; width: 860px; right: -300px; top: 560px; color: var(--texto); opacity: .1; }
+.placa.feed .pelota { width: 640px; right: -220px; top: 380px; }
+.placa[data-dep="basquet"] .pelota, .placa[data-dep="tenis"] .pelota { opacity: .085; }
 .placa .fondo { position: absolute; right: -170px; bottom: 150px; width: 820px; opacity: .07; }
 .placa.feed .fondo { width: 640px; right: -140px; bottom: 60px; }
 
 /* Encabezado */
-.cab { display: grid; gap: 6px; padding-bottom: 46px; border-bottom: 3px solid var(--texto); }
+.cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 46px; border-bottom: 3px solid var(--texto); }
+.cab > div { display: grid; gap: 8px; }
+.cab .escudo { width: 112px; flex: none; }
+.feed .cab .escudo { width: 100px; }
 .cab small { font: 700 40px/1 Archivo; font-stretch: 125%; letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); }
-.cab strong { font: 900 150px/.84 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.045em; white-space: nowrap; }
+.cab strong { font: 900 124px/.84 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.045em; white-space: nowrap; }
 .feed .cab { padding-bottom: 34px; }
 .feed .cab small { font-size: 32px; }
-.feed .cab strong { font-size: 136px; }
+.feed .cab strong { font-size: 112px; }
 
 /* Deporte y categoría */
 .dep { display: flex; align-items: center; gap: 22px; margin-top: 48px; }
@@ -57,7 +62,6 @@ body:not(.solo) .placa { zoom: .4; }
 .cruce .eq.otro { color: var(--tenue); }
 .vs { display: flex; align-items: center; gap: 24px; font: 700 34px/1 Archivo; letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); }
 .vs::after { content: ''; flex: 1; height: 2px; background: var(--linea); }
-.vs .escudo { width: 64px; }
 .feed .eq { font-size: min(120px, calc(100cqw / (var(--n, 7) * 1.02))); }
 
 /* Resultado: nombre y tantos en la misma línea */
@@ -79,7 +83,7 @@ body:not(.solo) .placa { zoom: .4; }
 .feed .forma { margin-bottom: 36px; }
 .medallas { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 .medallas li { display: grid; gap: 8px; padding-top: 18px; border-top: 8px solid var(--c); }
-.medallas li:nth-child(1) { --c: #f2c94c; } .medallas li:nth-child(2) { --c: #d6dbe6; } .medallas li:nth-child(3) { --c: #d58b54; }
+.medallas li:nth-child(1) { --c: var(--texto); } .medallas li:nth-child(2) { --c: var(--tenue); } .medallas li:nth-child(3) { --c: var(--linea); }
 .medallas b { font: 800 130px/.85 Archivo; font-stretch: 62%; }
 .medallas span { font: 700 28px/1 Archivo; letter-spacing: .22em; text-transform: uppercase; color: var(--tenue); }
 .feed .medallas { margin-bottom: 34px; }
@@ -124,7 +128,8 @@ body:not(.solo) .placa { zoom: .4; }
 .lista .der { display: flex; align-items: center; gap: 18px; }
 .lista .der b { font: 800 76px/1 Archivo; font-stretch: 62%; }
 .lista .der i { font: 900 30px/1 Archivo; font-style: normal; width: 44px; padding-top: 8px; border-top: 6px solid; text-align: center; }
-.r-G { color: var(--verde); } .r-E { color: var(--gris); } .r-P { color: var(--rojo); }
+/* Ganó / empató / perdió sin colores ajenos al club: lleno, tenue y apagado */
+.r-G { color: var(--texto); } .r-E { color: var(--tenue); } .r-P { color: var(--tenue); opacity: .6; }
 .feed .sub { margin-top: 30px; }
 .feed .sub b { font-size: 52px; }
 .feed .lista { margin-top: 24px; }
