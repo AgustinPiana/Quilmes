@@ -1,15 +1,15 @@
-name: Hoy juega Quilmes
+name: Bot de Instagram
 
 on:
   schedule:
-    # Respaldo: lo principal lo dispara la tarea "Actualizar datos" de las 09:00 (cron-job.org).
+    # Respaldo: lo principal lo dispara la tarea "Actualizar datos" (cron-job.org) cada vez que hay algo pendiente.
     # El registro de publicado evita publicar dos veces.
     - cron: '7 12 * * *'
     - cron: '37 12 * * *'
   workflow_dispatch:
     inputs:
       fecha:
-        description: 'Fecha a publicar (AAAA-MM-DD). Vacío = hoy.'
+        description: 'Solo el Hoy juega de esa fecha (AAAA-MM-DD). Vacío = todo lo pendiente ahora.'
         required: false
       solo_verificar:
         description: 'Solo probar la conexión con Instagram (no publica nada)'
@@ -58,7 +58,7 @@ jobs:
         if: ${{ github.event.inputs.solo_verificar != 'true' }}
         run: npx playwright install --with-deps chromium
 
-      - name: Armar las placas del día
+      - name: Armar las placas pendientes
         if: ${{ github.event.inputs.solo_verificar != 'true' }}
         run: node scripts/hoy.js generar $FECHA
 
@@ -68,8 +68,8 @@ jobs:
           if [ -z "$(git status --porcelain -- public/hoy)" ]; then echo "Sin placas nuevas."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/hoy
-          git commit -m "Placas Hoy juega Quilmes $(TZ=America/Argentina/Buenos_Aires date '+%d/%m')"
+          git add -A public/hoy
+          git commit -m "Placas para Instagram $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
           git pull --rebase
           git push
 
@@ -79,7 +79,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_API_HOST: ${{ secrets.IG_API_HOST }}
-        run: PLACAS_REF=$(git rev-parse HEAD) node scripts/hoy.js publicar $FECHA
+        run: PLACAS_REF=$(git rev-parse HEAD) node scripts/hoy.js publicar
 
       - name: Guardar el registro de lo publicado
         if: ${{ github.event.inputs.solo_verificar != 'true' && always() }}
@@ -88,6 +88,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/hoy
-          git commit -m "Hoy juega Quilmes: publicado $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
+          git commit -m "Instagram: publicado $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
           git pull --rebase
           git push

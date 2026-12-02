@@ -118,3 +118,8 @@ export async function diagnostico() {
       : (paginas.data || []).map((p) => `${p.name}${p.instagram_business_account ? ` → Instagram @${p.instagram_business_account.username} (id ${p.instagram_business_account.id})` : ' → sin Instagram vinculado'}`).join('; ') || '(ninguna)',
   };
 }
+
+/** Cuántas publicaciones por API se usaron en las últimas 24 h (Meta permite 50). null si no se pudo saber. */
+export async function cupo() {
+  try { return (await ig(`/${(await cuentaIG()).id}/content_publishing_limit?fields=quota_usage`)).data?.[0]?.quota_usage ?? null; } catch { return null; }
+}

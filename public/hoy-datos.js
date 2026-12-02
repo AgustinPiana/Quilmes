@@ -18,14 +18,14 @@ export function nombre(n) {
       : p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
 }
 
-const diaDe = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(iso)); // AAAA-MM-DD
-const horaDe = (iso) => new Intl.DateTimeFormat('es-AR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso));
-const diaTexto = (iso) => {
+export const diaDe = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(iso)); // AAAA-MM-DD
+export const horaDe = (iso) => new Intl.DateTimeFormat('es-AR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso));
+export const diaTexto = (iso) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('es-AR', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
   return `${p.weekday} ${p.day} de ${p.month}`;
 };
 
-const diaCorto = (iso) => {
+export const diaCorto = (iso) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('es-AR', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' }).formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
   return `${p.weekday} ${p.day} ${p.month}`.replace(/\./g, '');
 };

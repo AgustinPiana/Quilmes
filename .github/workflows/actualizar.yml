@@ -12,7 +12,7 @@ on:
 
 permissions:
   contents: write
-  actions: write # para disparar el bot "Hoy juega Quilmes"
+  actions: write # para disparar el bot de Instagram
 
 concurrency:
   group: actualizar-datos
@@ -51,11 +51,11 @@ jobs:
           git push
 
       # El bot no depende de los horarios de GitHub (se saltean): lo dispara esta tarea, que corre con cron-job.org.
-      - name: ¿Hoy juega Quilmes y falta publicar?
+      - name: ¿Falta publicar algo en Instagram?
         id: hoy
         run: node scripts/hoy-pendiente.js >> "$GITHUB_OUTPUT"
 
-      - name: Disparar el bot Hoy juega Quilmes
+      - name: Disparar el bot de Instagram
         if: steps.hoy.outputs.publicar == 'si'
         env:
           GH_TOKEN: ${{ github.token }}

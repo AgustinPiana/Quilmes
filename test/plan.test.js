@@ -1,0 +1,111 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { planificar } from '../scripts/lib/plan.js';
+import { racha, esHito, resultadosEntre, agendaEntre, textoResultados, textoResumen, textoAgenda, rango, lunesDe, ventanaTabla, tabla } from '../public/piezas.js';
+
+// Hora argentina → Date
+const ar = (s) => new Date(`${s}-03:00`);
+const P = (fecha, local, visitante, esLocal, gl, gv) => ({ fecha: `${fecha}:00-03:00`, local, visitante, esLocal, gl, gv, jugado: gl != null, ronda: 'Fecha 1' });
+
+const datos = {
+  secciones: [
+    { id: 'basquet', deporte: 'basquet', deporteNombre: 'Básquet', titulo: 'Mayores masculino', competencia: 'Superior',
+      tabla: { nombre: 'Zona Sur', filas: [{ pos: 1, equipo: 'LANUS', pts: 10, pj: 5, pg: 5, pp: 0 }, { pos: 2, equipo: 'QUILMES ATLETICO CLUB', pts: 9, pj: 5, pg: 4, pp: 1, esQuilmes: true }] },
+      partidos: [
+        P('2026-11-10T21:30', 'QUILMES ATLETICO CLUB', 'A', true, 70, 80),
+        P('2026-11-17T21:30', 'QUILMES ATLETICO CLUB', 'B', true, 80, 70),
+        P('2026-11-24T21:30', 'C', 'QUILMES ATLETICO CLUB', false, 60, 75),
+        P('2026-11-30T21:30', 'LOS ANDES', 'QUILMES ATLETICO CLUB', false, 70, 81),
+        P('2026-12-02T21:30', 'LOS ANDES', 'QUILMES ATLETICO CLUB', false, null, null),
+        P('2026-12-05T20:00', 'QUILMES ATLETICO CLUB', 'BERNAL', true, null, null),
+      ] },
+    { id: 'hockey', deporte: 'hockey', deporteNombre: 'Hockey', titulo: 'Damas', competencia: 'Metropolitano',
+      partidos: [P('2026-11-29T16:00', 'QUILMES', 'SITAS', true, 1, 1)] },
+    { id: 'natacion', deporte: 'natacion', deporteNombre: 'Natación', titulo: 'Master', competencia: 'Metropolitano Master', partidos: [],
+      jornadas: [{ numero: 8, nombre: '8ª jornada', fecha: '2026-11-28T12:00:00-03:00', puesto: 5, equipos: 23, puntos: 180, oro: 12, plata: 3, bronce: 5 }] },
+  ],
+};
+const tipos = (plan) => plan.publicaciones.map((p) => p.tipo);
+const claves = (plan, tipo) => plan.publicaciones.find((p) => p.tipo === tipo)?.placas.map((x) => x.clave) || [];
+
+test('piezas: racha buena vigente y solo en números redondos', () => {
+  const r = racha(datos.secciones[0]);
+  assert.deepEqual([r.tipo, r.valor, r.ultimo.rival], ['ganados', 3, 'Los Andes']);
+  assert.ok(esHito(r));
+  assert.ok(!esHito({ tipo: 'ganados', valor: 4 }));
+  assert.ok(esHito({ tipo: 'ganados', valor: 15 }));
+  assert.equal(racha(datos.secciones[1]), null, 'un empate solo no es racha');
+});
+
+test('piezas: resultados (con natación) y agenda por rango de días', () => {
+  const r = resultadosEntre(datos, '2026-11-23', '2026-11-29');
+  assert.deepEqual(r.map((x) => [x.tipo, x.secId]), [['partido', 'basquet'], ['jornada', 'natacion'], ['partido', 'hockey']]);
+  assert.deepEqual(agendaEntre(datos, '2026-11-30', '2026-12-06').map((x) => x.rival), ['Los Andes', 'Bernal']);
+  assert.equal(lunesDe('2026-12-06'), '2026-11-30');
+  assert.equal(rango('2026-11-30', '2026-12-06'), '30 nov – 6 dic');
+});
+
+test('piezas: textos de las publicaciones', () => {
+  const r = resultadosEntre(datos, '2026-11-30', '2026-11-30');
+  assert.match(textoResultados(r), /^Así le fue a Quilmes, lunes 30 de noviembre\.\n\nBásquet · Mayores masculino\nLos Andes 70 – 81 Quilmes\. Ganó Quilmes\./);
+  const s = textoResumen(resultadosEntre(datos, '2026-11-23', '2026-11-29'), '2026-11-23', '2026-11-29');
+  assert.match(s, /^La semana de Quilmes, del 23 al 29 de noviembre: 1 ganado, 1 empate\./);
+  assert.match(s, /8ª jornada: puesto 5 de 23/);
+  assert.match(textoAgenda(agendaEntre(datos, '2026-11-30', '2026-12-06'), '2026-11-30', '2026-12-06'), /Mié 2 dic, 21:30 h · Básquet Mayores masculino\nLos Andes vs Quilmes/);
+});
+
+test('piezas: la tabla siempre muestra a Quilmes', () => {
+  const tb = { filas: Array.from({ length: 20 }, (_, i) => ({ pos: i + 1, esQuilmes: i === 17 })) };
+  const v = ventanaTabla(tb, 11);
+  assert.equal(v.length, 11);
+  assert.ok(v.some((f) => f.esQuilmes));
+  assert.equal(tabla(datos.secciones[0]).quilmes.pos, 2);
+});
+
+test('plan: de 1 a 8 de la mañana no publica nada', () => {
+  assert.deepEqual(tipos(planificar(datos, {}, ar('2026-12-01T03:00'))), []);
+});
+
+test('plan: martes a la mañana, resultado del lunes a la noche, racha y tabla', () => {
+  const plan = planificar(datos, {}, ar('2026-12-01T09:05'));
+  assert.deepEqual(tipos(plan), ['resultado', 'racha', 'tabla']);
+  assert.deepEqual(claves(plan, 'resultado'), ['jornada|natacion|8', 'resultado|basquet|2026-11-30T21:30:00-03:00']);
+  assert.match(claves(plan, 'racha')[0], /^racha\|basquet\|ganados\|3\|/);
+  const tb = plan.publicaciones.find((p) => p.tipo === 'tabla').placas[0];
+  assert.deepEqual(tb.formatos, ['historia'], 'la tabla va solo en historia');
+  // Más de 30 h después ya no se publica
+  assert.ok(!claves(planificar(datos, {}, ar('2026-12-02T09:05')), 'resultado').some((c) => c.startsWith('resultado|')));
+});
+
+test('plan: lo publicado no se repite; lo que falta, sí', () => {
+  const ahora = ar('2026-12-01T09:05');
+  const reg = { 'resultado|basquet|2026-11-30T21:30:00-03:00': { feed: '1', historia: '2' } };
+  const c = 'resultado|basquet|2026-11-30T21:30:00-03:00';
+  assert.ok(!claves(planificar(datos, reg, ahora), 'resultado').includes(c));
+  assert.ok(claves(planificar(datos, { [c]: { feed: '1' } }, ahora), 'resultado').includes(c), 'falta la historia');
+});
+
+test('plan: hoy juega, a partir de las 9 y antes del partido; respeta el registro viejo por día', () => {
+  const plan = planificar(datos, {}, ar('2026-12-02T09:05'));
+  assert.deepEqual(claves(plan, 'hoy'), ['hoy|2026-12-02|basquet|2026-12-02T21:30:00-03:00']);
+  assert.deepEqual(plan.publicaciones.find((p) => p.tipo === 'hoy').placas[0].params, { tipo: 'hoy', fecha: '2026-12-02', sec: 'basquet', t: '2026-12-02T21:30:00-03:00' });
+  assert.ok(!tipos(planificar(datos, {}, ar('2026-12-02T22:00'))).includes('hoy'), 'ya empezó');
+  assert.ok(!tipos(planificar(datos, { '2026-12-02': { feed: 'x', historias: ['y'] } }, ar('2026-12-02T09:05'))).includes('hoy'));
+  // Botón manual con fecha: solo ese "Hoy juega", a cualquier hora
+  assert.deepEqual(tipos(planificar(datos, {}, ar('2026-12-02T03:00'), { hoy: '2026-12-05' })), ['hoy']);
+});
+
+test('plan: los lunes, agenda desde las 9 y resumen desde el mediodía, en páginas por formato', () => {
+  const temprano = planificar(datos, {}, ar('2026-11-30T09:05'));
+  assert.ok(tipos(temprano).includes('agenda'));
+  assert.ok(!tipos(temprano).includes('resumen'));
+  assert.deepEqual(claves(temprano, 'agenda'), ['agenda|2026-11-30|historia|1', 'agenda|2026-11-30|feed|1']);
+  const tarde = planificar(datos, {}, ar('2026-11-30T13:05'));
+  assert.deepEqual(claves(tarde, 'resumen'), ['resumen|2026-11-23|historia|1', 'resumen|2026-11-23|feed|1']);
+  assert.ok(!tipos(planificar(datos, {}, ar('2026-12-01T13:05'))).includes('agenda'), 'solo los lunes');
+});
+
+test('plan: natación publica la jornada aunque FENABA la suba días después', () => {
+  assert.deepEqual(claves(planificar(datos, {}, ar('2026-12-03T10:00')), 'resultado'), ['jornada|natacion|8']);
+  assert.deepEqual(claves(planificar(datos, {}, ar('2026-12-09T10:00')), 'resultado'), []);
+});

@@ -1,36 +1,53 @@
-// Bot "Hoy juega Quilmes": una placa por partido del día, en historia y en el feed de Instagram.
+// Bot de Instagram @agenda.cervecera: "Hoy juega", resultados, rachas, agenda y resumen de la semana, y tablas.
+// Qué toca publicar en cada momento lo decide scripts/lib/plan.js.
 //
-//   node scripts/hoy.js generar  [AAAA-MM-DD]   arma las placas en public/hoy/<fecha>/ (con Playwright)
-//   node scripts/hoy.js publicar [AAAA-MM-DD]   las publica (necesita IG_USER_ID e IG_ACCESS_TOKEN)
+//   node scripts/hoy.js plan                    muestra qué publicaría ahora (sin hacer nada)
+//   node scripts/hoy.js generar  [AAAA-MM-DD]   arma las placas pendientes en public/hoy/<día>/ (con Playwright)
+//                                               con fecha: solo el "Hoy juega" de ese día, a cualquier hora (botón manual)
+//   node scripts/hoy.js publicar                publica lo que armó "generar" (necesita IG_USER_ID e IG_ACCESS_TOKEN)
 //   node scripts/hoy.js verificar               prueba las credenciales sin publicar nada
 //
 // Las imágenes se publican desde su URL pública en GitHub (raw.githubusercontent.com), así que entre
 // "generar" y "publicar" la tarea de GitHub sube las placas al repo.
-// public/hoy/publicado.json registra lo publicado: nunca se publica dos veces lo mismo.
+// public/hoy/publicado.json registra lo publicado por placa: nunca se publica dos veces lo mismo.
 import http from 'node:http';
 import path from 'node:path';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { partidosDelDia, textoPublicacion } from '../public/hoy-datos.js';
-import { hayCredenciales, publicarPosteo, publicarHistoria, verificar, pistaToken, diagnostico } from './lib/instagram.js';
+import { planificar, faltan } from './lib/plan.js';
+import { sumarDias } from '../public/piezas.js';
+import { hayCredenciales, publicarPosteo, publicarHistoria, verificar, pistaToken, diagnostico, cupo } from './lib/instagram.js';
 
 const RAIZ = fileURLToPath(new URL('../public/', import.meta.url));
 const REGISTRO = path.join(RAIZ, 'hoy', 'publicado.json');
+const PLAN = path.join(RAIZ, '..', '.plan-bot.json'); // queda entre pasos de la misma tarea; no va al repo
 const FORMATOS = { historia: [1080, 1920], feed: [1080, 1350] };
+const LIMITE_DIARIO = 50; // Instagram: publicaciones por API cada 24 h (un carrusel cuenta como una)
+const RESERVA = 3;
+const GUARDAR_DIAS = 30; // las placas más viejas se borran del repo (quedan en el historial de git)
 
 const [modo, fechaArg] = process.argv.slice(2);
-const fecha = fechaArg || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
-const carpeta = path.join(RAIZ, 'hoy', fecha);
+// Solo para probar: AHORA=2026-11-30T13:05-03:00 simula otro momento.
+const ahora = () => (process.env.AHORA ? new Date(process.env.AHORA) : new Date());
 
 const leerJson = async (f, porDefecto) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return porDefecto; } };
 const guardarJson = async (f, d) => { await mkdir(path.dirname(f), { recursive: true }); await writeFile(f, JSON.stringify(d, null, 2) + '\n'); };
+const datos = () => leerJson(path.join(RAIZ, 'data', 'quilmes.json'), { secciones: [] });
+
+function mostrar(plan) {
+  if (!plan.publicaciones.length) { console.log(`${plan.dia}: no hay nada para publicar ahora.`); return; }
+  for (const p of plan.publicaciones) {
+    console.log(`• ${p.tipo}: ${p.placas.length} placa(s)`);
+    for (const pl of p.placas) console.log(`    ${pl.clave}  [${pl.formatos.join(' + ')}]`);
+  }
+}
 
 async function generar() {
-  const datos = JSON.parse(await readFile(path.join(RAIZ, 'data', 'quilmes.json'), 'utf8'));
-  const partidos = partidosDelDia(datos, fecha);
-  if (!partidos.length) { console.log(`${fecha}: no juega Quilmes. No hay nada para publicar.`); return; }
-  const registro = await leerJson(REGISTRO, {});
-  if (registro[fecha]?.feed && registro[fecha]?.historias?.length === partidos.length) { console.log(`${fecha}: ya está publicado.`); return; }
+  const plan = planificar(await datos(), await leerJson(REGISTRO, {}), ahora(), fechaArg ? { hoy: fechaArg } : {});
+  await rm(PLAN, { force: true });
+  await limpiarViejas(plan.dia);
+  mostrar(plan);
+  if (!plan.publicaciones.length) return;
 
   // Servidor local de public/ para que la placa cargue datos, fuentes y escudo como en el sitio
   const TIPOS = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -41,25 +58,41 @@ async function generar() {
   await new Promise((ok) => srv.listen(0, ok));
   const { chromium } = await import('playwright');
   const navegador = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
+  const carpeta = path.join(RAIZ, 'hoy', plan.dia);
   await mkdir(carpeta, { recursive: true });
   try {
-    for (const [formato, [ancho, alto]] of Object.entries(FORMATOS)) {
-      const pg = await navegador.newPage({ viewport: { width: ancho, height: alto } });
-      for (let n = 0; n < partidos.length; n++) {
-        await pg.goto(`http://localhost:${srv.address().port}/placa.html?fecha=${fecha}&n=${n}&formato=${formato}`);
-        await pg.waitForSelector('body[data-listo]', { timeout: 30000 });
-        await pg.waitForTimeout(300);
-        await pg.screenshot({ path: path.join(carpeta, `${n + 1}-${formato}.jpg`), type: 'jpeg', quality: 92 });
+    for (const pub of plan.publicaciones) {
+      for (const pl of pub.placas) {
+        pl.listas = [];
+        for (const formato of pl.formatos) {
+          const [ancho, alto] = FORMATOS[formato];
+          const pg = await navegador.newPage({ viewport: { width: ancho, height: alto } });
+          await pg.goto(`http://localhost:${srv.address().port}/placa.html?${new URLSearchParams({ ...pl.params, formato })}`);
+          await pg.waitForSelector('body[data-listo]', { timeout: 30000 });
+          const estado = await pg.evaluate(() => document.body.dataset.listo);
+          if (estado === 'ok') {
+            await pg.waitForTimeout(300);
+            await pg.screenshot({ path: path.join(carpeta, `${pl.archivo}-${formato}.jpg`), type: 'jpeg', quality: 90 });
+            pl.listas.push(formato);
+          } else console.error(`✘ ${pl.clave} (${formato}): la placa no se pudo armar (${estado}); no se publica.`);
+          await pg.close();
+        }
       }
-      await pg.close();
     }
   } finally {
     await navegador.close();
     srv.close();
   }
-  await guardarJson(path.join(carpeta, 'info.json'), { fecha, caption: textoPublicacion(partidos), partidos });
-  console.log(`${fecha}: ${partidos.length} placa(s) en public/hoy/${fecha}/`);
-  for (const p of partidos) console.log(`  ${p.hora} ${p.deporteNombre} ${p.categoria}: ${p.esLocal ? `${p.propio} vs ${p.rival}` : `${p.rival} vs ${p.propio}`}`);
+  await guardarJson(PLAN, plan);
+  console.log(`Placas en public/hoy/${plan.dia}/`);
+}
+
+/** Borra las carpetas de placas de hace más de GUARDAR_DIAS días. */
+async function limpiarViejas(dia) {
+  const corte = sumarDias(dia, -GUARDAR_DIAS);
+  for (const d of await readdir(path.join(RAIZ, 'hoy')).catch(() => [])) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d < corte) await rm(path.join(RAIZ, 'hoy', d), { recursive: true, force: true });
+  }
 }
 
 /** Espera a que la imagen esté disponible en su URL pública (recién subida al repo). */
@@ -73,42 +106,57 @@ async function disponible(url) {
 }
 
 async function publicar() {
-  const info = await leerJson(path.join(carpeta, 'info.json'), null);
-  if (!info) { console.log(`${fecha}: no hay placas generadas.`); return; }
+  const plan = await leerJson(PLAN, null);
+  if (!plan?.publicaciones?.length) { console.log('No hay placas para publicar.'); return; }
   if (!hayCredenciales()) { console.log('Modo prueba: faltan IG_USER_ID / IG_ACCESS_TOKEN. Las placas quedaron generadas pero no se publicaron.'); return; }
 
   const repo = process.env.GITHUB_REPOSITORY || 'AgustinPiana/Quilmes';
   const ref = process.env.PLACAS_REF || 'main';
-  const base = process.env.PLACAS_BASE_URL || `https://raw.githubusercontent.com/${repo}/${ref}/public/hoy/${fecha}/`;
-  const url = (n, formato) => `${base}${n}-${formato}.jpg`;
-  const total = info.partidos.length;
+  const base = process.env.PLACAS_BASE_URL || `https://raw.githubusercontent.com/${repo}/${ref}/public/hoy/${plan.dia}/`;
+  const url = (pl, formato) => `${base}${pl.archivo}-${formato}.jpg`;
 
-  const registro = await leerJson(REGISTRO, {});
-  const hecho = (registro[fecha] ??= { historias: [] });
+  // Tope de Instagram: si ya se usó casi todo en las últimas 24 h, lo que no entra queda para la próxima corrida.
+  let quedan = LIMITE_DIARIO - RESERVA - ((await cupo().catch(() => null)) ?? 0);
   let fallas = 0;
+  const registro = await leerJson(REGISTRO, {});
+  const anotar = async (clave, campo, id) => {
+    registro[clave] = { ...registro[clave], [campo]: id, cuando: new Date().toISOString() };
+    await guardarJson(REGISTRO, registro); // después de cada publicación, por si algo falla en el medio
+  };
 
-  if (!hecho.feed) {
-    try {
-      const urls = Array.from({ length: Math.min(total, 10) }, (_, i) => url(i + 1, 'feed'));
-      for (const u of urls) await disponible(u);
-      hecho.feed = await publicarPosteo(urls, info.caption);
-      console.log(`✔ posteo publicado (${urls.length} placa/s): ${hecho.feed}`);
-    } catch (e) { fallas++; console.error(`✘ posteo: ${e.message}`); }
+  for (const pub of plan.publicaciones) { // ya vienen por prioridad
+    const placas = pub.placas.map((pl) => ({ ...pl, falta: faltan(registro, pl) }));
+    // Posteo: un carrusel con las placas de feed (de a 10)
+    const feed = placas.filter((pl) => pl.falta.feed && pl.listas?.includes('feed'));
+    for (let i = 0; i < feed.length; i += 10) {
+      const grupo = feed.slice(i, i + 10);
+      if (quedan < 1) { console.log(`… sin cupo de Instagram: el posteo de ${pub.tipo} queda para después.`); break; }
+      try {
+        const urls = grupo.map((pl) => url(pl, 'feed'));
+        for (const u of urls) await disponible(u);
+        const id = await publicarPosteo(urls, pub.caption);
+        quedan--;
+        for (const pl of grupo) await anotar(pl.clave, 'feed', id);
+        console.log(`✔ posteo ${pub.tipo} (${grupo.length} placa/s): ${id}`);
+      } catch (e) { fallas++; console.error(`✘ posteo ${pub.tipo}: ${e.message}`); }
+    }
+    // Historias: una por placa
+    for (const pl of placas.filter((x) => x.falta.historia && x.listas?.includes('historia'))) {
+      if (quedan < 1) { console.log(`… sin cupo de Instagram: la historia ${pl.clave} queda para después.`); continue; }
+      try {
+        await disponible(url(pl, 'historia'));
+        const id = await publicarHistoria(url(pl, 'historia'));
+        quedan--;
+        await anotar(pl.clave, 'historia', id);
+        console.log(`✔ historia ${pl.clave}: ${id}`);
+      } catch (e) { fallas++; console.error(`✘ historia ${pl.clave}: ${e.message}`); }
+    }
   }
-  for (let n = 1; n <= total; n++) {
-    if (hecho.historias[n - 1]) continue;
-    try {
-      await disponible(url(n, 'historia'));
-      hecho.historias[n - 1] = await publicarHistoria(url(n, 'historia'));
-      console.log(`✔ historia ${n}/${total}: ${hecho.historias[n - 1]}`);
-    } catch (e) { fallas++; console.error(`✘ historia ${n}: ${e.message}`); }
-  }
-  hecho.cuando = new Date().toISOString();
-  await guardarJson(REGISTRO, registro);
   if (fallas) process.exitCode = 1;
 }
 
-if (modo === 'generar') await generar();
+if (modo === 'plan') mostrar(planificar(await datos(), await leerJson(REGISTRO, {}), ahora(), fechaArg ? { hoy: fechaArg } : {}));
+else if (modo === 'generar') await generar();
 else if (modo === 'publicar') await publicar();
 else if (modo === 'verificar') {
   if (!hayCredenciales()) { console.error('Faltan los secretos IG_USER_ID / IG_ACCESS_TOKEN en GitHub.'); process.exit(1); }
@@ -127,4 +175,4 @@ else if (modo === 'verificar') {
     process.exit(1);
   }
 }
-else { console.error('Uso: node scripts/hoy.js generar|publicar|verificar [AAAA-MM-DD]'); process.exit(2); }
+else { console.error('Uso: node scripts/hoy.js plan|generar|publicar|verificar [AAAA-MM-DD]'); process.exit(2); }

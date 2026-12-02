@@ -1,0 +1,141 @@
+// Qué tiene que publicar el bot ahora. Función pura: datos + registro de lo publicado + hora → publicaciones pendientes.
+//
+// Cada placa tiene una clave única. El registro (public/hoy/publicado.json) guarda por clave el id de la historia
+// y del posteo, así que nada se publica dos veces aunque el bot corra muchas veces por día.
+//
+//   Pieza       Cuándo                                          Historia  Posteo
+//   hoy         día de partido, 9 a 21 h, antes de que empiece   sí        sí (carrusel)
+//   resultado   hasta 30 horas después del partido               sí        sí (carrusel)
+//   jornada     natación: hasta 10 días después de la jornada    sí        sí
+//   racha       al llegar a 3, 5, 7, 10… ganados / 5, 8, 10… inv sí        sí
+//   agenda      lunes de 9 a 21 h: lo que se juega en la semana  sí        sí (carrusel)
+//   resumen     lunes desde las 12 h: los resultados de la semana sí       sí (carrusel)
+//   tabla       después de cada fecha, con la tabla actualizada  sí        no
+import { partidosDelDia, textoPublicacion, diaDe } from '../../public/hoy-datos.js';
+import {
+  sumarDias, diaSemana, lunesDe, esNatacion, resultadosEntre, agendaEntre, racha, esHito, tabla, ultimoJugado,
+  textoResultados, textoResumen, textoAgenda, textoRachas,
+} from '../../public/piezas.js';
+
+const TZ = 'America/Argentina/Buenos_Aires';
+const HORA = 3600e3;
+/** Filas por placa en las listas (agenda y resumen). */
+export const POR_PAGINA = { historia: 8, feed: 5 };
+const PRIORIDAD = { hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6 };
+
+export const horaAR = (ahora) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(ahora));
+
+/** Nombre de archivo a partir de la clave. */
+export const slug = (clave) => clave.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/**
+ * El registro viejo guardaba "Hoy juega" por día: { "2026-11-30": { feed, historias: [...] } }.
+ * Esos días se toman como completos.
+ */
+const hoyViejo = (registro, dia) => !!registro[dia]?.feed;
+
+/** ¿Falta algo de esta placa? */
+function faltan(registro, placa) {
+  const r = registro[placa.clave] || {};
+  return { historia: placa.formatos.includes('historia') && !r.historia, feed: placa.formatos.includes('feed') && !r.feed };
+}
+
+function paginas(items, formato) {
+  const n = POR_PAGINA[formato];
+  return Array.from({ length: Math.ceil(items.length / n) }, (_, i) => i);
+}
+
+/**
+ * @param datos     public/data/quilmes.json
+ * @param registro  public/hoy/publicado.json
+ * @param ahora     Date
+ * @param opciones  { hoy: 'AAAA-MM-DD' } fuerza solo el "Hoy juega" de ese día (botón manual), sin mirar la hora.
+ * @returns {{ dia: string, publicaciones: Array<{ tipo, prioridad, caption, placas: Array<{ clave, archivo, params, formatos }> }> }}
+ */
+export function planificar(datos, registro = {}, ahora = new Date(), opciones = {}) {
+  const dia = opciones.hoy || diaDe(ahora);
+  const hora = horaAR(ahora);
+  const t = ahora.getTime();
+  const pubs = [];
+  const agregar = (tipo, caption, placas) => {
+    const pendientes = placas.filter((p) => { const f = faltan(registro, p); return f.historia || f.feed; });
+    if (pendientes.length) pubs.push({ tipo, prioridad: PRIORIDAD[tipo], caption, placas: pendientes.map((p) => ({ ...p, archivo: slug(p.clave) })) });
+  };
+
+  // ---- Hoy juega Quilmes ----
+  if (opciones.hoy || (hora >= 9 && hora <= 21)) {
+    const partidos = partidosDelDia(datos, dia);
+    const falta = opciones.hoy ? partidos : partidos.some((p) => new Date(p.fecha).getTime() > t) ? partidos : [];
+    if (falta.length && !hoyViejo(registro, dia)) {
+      // Si el posteo del día ya salió (con los partidos que había a la mañana), los que se agreguen después van solo en historia.
+      const claves = falta.map((p) => `hoy|${dia}|${p.secId}|${p.fecha}`);
+      const yaHayPosteo = claves.some((c) => registro[c]?.feed);
+      agregar('hoy', textoPublicacion(falta), falta.map((p, i) => ({
+        clave: claves[i],
+        params: { tipo: 'hoy', fecha: dia, sec: p.secId, t: p.fecha },
+        formatos: yaHayPosteo && !registro[claves[i]]?.feed ? ['historia'] : ['historia', 'feed'],
+      })));
+    }
+  }
+  if (opciones.hoy) return { dia, publicaciones: pubs };
+
+  // De 1 a 8 de la mañana no se publica nada.
+  if (hora >= 1 && hora < 9) return { dia, publicaciones: [] };
+
+  // ---- Resultados ----
+  const recientes = resultadosEntre(datos, sumarDias(dia, -10), dia).filter((x) => {
+    const pasaron = t - new Date(x.fecha).getTime();
+    return x.tipo === 'jornada' ? pasaron < 10 * 24 * HORA : pasaron > 0 && pasaron < 30 * HORA;
+  });
+  agregar('resultado', textoResultados(recientes), recientes.map((x) => x.tipo === 'jornada'
+    ? { clave: `jornada|${x.secId}|${x.numero}`, params: { tipo: 'jornada', sec: x.secId, numero: x.numero }, formatos: ['historia', 'feed'] }
+    : { clave: `resultado|${x.secId}|${x.fecha}`, params: { tipo: 'resultado', sec: x.secId, t: x.fecha }, formatos: ['historia', 'feed'] }));
+
+  // ---- Rachas (solo justo después del partido que la estira) ----
+  const rachas = (datos.secciones || []).map(racha).filter((r) => r && esHito(r) && t - new Date(r.ultimo.fecha).getTime() < 30 * HORA);
+  agregar('racha', textoRachas(rachas), rachas.map((r) => ({
+    clave: `racha|${r.secId}|${r.tipo}|${r.valor}|${r.ultimo.fecha}`,
+    params: { tipo: 'racha', sec: r.secId },
+    formatos: ['historia', 'feed'],
+  })));
+
+  // ---- Agenda de la semana (lunes) ----
+  if (diaSemana(dia) === 1 && hora >= 9 && hora <= 21) {
+    const hasta = sumarDias(dia, 6);
+    const items = agendaEntre(datos, dia, hasta);
+    if (items.length) {
+      agregar('agenda', textoAgenda(items, dia, hasta), ['historia', 'feed'].flatMap((f) => paginas(items, f).map((pag) => ({
+        clave: `agenda|${dia}|${f}|${pag + 1}`,
+        params: { tipo: 'lista', modo: 'agenda', desde: dia, hasta, pag },
+        formatos: [f],
+      }))));
+    }
+  }
+
+  // ---- Resumen de la semana que pasó (lunes, desde el mediodía) ----
+  if (diaSemana(dia) === 1 && hora >= 12) {
+    const desde = sumarDias(lunesDe(dia), -7), hasta = sumarDias(desde, 6);
+    const items = resultadosEntre(datos, desde, hasta);
+    if (items.length) {
+      agregar('resumen', textoResumen(items, desde, hasta), ['historia', 'feed'].flatMap((f) => paginas(items, f).map((pag) => ({
+        clave: `resumen|${desde}|${f}|${pag + 1}`,
+        params: { tipo: 'lista', modo: 'resumen', desde, hasta, pag },
+        formatos: [f],
+      }))));
+    }
+  }
+
+  // ---- Tablas (solo historia), cuando ya incluyen el último partido ----
+  const tablas = (datos.secciones || []).filter((s) => !esNatacion(s)).map((s) => ({ s, tb: tabla(s), ult: ultimoJugado(s) }))
+    .filter(({ tb, ult }) => tb && ult && t - new Date(ult.fecha).getTime() < 30 * HORA && ult.dia >= sumarDias(dia, -2));
+  agregar('tabla', '', tablas.map(({ s, tb }) => ({
+    clave: `tabla|${s.id}|${tb.quilmes.pj ?? tb.quilmes.pts}`,
+    params: { tipo: 'tabla', sec: s.id },
+    formatos: ['historia'],
+  })));
+
+  return { dia, publicaciones: pubs.sort((a, b) => a.prioridad - b.prioridad) };
+}
+
+/** Lo que falta publicar de una placa según el registro actual (se vuelve a mirar justo antes de publicar). */
+export { faltan };

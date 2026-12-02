@@ -1,45 +1,49 @@
-/* Placa "Hoy juega Quilmes": tipografía grande y líneas, sin cajas. */
+/* Placas del bot: tipografía grande y líneas, sin cajas. Los colores salen del tema de cada deporte (placa.js). */
 @font-face {
   font-family: Archivo;
   src: url(fonts/archivo-variable.woff2) format('woff2-variations'), url(fonts/archivo-variable.woff2) format('woff2');
   font-weight: 100 900;
   font-stretch: 62% 125%;
 }
-:root { --azul: #232f5f; --hondo: #182250; --blanco: #ffffff; --tenue: #a6b0d6; --linea: rgba(255, 255, 255, .22); }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #0b1030; }
-body { font-family: Archivo, system-ui, sans-serif; color: var(--blanco); }
-#placas { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+body { font-family: Archivo, system-ui, sans-serif; }
+#placas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px; padding: 40px; }
 .solo #placas { padding: 0; gap: 0; }
 
 .placa {
+  --fondo: #232f5f; --texto: #fff; --tenue: #a6b0d6; --linea: rgba(255, 255, 255, .22);
+  --verde: #5fd394; --rojo: #ff7b72; --gris: #c9cfe6;
   position: relative;
   width: 1080px; height: 1920px;
-  background: var(--azul);
+  background: var(--fondo); color: var(--texto);
   padding: 110px 96px 90px;
   display: flex; flex-direction: column;
   overflow: hidden;
 }
 .placa.feed { height: 1350px; padding: 80px 88px 70px; }
+.placa > *:not(.motivo):not(.fondo) { position: relative; }
 /* Vista previa: placas en chico */
 body:not(.solo) .placa { zoom: .4; }
 
-/* Escudo grande de fondo, apenas visible */
+/* Fondo: dibujo del deporte o escudo grande, apenas visibles */
+.placa .motivo { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--texto); opacity: .09; }
+.placa[data-dep="basquet"] .motivo { opacity: .08; }
+.placa[data-dep="hockey"] .motivo, .placa[data-dep="tenis"] .motivo { opacity: .13; }
 .placa .fondo { position: absolute; right: -170px; bottom: 150px; width: 820px; opacity: .07; }
 .placa.feed .fondo { width: 640px; right: -140px; bottom: 60px; }
 
-/* Encabezado: HOY JUEGA / QUILMES */
-.cab { display: grid; gap: 6px; padding-bottom: 46px; border-bottom: 3px solid var(--blanco); }
+/* Encabezado */
+.cab { display: grid; gap: 6px; padding-bottom: 46px; border-bottom: 3px solid var(--texto); }
 .cab small { font: 700 40px/1 Archivo; font-stretch: 125%; letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); }
-.cab strong { font: 900 150px/.84 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.045em; }
+.cab strong { font: 900 150px/.84 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.045em; white-space: nowrap; }
 .feed .cab { padding-bottom: 34px; }
 .feed .cab small { font-size: 32px; }
 .feed .cab strong { font-size: 136px; }
-.cab strong { white-space: nowrap; }
 
 /* Deporte y categoría */
 .dep { display: flex; align-items: center; gap: 22px; margin-top: 48px; }
-.dep svg { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.ico { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; flex: none; }
 .dep b { font: 900 64px/1 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; }
 .dep span { font: 600 34px/1.2 Archivo; letter-spacing: .06em; text-transform: uppercase; color: var(--tenue); }
 .dep div { display: grid; gap: 10px; }
@@ -47,18 +51,56 @@ body:not(.solo) .placa { zoom: .4; }
 .feed .dep b { font-size: 52px; }
 .feed .dep span { font-size: 28px; }
 
-/* El cruce */
-.cruce { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 26px; container-type: inline-size; }
-.cruce .eq { font: 900 min(150px, calc(100cqw / (var(--n, 7) * 1.02)))/.92 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.035em; }
+/* Hoy juega: el cruce */
+.cruce, .marcador { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 26px; container-type: inline-size; }
+.eq { font: 900 min(150px, calc(100cqw / (var(--n, 7) * 1.02)))/.92 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.035em; }
 .cruce .eq.otro { color: var(--tenue); }
-.cruce .vs { display: flex; align-items: center; gap: 24px; font: 700 34px/1 Archivo; letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); }
-.cruce .vs::after { content: ''; flex: 1; height: 2px; background: var(--linea); }
-.cruce .vs .escudo { width: 64px; }
-.feed .cruce .eq { font-size: min(120px, calc(100cqw / (var(--n, 7) * 1.02))); }
+.vs { display: flex; align-items: center; gap: 24px; font: 700 34px/1 Archivo; letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); }
+.vs::after { content: ''; flex: 1; height: 2px; background: var(--linea); }
+.vs .escudo { width: 64px; }
+.feed .eq { font-size: min(120px, calc(100cqw / (var(--n, 7) * 1.02))); }
 
-/* Hora, cancha y torneo */
-.datos { display: grid; grid-template-columns: auto 1fr; gap: 0 56px; align-items: end; padding-top: 42px; border-top: 3px solid var(--blanco); }
-.datos .hora { font: 800 230px/.8 Archivo; font-stretch: 62%; letter-spacing: -.02em; }
+/* Resultado: nombre y tantos en la misma línea */
+.marcador .fila { display: flex; align-items: baseline; gap: 30px; color: var(--tenue); }
+.marcador .fila.propio { color: var(--texto); }
+.marcador .eq { flex: 1; font-size: min(120px, calc(78cqw / (var(--n, 7) * 1.02))); }
+.marcador .fila b { font: 800 210px/.8 Archivo; font-stretch: 62%; letter-spacing: -.02em; }
+.feed .marcador .eq { font-size: min(100px, calc(78cqw / (var(--n, 7) * 1.02))); }
+.feed .marcador .fila b { font-size: 160px; }
+
+/* Número grande: racha y puesto de natación */
+.grande { flex: 1; display: flex; align-items: center; gap: 44px; }
+.grande b { font: 800 520px/.76 Archivo; font-stretch: 62%; letter-spacing: -.04em; }
+.grande span { font: 800 64px/1.05 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; }
+.feed .grande b { font-size: 360px; }
+.feed .grande span { font-size: 50px; }
+.forma { list-style: none; margin: 0 0 56px; padding: 0; display: flex; gap: 14px; }
+.forma li { width: 76px; padding-top: 14px; border-top: 8px solid var(--texto); font: 900 44px/1 Archivo; font-stretch: 125%; }
+.feed .forma { margin-bottom: 36px; }
+.medallas { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.medallas li { display: grid; gap: 8px; padding-top: 18px; border-top: 8px solid var(--c); }
+.medallas li:nth-child(1) { --c: #f2c94c; } .medallas li:nth-child(2) { --c: #d6dbe6; } .medallas li:nth-child(3) { --c: #d58b54; }
+.medallas b { font: 800 130px/.85 Archivo; font-stretch: 62%; }
+.medallas span { font: 700 28px/1 Archivo; letter-spacing: .22em; text-transform: uppercase; color: var(--tenue); }
+.feed .medallas { margin-bottom: 34px; }
+.feed .medallas b { font-size: 96px; }
+
+/* Tabla */
+.tabla { flex: 1; margin: 44px 0 40px; border-collapse: collapse; align-self: stretch; font: 700 40px/1 Archivo; color: var(--tenue); }
+.tabla th { font: 600 24px/1 Archivo; letter-spacing: .22em; text-transform: uppercase; text-align: right; padding: 0 0 18px; }
+.tabla td { padding: 0; height: 84px; border-top: 2px solid var(--linea); text-align: right; font-variant-numeric: tabular-nums; }
+.tabla td:nth-child(1) { width: 80px; text-align: left; }
+.tabla td:nth-child(2) { text-align: left; max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabla td:nth-child(3) { width: 110px; }
+.tabla td:nth-child(4) { width: 130px; }
+.tabla tr.propio td { color: var(--texto); font-weight: 900; font-size: 46px; }
+.feed .tabla { margin: 30px 0 26px; font-size: 34px; }
+.feed .tabla td { height: 70px; }
+.feed .tabla tr.propio td { font-size: 38px; }
+
+/* Hora, cancha y torneo (o el dato principal de cada placa) */
+.datos { display: grid; grid-template-columns: auto 1fr; gap: 0 56px; align-items: end; padding-top: 42px; border-top: 3px solid var(--texto); }
+.datos .hora { font: 800 230px/.8 Archivo; font-stretch: 62%; letter-spacing: -.02em; white-space: nowrap; }
 .datos .hora small { display: block; margin-top: 18px; font: 700 30px/1 Archivo; font-stretch: 100%; letter-spacing: .24em; text-transform: uppercase; color: var(--tenue); }
 .datos ul { list-style: none; margin: 0; padding: 0 0 6px; display: grid; gap: 22px; }
 .datos li { display: grid; gap: 6px; font: 700 36px/1.2 Archivo; }
@@ -67,9 +109,29 @@ body:not(.solo) .placa { zoom: .4; }
 .feed .datos .hora { font-size: 170px; }
 .feed .datos li { font-size: 30px; }
 
+/* Listas de la semana (agenda y resumen) */
+.sub { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 40px; }
+.sub b { white-space: nowrap; font: 900 64px/1 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; }
+.sub span { white-space: nowrap; font: 700 28px/1 Archivo; letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); }
+.lista { flex: 1; list-style: none; margin: 36px 0 0; padding: 0; }
+.lista li { display: grid; grid-template-columns: 110px 56px 1fr auto; align-items: center; gap: 26px; height: 150px; border-top: 2px solid var(--linea); }
+.lista .cuando { display: grid; gap: 4px; font: 700 24px/1 Archivo; letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); }
+.lista .cuando b { font: 900 60px/.9 Archivo; font-stretch: 125%; letter-spacing: -.02em; color: var(--texto); }
+.lista .ico { width: 52px; height: 52px; }
+.lista .quien { display: grid; gap: 10px; min-width: 0; font: 800 42px/1.05 Archivo; }
+.lista .quien, .lista .quien small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista .quien small { font: 600 24px/1 Archivo; letter-spacing: .16em; text-transform: uppercase; color: var(--tenue); }
+.lista .der { display: flex; align-items: center; gap: 18px; }
+.lista .der b { font: 800 76px/1 Archivo; font-stretch: 62%; }
+.lista .der i { font: 900 30px/1 Archivo; font-style: normal; width: 44px; padding-top: 8px; border-top: 6px solid; text-align: center; }
+.r-G { color: var(--verde); } .r-E { color: var(--gris); } .r-P { color: var(--rojo); }
+.feed .sub { margin-top: 30px; }
+.feed .sub b { font-size: 52px; }
+.feed .lista { margin-top: 24px; }
+.feed .lista li { height: 136px; }
+
 .pie { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 48px; font: 700 28px/1 Archivo; letter-spacing: .06em; color: var(--tenue); white-space: nowrap; }
-.pie span:last-child { text-transform: uppercase; letter-spacing: .16em; }
-.pie .escudo { width: 44px; }
+.pie span:last-child { text-transform: uppercase; letter-spacing: .16em; overflow: hidden; text-overflow: ellipsis; }
 .feed .pie { margin-top: 32px; font-size: 24px; }
 
 .escudo { display: block; aspect-ratio: 612 / 694; }
