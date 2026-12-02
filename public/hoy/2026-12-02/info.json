@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-02",
+  "caption": "Hoy juega Quilmes, miércoles 2 de diciembre.\n\nBásquet · Mayores masculino\nLos Andes vs Quilmes, 21:30 h en Los Andes - Santiago Agosti\n\nFixture, resultados y tablas de todos los deportes: quilmes-agenda.vercel.app\n\n#Quilmes #ElDecano #QuilmesAC",
+  "partidos": [
+    {
+      "secId": "basquet",
+      "deporte": "basquet",
+      "deporteNombre": "Básquet",
+      "categoria": "Mayores masculino",
+      "propio": "Quilmes",
+      "rival": "Los Andes",
+      "esLocal": false,
+      "fecha": "2026-12-02T21:30:00-03:00",
+      "hora": "21:30",
+      "lugar": "Los Andes - Santiago Agosti",
+      "torneo": "Torneo Superior FEBAMBA",
+      "diaTexto": "miércoles 2 de diciembre",
+      "diaCorto": "mié 2 dic"
+    }
+  ]
+}
