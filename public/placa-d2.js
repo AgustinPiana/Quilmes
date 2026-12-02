@@ -13,6 +13,53 @@ const ajustar = (texto, max, ancho, factor = 0.53) => {
 };
 const VEREDICTO = { G: 'Victoria', E: 'Empate', P: 'Derrota' };
 
+// ---------- Pelota de fútbol de verdad ----------
+// Icosaedro truncado (12 pentágonos y 20 hexágonos) llevado a la esfera, girado y proyectado: se dibujan las caras
+// que miran al frente, con los pentágonos rellenos. Coordenadas en 0..200 (centro 100, radio 96).
+const pelotaFutbol = (() => {
+  const f = (1 + Math.sqrt(5)) / 2;
+  const V = [];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) V.push([0, a, b * f], [a, b * f, 0], [b * f, 0, a]);
+  const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+  const vecinos = V.map((p, i) => V.map((q, j) => j).filter((j) => j !== i && Math.abs(dist(p, V[j]) - 2) < 1e-6));
+  const mezcla = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+  const norm = (p) => { const l = Math.hypot(...p); return [p[0] / l, p[1] / l, p[2] / l]; };
+  // Rotación: un pentágono mirando casi de frente, con algo de giro para que se vea en 3D
+  const d = norm([0, 1, f]);
+  const giros = [['x', Math.atan2(d[1], d[2])], ['z', 0.3], ['x', -0.42], ['y', 0.5]];
+  const rotar = (p) => giros.reduce(([x, y, z], [eje, a]) => {
+    const c = Math.cos(a), s = Math.sin(a);
+    return eje === 'x' ? [x, y * c - z * s, y * s + z * c] : eje === 'y' ? [x * c + z * s, y, -x * s + z * c] : [x * c - y * s, x * s + y * c, z];
+  }, p);
+  /** Cara: lista de vértices (en 3D); bordes curvos sobre la esfera. */
+  const cara = (pts) => {
+    const r = pts.map((p) => rotar(norm(p)));
+    const centro = rotar(norm(pts.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0])));
+    const borde = [];
+    r.forEach((p, i) => { const q = r[(i + 1) % r.length]; for (let k = 0; k < 6; k++) borde.push(norm(mezcla(p, q, k / 6))); });
+    return { z: centro[2], d: `M${borde.map(([x, y]) => `${(100 + 96 * x).toFixed(1)} ${(100 - 96 * y).toFixed(1)}`).join('L')}Z` };
+  };
+  const ordenar = (centro, pts) => { // vértices de la cara en orden alrededor de su centro
+    const c = norm(centro), u = norm(mezcla(pts[0], c, 0).map((v, i) => v - c[i] * (pts[0][0] * c[0] + pts[0][1] * c[1] + pts[0][2] * c[2])));
+    const w = [c[1] * u[2] - c[2] * u[1], c[2] * u[0] - c[0] * u[2], c[0] * u[1] - c[1] * u[0]];
+    return [...pts].sort((a, b) => Math.atan2(a[0] * w[0] + a[1] * w[1] + a[2] * w[2], a[0] * u[0] + a[1] * u[1] + a[2] * u[2]) - Math.atan2(b[0] * w[0] + b[1] * w[1] + b[2] * w[2], b[0] * u[0] + b[1] * u[1] + b[2] * u[2]));
+  };
+  const pentagonos = V.map((v, i) => cara(ordenar(v, vecinos[i].map((j) => mezcla(v, V[j], 1 / 3)))));
+  const hexagonos = [];
+  V.forEach((_, a) => vecinos[a].forEach((b) => vecinos[b].forEach((c) => {
+    if (a < b && b < c && vecinos[a].includes(c)) {
+      const [A, B, C] = [V[a], V[b], V[c]];
+      const pts = [mezcla(A, B, 1 / 3), mezcla(A, B, 2 / 3), mezcla(B, C, 1 / 3), mezcla(B, C, 2 / 3), mezcla(C, A, 1 / 3), mezcla(C, A, 2 / 3)];
+      hexagonos.push(cara(ordenar([A[0] + B[0] + C[0], A[1] + B[1] + C[1], A[2] + B[2] + C[2]], pts)));
+    }
+  })));
+  const vis = (x) => x.z > -0.05;
+  return `<defs><clipPath id="bola-f"><circle cx="100" cy="100" r="96"/></clipPath></defs><g clip-path="url(#bola-f)">`
+    + hexagonos.filter(vis).map((h) => `<path d="${h.d}"/>`).join('')
+    + pentagonos.filter(vis).map((p) => `<path d="${p.d}" fill="currentColor"/>`).join('')
+    + '</g><circle cx="100" cy="100" r="96"/>';
+})();
+
 // ---------- La pelota con volumen ----------
 function pelota(dep) {
   const t = TEMA[dep] || TEMA.club;
@@ -40,7 +87,7 @@ function pelota(dep) {
     cuerpo = [30, 62, 96, 132, 170].map((r, i) => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="${t.texto}" stroke-width="${7 - i}" opacity="${0.9 - i * 0.16}"/>`).join('')
       + `<circle cx="100" cy="100" r="14" fill="${t.texto}"/>`;
   } else {
-    cuerpo = esfera(100, 100, 96, PELOTA[dep] || '');
+    cuerpo = esfera(100, 100, 96, dep === 'futbol' ? pelotaFutbol : PELOTA[dep] || '', dep === 'futbol' ? 2.6 : 3.2);
   }
   return `<svg class="bola" viewBox="-60 -60 320 320" aria-hidden="true">${defs}${cuerpo}</svg>`;
 }
@@ -61,8 +108,9 @@ function placa(formato, dep, tipo, contenido, { bola = true, banda = 'alta' } = 
 const cab = (x) => `<header class="d2-cab">${escudo(x.deporte || 'club')}<div><b>Quilmes Atlético Club</b><span>${x.deporteNombre ? `${icono(x.deporte)}${esc(x.deporteNombre)} · ${esc(x.categoria)}` : esc(x.sub || 'Agenda del Cervecero')}</span></div></header>`;
 
 /** Titular de dos palabras: la primera calada (solo contorno), la segunda llena. */
-function titulo(a, b, formato) {
-  const w = ANCHO[formato], k = K(formato);
+/** El titular ocupa la columna izquierda: la derecha es de la pelota (salvo en las listas, que no la llevan). */
+function titulo(a, b, formato, ancho = 0.6) {
+  const w = ANCHO[formato] * ancho, k = K(formato);
   const ta = ajustar(a, 300 * k, w), tb = ajustar(b, 300 * k, w);
   return `<h1 class="d2-titulo"><span class="calado" style="font-size:${ta}px">${esc(a)}</span><span style="font-size:${tb}px">${esc(b)}</span></h1>`;
 }
@@ -151,7 +199,7 @@ function lista({ modo, desde, hasta, pag, total, todos, items }, formato) {
   };
   return placa(formato, 'club', 'lista', `
       ${cab({ sub: rango(desde, hasta) })}
-      ${titulo(modo === 'agenda' ? 'Esta' : 'La', 'semana', formato)}
+      ${titulo(modo === 'agenda' ? 'Esta' : 'La', 'semana', formato, 1)}
       <p class="d2-sub"><b>${esc(rango(desde, hasta))}</b>${esc(sub)}</p>
       <ul class="d2-lista">${items.map(fila).join('')}</ul>
       ${pie(total > 1 ? `${pag + 1} de ${total}` : modo === 'agenda' ? 'Agenda' : 'Resultados')}`, { bola: false, banda: 'baja' });

@@ -18,8 +18,8 @@
 .d2 > .barrido { inset: 0; width: 100%; height: 100%; color: var(--texto); }
 
 /* La pelota, protagonista, cortada por el borde */
-.d2 > .bola { width: 760px; right: -210px; top: 250px; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .25)); }
-.d2.feed > .bola { width: 560px; right: -150px; top: 150px; }
+.d2 > .bola { width: 660px; right: -200px; top: 250px; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .25)); }
+.d2.feed > .bola { width: 480px; right: -150px; top: 130px; }
 .d2[data-tipo="tabla"] > .bola { width: 470px; right: -150px; top: 140px; }
 .d2.feed[data-tipo="tabla"] > .bola { width: 360px; right: -120px; top: 90px; }
 .d2[data-dep="natacion"] > .bola { filter: none; opacity: .5; }
@@ -144,3 +144,6 @@
 .d2.feed .d2-lista { margin-top: 26px; gap: 8px; }
 .d2.feed .d2-lista li { height: 116px; }
 .d2.feed .d2-sub b { font-size: 28px; }
+/* En el resultado la fecha ("25 OCT") es más ancha que una hora: un poco más chica para que el torneo respire */
+.d2[data-tipo="resultado"] .d2-info .grande { font-size: 180px; }
+.d2.feed[data-tipo="resultado"] .d2-info .grande { font-size: 128px; }
