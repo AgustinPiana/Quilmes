@@ -373,6 +373,7 @@ details.fixture .resultados { border-top: 0; }
 .pie { max-width: var(--ancho); margin: 0 auto; padding: 40px 16px 30px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; color: var(--gris); font-size: 12px; overflow: hidden; }
 .pie .escudo { width: 30px; }
 .pie p { margin: 0; }
+.pie-ig { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .pie .pie-ano { grid-column: 1 / -1; margin-top: 18px; font: 900 clamp(40px, 12.4vw, 150px)/.8 var(--f); font-stretch: 125%; letter-spacing: -.05em; color: var(--suave); white-space: nowrap; }
 @media (min-width: 900px) { .pie { padding: 44px 32px 36px; } }
 .error-carga { padding: 20px 0; border-top: 1px solid var(--tinta); }
