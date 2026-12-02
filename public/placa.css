@@ -22,7 +22,7 @@ body { font-family: Archivo, system-ui, sans-serif; }
   overflow: hidden;
 }
 .placa.feed { height: 1350px; padding: 80px 88px 70px; }
-.placa > *:not(.motivo):not(.fondo):not(.pelota) { position: relative; }
+.placa:not(.d2) > *:not(.motivo):not(.fondo):not(.pelota) { position: relative; }
 /* Vista previa: placas en chico */
 body:not(.solo) .placa { zoom: .4; }
 

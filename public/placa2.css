@@ -1,0 +1,146 @@
+/* Diseño 2 "afiche". Todo bajo .d2 para no tocar el diseño 1. Colores: los del tema (azules y blanco). */
+.placa.d2 { padding: 92px 88px 70px; background: var(--fondo); }
+.placa.d2.feed { padding: 64px 72px 52px; }
+.d2 > .luz, .d2 > .puntos, .d2 > .barrido, .d2 > .bola, .d2 > .ola { position: absolute; pointer-events: none; }
+.d2 > *:not(.luz):not(.puntos):not(.barrido):not(.bola):not(.ola) { position: relative; }
+
+/* Profundidad: luz arriba a la derecha, viñeta abajo, trama de puntos que se desvanece y un gran arco */
+.d2 > .luz { inset: 0; background:
+  radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--texto) 16%, transparent), transparent 52%),
+  radial-gradient(circle at 10% 100%, color-mix(in srgb, #000 22%, transparent), transparent 60%); }
+.d2[data-dep="basquet"] > .luz, .d2[data-dep="tenis"] > .luz { background:
+  radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--texto) 7%, transparent), transparent 50%),
+  radial-gradient(circle at 0% 0%, #fff, transparent 50%); }
+.d2 > .puntos { top: 0; right: 0; width: 760px; height: 900px; color: var(--texto);
+  background: radial-gradient(currentColor 2.4px, transparent 2.9px) 0 0 / 24px 24px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 68%); mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 68%);
+  opacity: .2; }
+.d2 > .barrido { inset: 0; width: 100%; height: 100%; color: var(--texto); }
+
+/* La pelota, protagonista, cortada por el borde */
+.d2 > .bola { width: 760px; right: -210px; top: 250px; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .25)); }
+.d2.feed > .bola { width: 560px; right: -150px; top: 150px; }
+.d2[data-tipo="tabla"] > .bola { width: 470px; right: -150px; top: 140px; }
+.d2.feed[data-tipo="tabla"] > .bola { width: 360px; right: -120px; top: 90px; }
+.d2[data-dep="natacion"] > .bola { filter: none; opacity: .5; }
+
+/* Banda curva de abajo */
+.d2 > .ola { left: 0; bottom: 0; width: 100%; height: 640px; }
+.d2.feed > .ola { height: 470px; }
+.d2 > .ola.baja { height: 300px; }
+.d2.feed > .ola.baja { height: 230px; }
+
+/* Encabezado: escudo y club */
+.d2-cab { display: flex; align-items: center; gap: 30px; }
+.d2-cab .escudo { width: 138px; flex: none; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .18)); }
+.d2-cab div { display: grid; gap: 14px; }
+.d2-cab b { font: 800 34px/1 Archivo; font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; }
+.d2-cab span { display: flex; align-items: center; gap: 14px; font: 600 26px/1.1 Archivo; letter-spacing: .14em; text-transform: uppercase; color: var(--tenue); }
+.d2-cab .ico { width: 34px; height: 34px; stroke-width: 2; }
+.d2.feed .d2-cab .escudo { width: 108px; }
+.d2.feed .d2-cab b { font-size: 28px; }
+.d2.feed .d2-cab span { font-size: 22px; }
+
+/* Titular condensado: una palabra calada y otra llena */
+.d2-titulo { margin: 64px 0 0; display: grid; font-weight: 900; font-stretch: 62%; line-height: .8; text-transform: uppercase; letter-spacing: -.005em; }
+.d2-titulo span { font-family: Archivo; white-space: nowrap; }
+.calado { color: transparent; -webkit-text-stroke: 4px var(--texto); }
+.d2.feed .d2-titulo { margin-top: 40px; }
+.d2.feed .calado { -webkit-text-stroke-width: 3px; }
+
+/* Hoy juega: el cruce */
+.d2-cruce { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding-bottom: 430px; }
+.d2-cruce .eq { white-space: nowrap; font-family: Archivo; font-weight: 900; font-stretch: 62%; line-height: .86; text-transform: uppercase; }
+.d2-cruce .d2-vs { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--texto); color: var(--fondo); font: 900 34px/1 Archivo; font-style: normal; font-stretch: 125%; text-transform: uppercase; }
+.d2.feed .d2-cruce { padding-bottom: 320px; gap: 12px; }
+.d2.feed .d2-cruce .d2-vs { width: 70px; height: 70px; font-size: 26px; }
+
+/* Resultado: tantos enormes, el que ganó lleno y el otro calado */
+.d2-marcador { flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; align-content: center; gap: 10px; padding-bottom: 300px; }
+.d2-marcador .lado { display: grid; justify-items: center; gap: 18px; text-align: center; }
+.d2-marcador .lado b { font: 900 var(--t)/.8 Archivo; font-stretch: 62%; color: transparent; -webkit-text-stroke: 4px var(--texto); }
+.d2-marcador .lado.gana b { color: var(--texto); -webkit-text-stroke: 0; }
+.d2-marcador .lado span { font: 800 36px/1.05 Archivo; font-stretch: 125%; text-transform: uppercase; color: var(--tenue); max-width: 400px; }
+.d2-marcador .lado.propio span { color: var(--texto); }
+.d2-marcador > i { font: 900 120px/1 Archivo; font-style: normal; color: var(--tenue); margin-top: calc(var(--t) * .25); }
+.d2.feed .d2-marcador { padding-bottom: 300px; }
+.d2.feed .d2-marcador .lado span { font-size: 28px; }
+.d2.feed .d2-marcador > i { font-size: 80px; }
+
+/* Racha */
+.d2-racha { flex: 1; display: flex; align-items: center; gap: 40px; padding-bottom: 300px; }
+.d2-racha > b { font: 900 600px/.78 Archivo; font-stretch: 62%; letter-spacing: -.03em; }
+.d2-racha div { display: grid; gap: 34px; }
+.d2-racha span { font: 900 70px/.95 Archivo; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; }
+.d2-racha ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.d2-racha li { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: var(--texto); color: var(--fondo); font: 900 30px/1 Archivo; }
+.d2-racha li.r-E { background: color-mix(in srgb, var(--texto) 45%, transparent); }
+.d2.feed .d2-racha { padding-bottom: 300px; }
+.d2.feed .d2-racha > b { font-size: 300px; }
+.d2.feed .d2-racha span { font-size: 52px; }
+.d2.feed .d2-racha li { width: 50px; height: 50px; font-size: 24px; }
+
+/* Tabla: filas sin líneas, cebra suave y Quilmes resaltado */
+.d2-tabla { list-style: none; margin: 46px 0 0; padding: 0 0 420px; display: grid; gap: 6px; align-content: start; flex: 1; }
+.d2-tabla li { display: grid; grid-template-columns: 70px 1fr 90px 110px; align-items: center; height: 70px; padding: 0 30px; border-radius: 37px; font: 700 36px/1 Archivo; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.d2-tabla li:nth-child(even):not(.propio) { background: color-mix(in srgb, var(--texto) 6%, transparent); }
+.d2-tabla li span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d2-tabla li span:nth-child(n+3) { text-align: right; }
+.d2-tabla li.th { height: 40px; font: 600 22px/1 Archivo; letter-spacing: .2em; text-transform: uppercase; }
+.d2-tabla li.propio { background: var(--texto); color: var(--fondo); font-weight: 900; font-size: 40px; height: 84px; border-radius: 42px; box-shadow: 0 16px 36px rgba(0, 0, 0, .22); }
+.d2.feed .d2-tabla { margin-top: 22px; padding-bottom: 330px; gap: 4px; }
+.d2.feed .d2-tabla li { height: 60px; font-size: 30px; }
+.d2.feed .d2-tabla li.propio { height: 68px; font-size: 32px; }
+
+/* Natación: puesto y medallas */
+.d2-puesto { flex: 1; display: flex; align-items: center; gap: 36px; }
+.d2-puesto b { font: 900 380px/.78 Archivo; font-stretch: 62%; }
+.d2-puesto span { font: 900 58px/1 Archivo; font-stretch: 125%; text-transform: uppercase; }
+.d2-medallas { list-style: none; margin: 0 0 530px; padding: 0; display: flex; gap: 30px; }
+.d2-medallas li { display: grid; justify-items: center; gap: 14px; }
+.d2-medallas b { display: grid; place-items: center; width: 190px; height: 190px; border-radius: 50%; font: 900 100px/1 Archivo; font-stretch: 62%; background: var(--texto); color: var(--fondo); }
+.d2-medallas li:nth-child(2) b { background: color-mix(in srgb, var(--texto) 62%, var(--fondo)); }
+.d2-medallas li:nth-child(3) b { background: color-mix(in srgb, var(--texto) 30%, var(--fondo)); color: var(--texto); }
+.d2-medallas span { font: 700 24px/1 Archivo; letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); }
+.d2.feed .d2-puesto b { font-size: 210px; }
+
+.d2.feed .d2-medallas { margin-bottom: 330px; }
+.d2.feed .d2-medallas b { width: 96px; height: 96px; font-size: 54px; }
+.d2.feed .d2-medallas span { font-size: 18px; }
+.d2.feed .d2-puesto span { font-size: 36px; }
+
+/* Datos sobre la banda curva */
+.d2-info { position: absolute !important; left: 88px; right: 88px; bottom: 150px; display: grid; grid-template-columns: auto 1fr; gap: 0 54px; align-items: end; color: var(--banda-texto); }
+.d2-info .grande { display: grid; font: 900 250px/.8 Archivo; font-stretch: 62%; letter-spacing: -.01em; }
+.d2-info .grande em { justify-self: start; margin-top: 22px; padding: 12px 22px; border-radius: 30px; background: var(--banda-texto); color: var(--banda); font: 800 24px/1 Archivo; font-style: normal; font-stretch: 100%; letter-spacing: .16em; text-transform: uppercase; }
+.d2-info dl { margin: 0; display: grid; gap: 26px; padding-bottom: 8px; }
+.d2-info dt { font: 700 22px/1 Archivo; letter-spacing: .22em; text-transform: uppercase; opacity: .62; }
+.d2-info dd { margin: 8px 0 0; font: 800 36px/1.15 Archivo; }
+.d2.feed .d2-info { left: 72px; right: 72px; bottom: 112px; }
+.d2.feed .d2-info .grande { font-size: 176px; }
+.d2.feed .d2-info dd { font-size: 29px; }
+.d2.feed .d2-info dl { gap: 18px; }
+
+.d2-pie { position: absolute !important; left: 88px; right: 88px; bottom: 62px; display: flex; justify-content: space-between; gap: 24px; font: 700 26px/1 Archivo; letter-spacing: .06em; color: var(--banda-texto); opacity: .72; white-space: nowrap; }
+.d2-pie span:last-child { text-transform: uppercase; letter-spacing: .16em; overflow: hidden; text-overflow: ellipsis; }
+.d2.feed .d2-pie { left: 72px; right: 72px; bottom: 46px; font-size: 22px; }
+
+/* Listas de la semana */
+.d2-sub { margin: 34px 0 0; display: flex; align-items: center; gap: 22px; font: 700 26px/1 Archivo; letter-spacing: .16em; text-transform: uppercase; color: var(--tenue); }
+.d2-sub b { padding: 14px 26px; border-radius: 34px; background: var(--texto); color: var(--fondo); font: 900 34px/1 Archivo; font-stretch: 125%; letter-spacing: 0; white-space: nowrap; }
+.d2-lista { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 10px; }
+.d2-lista li { display: grid; grid-template-columns: 104px 50px 1fr auto; align-items: center; gap: 24px; height: 128px; padding: 0 30px 0 12px; border-radius: 64px; background: color-mix(in srgb, var(--texto) 6%, transparent); }
+.d2-lista .dia { display: grid; place-items: center; align-content: center; width: 104px; height: 104px; border-radius: 50%; background: var(--texto); color: var(--fondo); font: 700 19px/1 Archivo; letter-spacing: .14em; text-transform: uppercase; }
+.d2-lista .dia b { font: 900 50px/.9 Archivo; font-stretch: 125%; letter-spacing: -.02em; }
+.d2-lista .ico { width: 46px; height: 46px; stroke-width: 1.8; }
+.d2-lista .quien { display: grid; gap: 10px; min-width: 0; font: 800 38px/1.05 Archivo; }
+.d2-lista .quien, .d2-lista .quien small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d2-lista .quien small { font: 600 22px/1 Archivo; letter-spacing: .14em; text-transform: uppercase; color: var(--tenue); }
+.d2-lista .der { display: flex; align-items: center; gap: 14px; }
+.d2-lista .der b { font: 900 70px/1 Archivo; font-stretch: 62%; }
+.d2-lista .der i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font: 900 22px/1 Archivo; font-style: normal; background: var(--texto); color: var(--fondo); }
+.d2-lista .der i.r-E { background: color-mix(in srgb, var(--texto) 45%, transparent); }
+.d2-lista .der i.r-P { background: transparent; color: var(--tenue); box-shadow: inset 0 0 0 3px var(--tenue); }
+.d2.feed .d2-lista { margin-top: 26px; gap: 8px; }
+.d2.feed .d2-lista li { height: 116px; }
+.d2.feed .d2-sub b { font-size: 28px; }

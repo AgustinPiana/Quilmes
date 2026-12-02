@@ -1,0 +1,160 @@
+// Diseño 2 "afiche": titulares condensados (una palabra calada y otra llena), la pelota del deporte con volumen
+// como protagonista, curvas en vez de líneas rectas y una banda curva abajo con los datos.
+// Solo los colores del club: los tonos de azul y blanco de cada tema (placa-comun.js).
+import { TEMA, PELOTA, estilo, escudo, icono, esc, PALABRA } from './placa-comun.js';
+import { ventanaTabla, rango, textoBalance, SITIO } from './piezas.js';
+
+const ANCHO = { historia: 904, feed: 936 }; // ancho útil (sin márgenes)
+const K = (f) => (f === 'feed' ? 0.62 : 1);
+/** Tamaño de letra para que una palabra condensada entre en el ancho disponible. */
+const ajustar = (texto, max, ancho, factor = 0.53) => {
+  const n = Math.max(3, ...String(texto).split(/\s+/).map((w) => w.length));
+  return Math.floor(Math.min(max, ancho / (n * factor)));
+};
+const VEREDICTO = { G: 'Victoria', E: 'Empate', P: 'Derrota' };
+
+// ---------- La pelota con volumen ----------
+function pelota(dep) {
+  const t = TEMA[dep] || TEMA.club;
+  const id = `b-${dep}`;
+  // Sobre azul: pelota blanca con costuras azules. Sobre blanco: pelota azul con costuras blancas.
+  const [luz, sombra, costura] = t.claro ? ['#4a5ca0', '#141b3d', '#ffffff'] : ['#ffffff', '#aab4dc', t.fondo];
+  const defs = `<defs>
+      <radialGradient id="${id}-e" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="${luz}"/><stop offset=".62" stop-color="${luz}" stop-opacity=".93"/><stop offset="1" stop-color="${sombra}"/></radialGradient>
+      <radialGradient id="${id}-s" cx="30%" cy="24%" r="85%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
+      <radialGradient id="${id}-p" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>`;
+  const esfera = (cx, cy, r, dibujo, ancho = 3.2) => `
+      <ellipse cx="${cx}" cy="${cy + r * 1.08}" rx="${r * 0.8}" ry="${r * 0.12}" fill="url(#${id}-p)"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-e)"/>
+      <g transform="translate(${cx - r} ${cy - r}) scale(${r / 100})" fill="none" stroke="${costura}" stroke-width="${ancho}" stroke-linecap="round" stroke-linejoin="round" style="color:${costura}">${dibujo}</g>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-s)"/>
+      <ellipse cx="${cx - r * 0.38}" cy="${cy - r * 0.42}" rx="${r * 0.2}" ry="${r * 0.11}" transform="rotate(-35 ${cx - r * 0.38} ${cy - r * 0.42})" fill="#fff" opacity="${t.claro ? 0.18 : 0.55}"/>`;
+  let cuerpo;
+  if (dep === 'hockey') {
+    // Palo cruzado detrás de la bocha (con hoyuelos)
+    const hoyos = [[-30, -20], [0, -34], [28, -18], [-14, 8], [16, 10], [-30, 26], [2, 34], [30, 28]].map(([x, y]) => `<circle cx="${100 + x}" cy="${100 + y}" r="5" fill="${costura}" opacity=".5"/>`).join('');
+    cuerpo = `<path d="M210 -120 118 150c-10 30-34 48-66 48H-40" fill="none" stroke="${t.texto}" stroke-width="24" stroke-linecap="round" opacity=".9"/>${esfera(150, 150, 70, `<g transform="scale(1)">${hoyos}</g>`, 0)}`;
+  } else if (dep === 'natacion') {
+    // Ondas en el agua
+    cuerpo = [30, 62, 96, 132, 170].map((r, i) => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="${t.texto}" stroke-width="${7 - i}" opacity="${0.9 - i * 0.16}"/>`).join('')
+      + `<circle cx="100" cy="100" r="14" fill="${t.texto}"/>`;
+  } else {
+    cuerpo = esfera(100, 100, 96, PELOTA[dep] || '');
+  }
+  return `<svg class="bola" viewBox="-60 -60 320 320" aria-hidden="true">${defs}${cuerpo}</svg>`;
+}
+
+// ---------- Piezas comunes ----------
+function placa(formato, dep, tipo, contenido, { bola = true, banda = 'alta' } = {}) {
+  const t = TEMA[dep] || TEMA.club;
+  return `<article class="placa d2 ${formato}" data-dep="${esc(dep)}" data-tipo="${tipo}" style="${estilo(dep)};--banda:${t.texto};--banda-texto:${t.fondo}">
+      <div class="luz"></div>
+      <div class="puntos"></div>
+      <svg class="barrido" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="1160" cy="1260" r="1020" fill="currentColor" opacity=".05"/><circle cx="1160" cy="1260" r="760" fill="none" stroke="currentColor" stroke-opacity=".09" stroke-width="3"/><circle cx="-120" cy="420" r="300" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="3"/></svg>
+      ${bola ? pelota(dep) : ''}
+      <svg class="ola ${banda}" viewBox="0 0 1080 700" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C250 10 520 40 760 92S1010 120 1080 60V700H0Z" fill="var(--banda)" opacity=".22"/><path d="M0 150C300 70 600 60 820 112S1020 160 1080 130V700H0Z" fill="var(--banda)"/></svg>
+      ${contenido}
+    </article>`;
+}
+
+const cab = (x) => `<header class="d2-cab">${escudo(x.deporte || 'club')}<div><b>Quilmes Atlético Club</b><span>${x.deporteNombre ? `${icono(x.deporte)}${esc(x.deporteNombre)} · ${esc(x.categoria)}` : esc(x.sub || 'Agenda del Cervecero')}</span></div></header>`;
+
+/** Titular de dos palabras: la primera calada (solo contorno), la segunda llena. */
+function titulo(a, b, formato) {
+  const w = ANCHO[formato], k = K(formato);
+  const ta = ajustar(a, 300 * k, w), tb = ajustar(b, 300 * k, w);
+  return `<h1 class="d2-titulo"><span class="calado" style="font-size:${ta}px">${esc(a)}</span><span style="font-size:${tb}px">${esc(b)}</span></h1>`;
+}
+
+const info = (grande, chica, filas) => `<div class="d2-info">
+        <div class="grande">${esc(grande)}${chica ? `<em>${esc(chica)}</em>` : ''}</div>
+        <dl>${filas.filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      </div>`;
+const pie = (der) => `<footer class="d2-pie"><span>${SITIO}</span><span>${esc(der)}</span></footer>`;
+
+// ---------- Tipos ----------
+function hoy(p, formato) {
+  const w = ANCHO[formato] - 40, k = K(formato);
+  const eq = (t, propio) => `<div class="eq${propio ? '' : ' calado'}" style="font-size:${Math.floor(Math.min(190 * k, w / (Math.max(5, String(t).length) * 0.5)))}px">${esc(t)}</div>`;
+  const [a, b] = p.esLocal ? [eq(p.propio, true), eq(p.rival, false)] : [eq(p.rival, false), eq(p.propio, true)];
+  return placa(formato, p.deporte, 'hoy', `
+      ${cab(p)}
+      ${titulo('Hoy', 'juega', formato)}
+      <div class="d2-cruce">${a}<i class="d2-vs">vs</i>${b}</div>
+      ${info(p.hora, p.esLocal ? 'De local' : 'De visitante', [['Cancha', p.lugar], ['Torneo', p.torneo]])}
+      ${pie(p.diaCorto)}`);
+}
+
+function resultado(x, formato) {
+  const k = K(formato);
+  const lado = (nombre, goles, propio) => `<div class="lado${propio ? ' propio' : ''}${propio && x.res !== 'P' ? ' gana' : ''}${!propio && x.res === 'P' ? ' gana' : ''}"><b>${esc(goles)}</b><span>${esc(nombre)}</span></div>`;
+  const [a, b] = x.esLocal ? [lado(x.propio, x.golesPropio, true), lado(x.rival, x.golesRival, false)] : [lado(x.rival, x.golesRival, false), lado(x.propio, x.golesPropio, true)];
+  const [, dia, mes] = x.diaCorto.split(' ');
+  return placa(formato, x.deporte, 'resultado', `
+      ${cab(x)}
+      ${titulo('Final', VEREDICTO[x.res], formato)}
+      <div class="d2-marcador" style="--t:${Math.round(320 * k)}px">${a}<i>–</i>${b}</div>
+      ${info(dia, `${mes} · ${x.esLocal ? 'de local' : 'de visitante'}`, [['Torneo', x.torneo], ['Cancha', x.lugar]])}
+      ${pie(`${PALABRA[x.res]} ${x.propio}`)}`);
+}
+
+function racha(r, formato) {
+  const u = r.ultimo;
+  return placa(formato, r.deporte, 'racha', `
+      ${cab(r)}
+      ${titulo('En', 'racha', formato)}
+      <div class="d2-racha"><b>${r.valor}</b><div><span>${esc(r.texto)}</span><ol>${r.ultimos.slice(0, 8).reverse().map((x) => `<li class="r-${x}">${esc(x)}</li>`).join('')}</ol></div></div>
+      ${info(`${u.golesPropio}-${u.golesRival}`, 'El último', [['Contra', u.rival], ['Torneo', u.torneo]])}
+      ${pie(u.diaCorto)}`);
+}
+
+function tablaP(tb, formato) {
+  const filas = ventanaTabla(tb, formato === 'feed' ? 4 : 6);
+  const q = tb.quilmes;
+  const reg = tb.deporte === 'basquet' || tb.deporte === 'tenis' ? `${q.pg ?? 0}G ${q.pp ?? 0}P` : `${q.pg ?? 0}G ${q.pe ?? 0}E ${q.pp ?? 0}P`;
+  return placa(formato, tb.deporte, 'tabla', `
+      ${cab(tb)}
+      ${titulo('La', 'tabla', formato)}
+      <ol class="d2-tabla"><li class="th"><span></span><span></span><span>PJ</span><span>Pts</span></li>
+        ${filas.map((f) => `<li${f.esQuilmes ? ' class="propio"' : ''}><span>${esc(f.pos)}</span><span>${esc(f.equipo)}</span><span>${esc(f.pj ?? '')}</span><span>${esc(f.pts)}</span></li>`).join('')}
+      </ol>
+      ${info(`${q.pos}°`, `de ${tb.total}`, [['Zona', tb.nombre], ['Campaña', `${q.pts} puntos · ${reg}`]])}
+      ${pie(tb.competencia)}`, { bola: true });
+}
+
+function jornada(x, formato) {
+  const [num, ...resto] = x.nombre.split(' ');
+  return placa(formato, x.deporte, 'jornada', `
+      ${cab(x)}
+      ${titulo(num, resto.join(' ') || 'jornada', formato)}
+      <div class="d2-puesto"><b>${esc(x.puesto)}°</b><span>de ${esc(x.equipos)} equipos<br>${esc(x.puntos)} puntos</span></div>
+      <ul class="d2-medallas">
+        <li><b>${x.oro}</b><span>${x.oro === 1 ? 'Oro' : 'Oros'}</span></li>
+        <li><b>${x.plata}</b><span>${x.plata === 1 ? 'Plata' : 'Platas'}</span></li>
+        <li><b>${x.bronce}</b><span>${x.bronce === 1 ? 'Bronce' : 'Bronces'}</span></li>
+      </ul>
+      ${info(String(x.oro + x.plata + x.bronce), 'Medallas', [['Torneo', x.competencia], ['Fecha', x.diaTexto]])}
+      ${pie(x.diaCorto)}`);
+}
+
+function lista({ modo, desde, hasta, pag, total, todos, items }, formato) {
+  const sub = modo === 'resumen' && todos.some((x) => x.tipo === 'partido') ? textoBalance(todos) : `${todos.length} ${todos.length === 1 ? 'partido' : 'partidos'}`;
+  const fila = (x) => {
+    const [dsem, dnum] = x.diaCorto.split(' ');
+    const der = x.tipo === 'jornada' ? `<b>${esc(x.puesto)}°</b>`
+      : modo === 'resumen' ? `<b>${x.golesPropio}-${x.golesRival}</b><i class="r-${x.res}">${x.res}</i>`
+      : `<b>${esc(x.hora)}</b>`;
+    const quien = x.tipo === 'jornada' ? x.competencia : `${x.esLocal ? 'vs' : 'en cancha de'} ${x.rival}`;
+    const sobre = x.tipo === 'jornada' ? `${x.deporteNombre} · ${x.nombre}` : `${x.deporteNombre} · ${x.categoria}`;
+    return `<li><span class="dia"><b>${esc(dnum)}</b>${esc(dsem)}</span>${icono(x.deporte)}<span class="quien">${esc(quien)}<small>${esc(sobre)}</small></span><span class="der">${der}</span></li>`;
+  };
+  return placa(formato, 'club', 'lista', `
+      ${cab({ sub: rango(desde, hasta) })}
+      ${titulo(modo === 'agenda' ? 'Esta' : 'La', 'semana', formato)}
+      <p class="d2-sub"><b>${esc(rango(desde, hasta))}</b>${esc(sub)}</p>
+      <ul class="d2-lista">${items.map(fila).join('')}</ul>
+      ${pie(total > 1 ? `${pag + 1} de ${total}` : modo === 'agenda' ? 'Agenda' : 'Resultados')}`, { bola: false, banda: 'baja' });
+}
+
+export default { hoy, resultado, jornada, racha, tabla: tablaP, lista };

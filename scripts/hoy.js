@@ -57,6 +57,8 @@ async function generar() {
   });
   await new Promise((ok) => srv.listen(0, ok));
   const { chromium } = await import('playwright');
+  // Diseño de las placas: config.json → instagram.diseno (se puede probar otro con DISENO=2)
+  const diseno = String(process.env.DISENO || JSON.parse(await readFile(path.join(RAIZ, '..', 'config.json'), 'utf8')).instagram?.diseno || 1);
   const navegador = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const carpeta = path.join(RAIZ, 'hoy', plan.dia);
   await mkdir(carpeta, { recursive: true });
@@ -67,7 +69,7 @@ async function generar() {
         for (const formato of pl.formatos) {
           const [ancho, alto] = FORMATOS[formato];
           const pg = await navegador.newPage({ viewport: { width: ancho, height: alto } });
-          await pg.goto(`http://localhost:${srv.address().port}/placa.html?${new URLSearchParams({ ...pl.params, formato })}`);
+          await pg.goto(`http://localhost:${srv.address().port}/placa.html?${new URLSearchParams({ ...pl.params, formato, diseno })}`);
           await pg.waitForSelector('body[data-listo]', { timeout: 30000 });
           const estado = await pg.evaluate(() => document.body.dataset.listo);
           if (estado === 'ok') {
