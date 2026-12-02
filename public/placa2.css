@@ -111,7 +111,7 @@
 
 /* Datos sobre la banda curva */
 .d2-info { position: absolute !important; left: 88px; right: 88px; bottom: 150px; display: grid; grid-template-columns: auto 1fr; gap: 0 54px; align-items: end; color: var(--banda-texto); }
-.d2-info .grande { display: grid; font: 900 250px/.8 Archivo; font-stretch: 62%; letter-spacing: -.01em; }
+.d2-info .grande { display: grid; font: 900 250px/.8 Archivo; text-transform: uppercase; white-space: nowrap; font-stretch: 62%; letter-spacing: -.01em; }
 .d2-info .grande em { justify-self: start; margin-top: 22px; padding: 12px 22px; border-radius: 30px; background: var(--banda-texto); color: var(--banda); font: 800 24px/1 Archivo; font-style: normal; font-stretch: 100%; letter-spacing: .16em; text-transform: uppercase; }
 .d2-info dl { margin: 0; display: grid; gap: 26px; padding-bottom: 8px; }
 .d2-info dt { font: 700 22px/1 Archivo; letter-spacing: .22em; text-transform: uppercase; opacity: .62; }

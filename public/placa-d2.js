@@ -90,12 +90,12 @@ function resultado(x, formato) {
   const k = K(formato);
   const lado = (nombre, goles, propio) => `<div class="lado${propio ? ' propio' : ''}${propio && x.res !== 'P' ? ' gana' : ''}${!propio && x.res === 'P' ? ' gana' : ''}"><b>${esc(goles)}</b><span>${esc(nombre)}</span></div>`;
   const [a, b] = x.esLocal ? [lado(x.propio, x.golesPropio, true), lado(x.rival, x.golesRival, false)] : [lado(x.rival, x.golesRival, false), lado(x.propio, x.golesPropio, true)];
-  const [, dia, mes] = x.diaCorto.split(' ');
+  const [sem, dia, mes] = x.diaCorto.split(' ');
   return placa(formato, x.deporte, 'resultado', `
       ${cab(x)}
       ${titulo('Final', VEREDICTO[x.res], formato)}
       <div class="d2-marcador" style="--t:${Math.round(320 * k)}px">${a}<i>–</i>${b}</div>
-      ${info(dia, `${mes} · ${x.esLocal ? 'de local' : 'de visitante'}`, [['Torneo', x.torneo], ['Cancha', x.lugar]])}
+      ${info(`${dia} ${mes}`, `${sem} · ${x.esLocal ? 'de local' : 'de visitante'}`, [['Torneo', x.torneo], ['Cancha', x.lugar]])}
       ${pie(`${PALABRA[x.res]} ${x.propio}`)}`);
 }
 
