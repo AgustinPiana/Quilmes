@@ -96,7 +96,7 @@ function placaLista({ modo, desde, hasta, pag, total, todos: items, items: parte
     const der = x.tipo === 'jornada' ? `<b>${esc(x.puesto)}°</b>`
       : modo === 'resumen' ? `<b>${x.golesPropio}-${x.golesRival}</b><i class="r-${x.res}">${x.res}</i>`
       : `<b>${esc(x.hora)}</b>`;
-    const quien = x.tipo === 'jornada' ? `${x.competencia}` : `${x.esLocal ? 'vs' : 'en cancha de'} ${x.rival}`;
+    const quien = x.tipo === 'jornada' ? `${x.competencia}` : `vs ${x.rival}`;
     const sobre = x.tipo === 'jornada' ? `${x.deporteNombre} · ${x.nombre}` : `${x.deporteNombre} · ${x.categoria}`;
     return `<li><span class="cuando">${esc(x.diaCorto.split(' ')[0])}<b>${esc(x.diaCorto.split(' ')[1])}</b></span>${icono(x.deporte)}<span class="quien">${esc(quien)}<small>${esc(sobre)}</small></span><span class="der">${der}</span></li>`;
   };

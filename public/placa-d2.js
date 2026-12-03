@@ -193,9 +193,9 @@ function lista({ modo, desde, hasta, pag, total, todos, items }, formato) {
     const der = x.tipo === 'jornada' ? `<b>${esc(x.puesto)}°</b>`
       : modo === 'resumen' ? `<b>${x.golesPropio}-${x.golesRival}</b><i class="r-${x.res}">${x.res}</i>`
       : `<b>${esc(x.hora)}</b>`;
-    const quien = x.tipo === 'jornada' ? x.competencia : `${x.esLocal ? 'vs' : 'en cancha de'} ${x.rival}`;
+    const quien = x.tipo === 'jornada' ? x.competencia : `vs ${x.rival}`;
     const sobre = x.tipo === 'jornada' ? `${x.deporteNombre} · ${x.nombre}` : `${x.deporteNombre} · ${x.categoria}`;
-    return `<li><span class="dia"><b>${esc(dnum)}</b>${esc(dsem)}</span>${icono(x.deporte)}<span class="quien"><b>${esc(quien)}</b><small>${esc(sobre)}</small></span><span class="der">${der}</span></li>`;
+    return `<li><span class="dia"><b>${esc(dnum)}</b>${esc(dsem)}</span>${icono(x.deporte)}<span class="quien"><b style="font-size:${Math.max(26, Math.min(38, Math.floor(500 / (quien.length * 0.56))))}px">${esc(quien)}</b><small>${esc(sobre)}</small></span><span class="der">${der}</span></li>`;
   };
   return placa(formato, 'club', 'lista', `
       ${cab({ sub: rango(desde, hasta) })}
