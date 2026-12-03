@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-02T23:30:35.701Z",
+  "generado": "2026-12-03T01:00:39.486Z",
   "secciones": [
     {
       "id": "futbol",
@@ -674,8 +674,9 @@
           "estado": "Finalizado"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "futbol-reserva",
@@ -1152,8 +1153,9 @@
           "estado": "Finalizado"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "futbol-femenino",
@@ -1574,8 +1576,9 @@
           "lugar": "Centro Recreativo 19 de Mayo AEFIP"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "basquet",
@@ -1834,17 +1837,18 @@
           "local": "LOS ANDES",
           "visitante": "QUILMES ATLETICO CLUB",
           "esLocal": false,
-          "gl": null,
-          "gv": null,
-          "jugado": false,
-          "estado": "Programado",
+          "gl": 20,
+          "gv": 25,
+          "jugado": true,
+          "estado": "Finalizado",
           "lugar": "LOS ANDES - SANTIAGO AGOSTI",
           "escudoLocal": "https://www.febamba.com/escudos/156/94441",
           "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-19-2-a",
@@ -2034,8 +2038,9 @@
         "categoria": "Caballeros +35",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-16-2-a",
@@ -2248,8 +2253,9 @@
         "categoria": "Caballeros +45",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-16-4-a",
@@ -2461,8 +2467,9 @@
         "categoria": "Caballeros +45",
         "nivel": "Cuarta"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-21-7-a",
@@ -2676,8 +2683,9 @@
         "categoria": "Caballeros +55",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-21-2-a",
@@ -2892,8 +2900,9 @@
         "categoria": "Caballeros +55",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-83-2-a",
@@ -3103,8 +3112,9 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-83-2-b",
@@ -3324,8 +3334,9 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-23-1-a",
@@ -3583,8 +3594,9 @@
         "categoria": "Caballeros +75",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-147-96-2-a",
@@ -3788,8 +3800,9 @@
         "categoria": "Caballeros +40",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-147-82-7-a",
@@ -4001,8 +4014,9 @@
         "categoria": "Caballeros +50",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-147-82-3-a",
@@ -4195,8 +4209,9 @@
         "categoria": "Caballeros +50",
         "nivel": "Tercera"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-147-82-5-a",
@@ -4384,8 +4399,9 @@
         "categoria": "Caballeros +50",
         "nivel": "Quinta"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-147-12-1-a",
@@ -4598,8 +4614,9 @@
         "categoria": "Caballeros +60",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-147-12-2-a",
@@ -4788,8 +4805,9 @@
         "categoria": "Caballeros +60",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-147-22-2-a",
@@ -4990,8 +5008,9 @@
         "categoria": "Caballeros +70",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-147-74-9-a",
@@ -5159,8 +5178,9 @@
         "categoria": "Caballeros +80",
         "nivel": "Unica"
       },
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "natacion-master",
@@ -7530,8 +7550,9 @@
         }
       ],
       "partidos": [],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "hockey-caballeros",
@@ -8078,8 +8099,9 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "hockey-caballeros-b",
@@ -8548,8 +8570,9 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/d/e/4de215aba42e7477.png"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "hockey-damas",
@@ -9096,8 +9119,9 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "hockey-damas-b",
@@ -9644,8 +9668,9 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "hockey-damas-c",
@@ -10192,8 +10217,9 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "hockey-damas-d",
@@ -10740,8 +10766,9 @@
           "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
         }
       ],
-      "actualizado": "2026-12-02T23:30:35.701Z",
-      "desactualizado": false
+      "actualizado": "2026-12-03T01:00:39.486Z",
+      "desactualizado": false,
+      "tablaCambio": null
     }
   ],
   "errores": []
