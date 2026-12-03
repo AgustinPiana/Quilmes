@@ -151,3 +151,10 @@
 .d2[data-tipo="resultado"] .d2-info .grande em { margin-top: 0; }
 .d2[data-tipo="resultado"] .d2-marcador { padding-bottom: 260px; --t: 380px !important; }
 .d2.feed[data-tipo="resultado"] .d2-marcador { padding-bottom: 210px; --t: 240px !important; }
+
+/* Nombres largos en las listas: se cortan con "…" */
+.d2-lista .quien b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: inherit; }
+.d2-lista .quien small { display: block; }
+/* Nombres calados del cruce: contorno proporcional al tamaño y aire entre palabras */
+.d2-cruce .eq.calado { -webkit-text-stroke-width: max(2px, .02em); word-spacing: .12em; }
+.d2-cruce .eq { word-spacing: .08em; }

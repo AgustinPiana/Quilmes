@@ -195,7 +195,7 @@ function lista({ modo, desde, hasta, pag, total, todos, items }, formato) {
       : `<b>${esc(x.hora)}</b>`;
     const quien = x.tipo === 'jornada' ? x.competencia : `${x.esLocal ? 'vs' : 'en cancha de'} ${x.rival}`;
     const sobre = x.tipo === 'jornada' ? `${x.deporteNombre} · ${x.nombre}` : `${x.deporteNombre} · ${x.categoria}`;
-    return `<li><span class="dia"><b>${esc(dnum)}</b>${esc(dsem)}</span>${icono(x.deporte)}<span class="quien">${esc(quien)}<small>${esc(sobre)}</small></span><span class="der">${der}</span></li>`;
+    return `<li><span class="dia"><b>${esc(dnum)}</b>${esc(dsem)}</span>${icono(x.deporte)}<span class="quien"><b>${esc(quien)}</b><small>${esc(sobre)}</small></span><span class="der">${der}</span></li>`;
   };
   return placa(formato, 'club', 'lista', `
       ${cab({ sub: rango(desde, hasta) })}
