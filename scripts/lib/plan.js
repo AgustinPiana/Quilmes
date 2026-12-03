@@ -10,12 +10,12 @@
 //   racha       al llegar a 3, 5, 7, 10… ganados / 5, 8, 10… inv sí        sí
 //   agenda      lunes de 9 a 21 h: lo que se juega en la semana  sí        sí (carrusel)
 //   resumen     lunes desde las 12 h: los resultados de la semana sí       sí (carrusel)
-//   tabla       después de cada fecha, con la tabla actualizada  sí        no
-//   postergado  si un partido ya anunciado cambia de día u hora  sí        no
+//   tabla       después de cada fecha, con la tabla actualizada  sí        sí
+//   postergado  si un partido ya anunciado cambia de día u hora  sí        sí
 import { partidosDelDia, textoPublicacion, diaDe } from '../../public/hoy-datos.js';
 import {
   sumarDias, diaSemana, lunesDe, esNatacion, reprogramado, resultadosEntre, agendaEntre, racha, esHito, tabla, ultimoJugado,
-  textoResultados, textoResumen, textoAgenda, textoRachas,
+  textoResultados, textoResumen, textoAgenda, textoRachas, textoTablas, textoPostergados,
 } from '../../public/piezas.js';
 
 const TZ = 'America/Argentina/Buenos_Aires';
@@ -87,10 +87,10 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
   // ---- Partido anunciado que después se reprogramó: historia avisando la fecha (u hora) nueva ----
   const anunciados = Object.values(registro).map((r) => r?.partido).filter((m) => m && diaDe(m.fecha) >= sumarDias(dia, -2));
   const movidos = anunciados.map((m) => reprogramado(datos, m)).filter(Boolean);
-  agregar('postergado', '', movidos.map((x) => ({
+  agregar('postergado', textoPostergados(movidos), movidos.map((x) => ({
     clave: `postergado|${x.secId}|${x.antes}|${x.fecha}`,
     params: { tipo: 'postergado', sec: x.secId, t: x.fecha, antes: x.antes },
-    formatos: ['historia'],
+    formatos: ['historia', 'feed'],
   })));
 
   // ---- Resultados ----
@@ -141,10 +141,10 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
     .filter(({ s, tb, ult }) => tb && ult && t - new Date(ult.fecha).getTime() < 30 * HORA && ult.dia >= sumarDias(dia, -2)
       // la liga tiene que haber actualizado la tabla después del partido (si no, es la de antes o la de una fase terminada)
       && s.tablaCambio && new Date(s.tablaCambio).getTime() > new Date(ult.fecha).getTime());
-  agregar('tabla', '', tablas.map(({ s, tb }) => ({
+  agregar('tabla', textoTablas(tablas.map(({ tb }) => tb)), tablas.map(({ s, tb }) => ({
     clave: `tabla|${s.id}|${tb.quilmes.pj ?? tb.quilmes.pts}`,
     params: { tipo: 'tabla', sec: s.id },
-    formatos: ['historia'],
+    formatos: ['historia', 'feed'],
   })));
 
   return { dia, publicaciones: pubs.sort((a, b) => a.prioridad - b.prioridad) };

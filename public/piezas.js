@@ -204,3 +204,21 @@ export function textoRachas(rachas) {
   const lineas = rachas.map((r) => `${r.deporteNombre} · ${r.categoria}: ${r.valor} ${r.texto}. El último, ${punto(marcador(r.ultimo))}`);
   return `Quilmes en racha.\n\n${lineas.join('\n\n')}\n\n${cierre}`;
 }
+
+export function textoTablas(tablas) {
+  if (!tablas.length) return '';
+  const lineas = tablas.map((tb) => `${tb.deporteNombre} · ${tb.categoria}: Quilmes está ${tb.quilmes.pos}° de ${tb.total} en ${tb.nombre}, con ${tb.quilmes.pts} puntos.`);
+  return `Así están las tablas.\n\n${lineas.join('\n\n')}\n\n${cierre}`;
+}
+
+export function textoPostergados(items) {
+  if (!items.length) return '';
+  const lineas = items.map((x) => {
+    const cruce = x.esLocal ? `${x.propio} vs ${x.rival}` : `${x.rival} vs ${x.propio}`;
+    return x.mismoDia
+      ? `${x.deporteNombre} · ${x.categoria}\n${cruce}: cambió el horario, ahora es a las ${x.hora} h.`
+      : `${x.deporteNombre} · ${x.categoria}\n${cruce} se pasó al ${x.diaTexto}, a las ${x.hora} h.`;
+  });
+  const cab = items.every((x) => x.mismoDia) ? 'Cambio de horario.' : 'Partido reprogramado.';
+  return `${cab}\n\n${lineas.join('\n\n')}\n\n${cierre}`;
+}

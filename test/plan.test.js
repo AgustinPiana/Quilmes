@@ -72,7 +72,8 @@ test('plan: martes a la mañana, resultado del lunes a la noche, racha y tabla',
   assert.deepEqual(claves(plan, 'resultado'), ['jornada|natacion|8', 'resultado|basquet|2026-11-30T21:30:00-03:00']);
   assert.match(claves(plan, 'racha')[0], /^racha\|basquet\|ganados\|3\|/);
   const tb = plan.publicaciones.find((p) => p.tipo === 'tabla').placas[0];
-  assert.deepEqual(tb.formatos, ['historia'], 'la tabla va solo en historia');
+  assert.deepEqual(tb.formatos, ['historia', 'feed']);
+  assert.match(plan.publicaciones.find((p) => p.tipo === 'tabla').caption, /^Así están las tablas\.\n\nBásquet · Mayores masculino: Quilmes está 2° de 2 en Zona Sur, con 9 puntos\./);
   // Más de 30 h después ya no se publica
   assert.ok(!claves(planificar(datos, {}, ar('2026-12-02T09:05')), 'resultado').some((c) => c.startsWith('resultado|')));
 });
@@ -110,16 +111,18 @@ test('plan: natación publica la jornada aunque FENABA la suba días después', 
   assert.deepEqual(claves(planificar(datos, {}, ar('2026-12-09T10:00')), 'resultado'), []);
 });
 
-test('plan: si un partido ya anunciado se reprograma, avisa una vez en historia con la fecha nueva', () => {
+test('plan: si un partido ya anunciado se reprograma, avisa una vez (historia y posteo) con la fecha nueva', () => {
   // "Hoy juega" del 30/11 anunció Los Andes vs Quilmes a las 21:30; FEBAMBA lo pasó al 2/12.
   const anunciado = { 'hoy|2026-11-30|basquet|2026-11-30T21:30:00-03:00': { feed: '1', historia: '2', partido: { sec: 'basquet', fecha: '2026-11-30T21:30:00-03:00', rival: 'Los Andes' } } };
   const movido = structuredClone(datos);
   movido.secciones[0].partidos = movido.secciones[0].partidos.filter((p) => !p.fecha.startsWith('2026-11-30'));
   const plan = planificar(movido, anunciado, ar('2026-11-30T13:05'));
   assert.deepEqual(claves(plan, 'postergado'), ['postergado|basquet|2026-11-30T21:30:00-03:00|2026-12-02T21:30:00-03:00']);
-  assert.deepEqual(plan.publicaciones.find((p) => p.tipo === 'postergado').placas[0].formatos, ['historia']);
+  const pub = plan.publicaciones.find((p) => p.tipo === 'postergado');
+  assert.deepEqual(pub.placas[0].formatos, ['historia', 'feed']);
+  assert.match(pub.caption, /^Partido reprogramado\.\n\nBásquet · Mayores masculino\nLos Andes vs Quilmes se pasó al miércoles 2 de diciembre, a las 21:30 h\./);
   // Ya avisado: no se repite
-  const yaAvisado = { ...anunciado, 'postergado|basquet|2026-11-30T21:30:00-03:00|2026-12-02T21:30:00-03:00': { historia: '3' } };
+  const yaAvisado = { ...anunciado, 'postergado|basquet|2026-11-30T21:30:00-03:00|2026-12-02T21:30:00-03:00': { historia: '3', feed: '4' } };
   assert.deepEqual(claves(planificar(movido, yaAvisado, ar('2026-11-30T17:05')), 'postergado'), []);
   // Si sigue en su fecha, nada
   assert.deepEqual(claves(planificar(datos, anunciado, ar('2026-11-30T13:05')), 'postergado'), []);
