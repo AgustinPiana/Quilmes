@@ -27,7 +27,13 @@ const errores = [];
 
 function agregar(id, resultado) {
   if (resultado.ok) {
-    secciones.push({ ...resultado.seccion, actualizado: ahora, desactualizado: false });
+    // Cuándo cambió la tabla por última vez: el bot solo publica la tabla si la liga la actualizó después del partido
+    // (si la fase terminó y la tabla quedó vieja, no la publica como si fuera la de ahora).
+    const vieja = previa(id);
+    const tablaCambio = !vieja?.tabla || JSON.stringify(vieja.tabla) !== JSON.stringify(resultado.seccion.tabla)
+      ? (vieja ? ahora : null)
+      : vieja.tablaCambio ?? null;
+    secciones.push({ ...resultado.seccion, actualizado: ahora, desactualizado: false, tablaCambio });
     const s = resultado.seccion;
     console.log(`✔ ${id}: ${s.jornadas ? `${s.jornadas.length} jornadas` : `${s.partidos.length} partidos`}, ${s.tabla?.filas.length ?? 0} equipos en tabla`);
     return;

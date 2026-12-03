@@ -9,7 +9,7 @@ const P = (fecha, local, visitante, esLocal, gl, gv) => ({ fecha: `${fecha}:00-0
 
 const datos = {
   secciones: [
-    { id: 'basquet', deporte: 'basquet', deporteNombre: 'Básquet', titulo: 'Mayores masculino', competencia: 'Superior',
+    { id: 'basquet', deporte: 'basquet', deporteNombre: 'Básquet', titulo: 'Mayores masculino', competencia: 'Superior', tablaCambio: '2026-12-01T01:30:00.000Z',
       tabla: { nombre: 'Zona Sur', filas: [{ pos: 1, equipo: 'LANUS', pts: 10, pj: 5, pg: 5, pp: 0 }, { pos: 2, equipo: 'QUILMES ATLETICO CLUB', pts: 9, pj: 5, pg: 4, pp: 1, esQuilmes: true }] },
       partidos: [
         P('2026-11-10T21:30', 'QUILMES ATLETICO CLUB', 'A', true, 70, 80),
@@ -132,4 +132,12 @@ test('plan: si un partido ya anunciado se reprograma, avisa una vez en historia 
 test('plan: el "Hoy juega" guarda qué partido anunció', () => {
   const pl = planificar(datos, {}, ar('2026-12-02T09:05')).publicaciones.find((p) => p.tipo === 'hoy').placas[0];
   assert.deepEqual(pl.meta, { sec: 'basquet', fecha: '2026-12-02T21:30:00-03:00', rival: 'Los Andes' });
+});
+
+test('plan: la tabla solo sale si la liga la actualizó después del partido', () => {
+  const vieja = structuredClone(datos);
+  vieja.secciones[0].tablaCambio = '2026-11-20T12:00:00.000Z'; // tabla de antes del partido del 30/11 (o de una fase terminada)
+  assert.ok(!tipos(planificar(vieja, {}, ar('2026-12-01T09:05'))).includes('tabla'));
+  delete vieja.secciones[0].tablaCambio;
+  assert.ok(!tipos(planificar(vieja, {}, ar('2026-12-01T09:05'))).includes('tabla'));
 });
