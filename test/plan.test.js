@@ -109,3 +109,27 @@ test('plan: natación publica la jornada aunque FENABA la suba días después', 
   assert.deepEqual(claves(planificar(datos, {}, ar('2026-12-03T10:00')), 'resultado'), ['jornada|natacion|8']);
   assert.deepEqual(claves(planificar(datos, {}, ar('2026-12-09T10:00')), 'resultado'), []);
 });
+
+test('plan: si un partido ya anunciado se reprograma, avisa una vez en historia con la fecha nueva', () => {
+  // "Hoy juega" del 30/11 anunció Los Andes vs Quilmes a las 21:30; FEBAMBA lo pasó al 2/12.
+  const anunciado = { 'hoy|2026-11-30|basquet|2026-11-30T21:30:00-03:00': { feed: '1', historia: '2', partido: { sec: 'basquet', fecha: '2026-11-30T21:30:00-03:00', rival: 'Los Andes' } } };
+  const movido = structuredClone(datos);
+  movido.secciones[0].partidos = movido.secciones[0].partidos.filter((p) => !p.fecha.startsWith('2026-11-30'));
+  const plan = planificar(movido, anunciado, ar('2026-11-30T13:05'));
+  assert.deepEqual(claves(plan, 'postergado'), ['postergado|basquet|2026-11-30T21:30:00-03:00|2026-12-02T21:30:00-03:00']);
+  assert.deepEqual(plan.publicaciones.find((p) => p.tipo === 'postergado').placas[0].formatos, ['historia']);
+  // Ya avisado: no se repite
+  const yaAvisado = { ...anunciado, 'postergado|basquet|2026-11-30T21:30:00-03:00|2026-12-02T21:30:00-03:00': { historia: '3' } };
+  assert.deepEqual(claves(planificar(movido, yaAvisado, ar('2026-11-30T17:05')), 'postergado'), []);
+  // Si sigue en su fecha, nada
+  assert.deepEqual(claves(planificar(datos, anunciado, ar('2026-11-30T13:05')), 'postergado'), []);
+  // Si desaparece sin fecha nueva, tampoco (puede ser un error de la fuente)
+  const sinFecha = structuredClone(movido);
+  sinFecha.secciones[0].partidos = sinFecha.secciones[0].partidos.filter((p) => !/LOS ANDES/.test(p.local));
+  assert.deepEqual(claves(planificar(sinFecha, anunciado, ar('2026-11-30T13:05')), 'postergado'), []);
+});
+
+test('plan: el "Hoy juega" guarda qué partido anunció', () => {
+  const pl = planificar(datos, {}, ar('2026-12-02T09:05')).publicaciones.find((p) => p.tipo === 'hoy').placas[0];
+  assert.deepEqual(pl.meta, { sec: 'basquet', fecha: '2026-12-02T21:30:00-03:00', rival: 'Los Andes' });
+});

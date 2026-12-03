@@ -11,9 +11,10 @@
 //   agenda      lunes de 9 a 21 h: lo que se juega en la semana  sí        sí (carrusel)
 //   resumen     lunes desde las 12 h: los resultados de la semana sí       sí (carrusel)
 //   tabla       después de cada fecha, con la tabla actualizada  sí        no
+//   postergado  si un partido ya anunciado cambia de día u hora  sí        no
 import { partidosDelDia, textoPublicacion, diaDe } from '../../public/hoy-datos.js';
 import {
-  sumarDias, diaSemana, lunesDe, esNatacion, resultadosEntre, agendaEntre, racha, esHito, tabla, ultimoJugado,
+  sumarDias, diaSemana, lunesDe, esNatacion, reprogramado, resultadosEntre, agendaEntre, racha, esHito, tabla, ultimoJugado,
   textoResultados, textoResumen, textoAgenda, textoRachas,
 } from '../../public/piezas.js';
 
@@ -21,7 +22,7 @@ const TZ = 'America/Argentina/Buenos_Aires';
 const HORA = 3600e3;
 /** Filas por placa en las listas (agenda y resumen). */
 export const POR_PAGINA = { historia: 8, feed: 5 };
-const PRIORIDAD = { hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6 };
+const PRIORIDAD = { postergado: 0, hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6 };
 
 export const horaAR = (ahora) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(ahora));
 
@@ -73,6 +74,7 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
       agregar('hoy', textoPublicacion(falta), falta.map((p, i) => ({
         clave: claves[i],
         params: { tipo: 'hoy', fecha: dia, sec: p.secId, t: p.fecha },
+        meta: { sec: p.secId, fecha: p.fecha, rival: p.rival }, // para avisar si después lo reprograman
         formatos: yaHayPosteo && !registro[claves[i]]?.feed ? ['historia'] : ['historia', 'feed'],
       })));
     }
@@ -81,6 +83,15 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
 
   // De 1 a 8 de la mañana no se publica nada.
   if (hora >= 1 && hora < 9) return { dia, publicaciones: [] };
+
+  // ---- Partido anunciado que después se reprogramó: historia avisando la fecha (u hora) nueva ----
+  const anunciados = Object.values(registro).map((r) => r?.partido).filter((m) => m && diaDe(m.fecha) >= sumarDias(dia, -2));
+  const movidos = anunciados.map((m) => reprogramado(datos, m)).filter(Boolean);
+  agregar('postergado', '', movidos.map((x) => ({
+    clave: `postergado|${x.secId}|${x.antes}|${x.fecha}`,
+    params: { tipo: 'postergado', sec: x.secId, t: x.fecha, antes: x.antes },
+    formatos: ['historia'],
+  })));
 
   // ---- Resultados ----
   const recientes = resultadosEntre(datos, sumarDias(dia, -10), dia).filter((x) => {

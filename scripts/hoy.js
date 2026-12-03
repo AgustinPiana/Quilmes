@@ -121,8 +121,10 @@ async function publicar() {
   let quedan = LIMITE_DIARIO - RESERVA - ((await cupo().catch(() => null)) ?? 0);
   let fallas = 0;
   const registro = await leerJson(REGISTRO, {});
-  const anotar = async (clave, campo, id) => {
-    registro[clave] = { ...registro[clave], [campo]: id, cuando: new Date().toISOString() };
+  // Guarda el id publicado; en "Hoy juega" también qué partido se anunció, para avisar si después lo reprograman.
+  const anotar = async (pl, campo, id) => {
+    const clave = pl.clave;
+    registro[clave] = { ...registro[clave], ...(pl.meta ? { partido: pl.meta } : {}), [campo]: id, cuando: new Date().toISOString() };
     await guardarJson(REGISTRO, registro); // después de cada publicación, por si algo falla en el medio
   };
 
@@ -138,7 +140,7 @@ async function publicar() {
         for (const u of urls) await disponible(u);
         const id = await publicarPosteo(urls, pub.caption);
         quedan--;
-        for (const pl of grupo) await anotar(pl.clave, 'feed', id);
+        for (const pl of grupo) await anotar(pl, 'feed', id);
         console.log(`✔ posteo ${pub.tipo} (${grupo.length} placa/s): ${id}`);
       } catch (e) { fallas++; console.error(`✘ posteo ${pub.tipo}: ${e.message}`); }
     }
@@ -149,7 +151,7 @@ async function publicar() {
         await disponible(url(pl, 'historia'));
         const id = await publicarHistoria(url(pl, 'historia'));
         quedan--;
-        await anotar(pl.clave, 'historia', id);
+        await anotar(pl, 'historia', id);
         console.log(`✔ historia ${pl.clave}: ${id}`);
       } catch (e) { fallas++; console.error(`✘ historia ${pl.clave}: ${e.message}`); }
     }

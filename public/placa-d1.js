@@ -1,6 +1,7 @@
 // Diseño 1: tipografía grande y líneas, el dibujo de la cancha y la pelota de fondo.
 import { MOTIVO, PELOTA, estilo, escudo, icono, esc, largo, PALABRA } from './placa-comun.js';
 import { ventanaTabla, rango, balance, textoBalance, SITIO } from './piezas.js';
+import { diaCorto, horaDe } from './hoy-datos.js';
 
 function placa(formato, dep, contenido) {
   const fondo = MOTIVO[dep]
@@ -106,4 +107,16 @@ function placaLista({ modo, desde, hasta, pag, total, todos: items, items: parte
       ${pie(total > 1 ? `${pag + 1} de ${total}` : modo === 'agenda' ? 'Agenda' : 'Resultados')}`);
 }
 
-export default { hoy: placaHoy, resultado: placaResultado, jornada: placaJornada, racha: placaRacha, tabla: placaTabla, lista: placaLista };
+function placaPostergado(x, formato) {
+  const n = Math.max(largo(x.propio), largo(x.rival));
+  const eq = (t, propio) => `<div class="eq${propio ? '' : ' otro'}" style="--n:${n}">${esc(t)}</div>`;
+  const [a, b] = x.esLocal ? [eq(x.propio, true), eq(x.rival, false)] : [eq(x.rival, false), eq(x.propio, true)];
+  return placa(formato, x.deporte, `
+      ${cab(x.mismoDia ? 'Cambio de horario' : 'Partido postergado', 'Quilmes', x.deporte)}
+      ${deporte(x)}
+      <div class="cruce">${a}<div class="vs">contra</div>${b}</div>
+      ${datos(x.hora, x.mismoDia ? 'Hoy' : x.diaCorto, [['Estaba para el', `${diaCorto(x.antes)} · ${horaDe(x.antes)} h`], ['Torneo', x.torneo]])}
+      ${pie(x.diaCorto)}`);
+}
+
+export default { postergado: placaPostergado, hoy: placaHoy, resultado: placaResultado, jornada: placaJornada, racha: placaRacha, tabla: placaTabla, lista: placaLista };

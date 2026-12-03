@@ -142,6 +142,21 @@ export function ventanaTabla(t, n) {
   return t.filas.slice(desde, desde + n);
 }
 
+/**
+ * Un partido que se anunció en "Hoy juega" ({ sec, fecha, rival }) ¿se reprogramó? Devuelve el partido en su
+ * fecha nueva (mismo equipo y mismo rival, todavía sin jugar), o null si sigue igual o si no aparece en ningún lado
+ * (por las dudas no se avisa nada si el partido simplemente desapareció de la fuente).
+ */
+export function reprogramado(datos, anunciado) {
+  const sec = seccion(datos, anunciado.sec);
+  if (!sec || esNatacion(sec)) return null;
+  const mismos = (sec.partidos || []).map((p) => itemPartido(sec, p)).filter((x) => x.rival === anunciado.rival);
+  if (mismos.some((x) => x.fecha === anunciado.fecha)) return null;
+  const nuevo = mismos.filter((x) => !x.res && x.fecha && x.fecha > anunciado.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+  if (!nuevo) return null;
+  return { ...nuevo, antes: anunciado.fecha, mismoDia: diaDe(nuevo.fecha) === diaDe(anunciado.fecha) };
+}
+
 export const ultimoJugado = (sec) => { const p = jugados(sec)[0]; return p ? itemPartido(sec, p) : null; };
 
 // ---------- Textos de las publicaciones ----------

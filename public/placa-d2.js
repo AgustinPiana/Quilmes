@@ -3,6 +3,7 @@
 // Solo los colores del club: los tonos de azul y blanco de cada tema (placa-comun.js).
 import { TEMA, PELOTA, estilo, escudo, icono, esc, PALABRA } from './placa-comun.js';
 import { ventanaTabla, rango, textoBalance, SITIO } from './piezas.js';
+import { diaCorto, horaDe } from './hoy-datos.js';
 
 const ANCHO = { historia: 904, feed: 936 }; // ancho útil (sin márgenes)
 const K = (f) => (f === 'feed' ? 0.62 : 1);
@@ -204,4 +205,17 @@ function lista({ modo, desde, hasta, pag, total, todos, items }, formato) {
       ${pie(total > 1 ? `${pag + 1} de ${total}` : modo === 'agenda' ? 'Agenda' : 'Resultados')}`, { bola: false, banda: 'baja' });
 }
 
-export default { hoy, resultado, jornada, racha, tabla: tablaP, lista };
+/** Un partido ya anunciado que se pasó de día (o de hora). */
+function postergado(x, formato) {
+  const w = ANCHO[formato] - 40, k = K(formato);
+  const eq = (t, propio) => `<div class="eq${propio ? '' : ' calado'}" style="font-size:${Math.floor(Math.min(170 * k, w / (Math.max(5, String(t).length) * 0.5)))}px">${esc(t)}</div>`;
+  const [a, b] = x.esLocal ? [eq(x.propio, true), eq(x.rival, false)] : [eq(x.rival, false), eq(x.propio, true)];
+  return placa(formato, x.deporte, 'postergado', `
+      ${cab(x)}
+      ${x.mismoDia ? titulo('Nuevo', 'horario', formato) : titulo('Nueva', 'fecha', formato)}
+      <div class="d2-cruce">${a}<i class="d2-vs">vs</i>${b}</div>
+      ${info(x.hora, x.mismoDia ? 'Hoy' : x.diaCorto, [['Estaba para el', `${diaCorto(x.antes)} · ${horaDe(x.antes)} h`], ['Torneo', x.torneo]])}
+      ${pie(x.mismoDia ? 'Cambio de horario' : 'Partido postergado')}`);
+}
+
+export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado };
