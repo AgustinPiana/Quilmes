@@ -60,7 +60,9 @@ jobs:
 
       - name: ffmpeg para los Reels
         if: ${{ github.event.inputs.solo_verificar != 'true' }}
-        run: node -e "process.exit(require('fs').existsSync(require('ffmpeg-static')) ? 0 : 1)" || command -v ffmpeg || sudo apt-get install -y ffmpeg
+        # el de ffmpeg-static; si npm no lo bajó, el del sistema (y si tampoco está, se instala)
+        run: |
+          node -e "process.exit(require('fs').existsSync(require('ffmpeg-static')) ? 0 : 1)" || command -v ffmpeg || sudo apt-get install -y ffmpeg
 
       - name: Armar las placas pendientes
         if: ${{ github.event.inputs.solo_verificar != 'true' }}
