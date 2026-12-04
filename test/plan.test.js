@@ -5,7 +5,9 @@ import { racha, esHito, resultadosEntre, agendaEntre, textoResultados, textoResu
 
 // Hora argentina → Date
 const ar = (s) => new Date(`${s}-03:00`);
-const P = (fecha, local, visitante, esLocal, gl, gv) => ({ fecha: `${fecha}:00-03:00`, local, visitante, esLocal, gl, gv, jugado: gl != null, ronda: 'Fecha 1' });
+// Los jugados vienen con el marcador firme desde 3 h después del inicio (como lo deja scripts/lib/envivo.js)
+const P = (fecha, local, visitante, esLocal, gl, gv) => ({ fecha: `${fecha}:00-03:00`, local, visitante, esLocal, gl, gv, jugado: gl != null, ronda: 'Fecha 1',
+  ...(gl != null ? { marcadorDesde: new Date(new Date(`${fecha}:00-03:00`).getTime() + 3 * 3600e3).toISOString() } : {}) });
 
 const datos = {
   secciones: [

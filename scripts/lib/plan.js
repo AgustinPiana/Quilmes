@@ -13,6 +13,7 @@
 //   tabla       después de cada fecha, con la tabla actualizada  sí        sí
 //   postergado  si un partido ya anunciado cambia de día u hora  sí        sí
 import { partidosDelDia, textoPublicacion, diaDe } from '../../public/hoy-datos.js';
+import { firme } from './envivo.js';
 import {
   sumarDias, diaSemana, lunesDe, esNatacion, reprogramado, resultadosEntre, agendaEntre, racha, esHito, tabla, ultimoJugado,
   textoResultados, textoResumen, textoAgenda, textoRachas, textoTablas, textoPostergados,
@@ -96,14 +97,15 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
   // ---- Resultados ----
   const recientes = resultadosEntre(datos, sumarDias(dia, -10), dia).filter((x) => {
     const pasaron = t - new Date(x.fecha).getTime();
-    return x.tipo === 'jornada' ? pasaron < 10 * 24 * HORA : pasaron > 0 && pasaron < 30 * HORA;
+    // el marcador tiene que estar firme (igual en dos actualizaciones): algunas fuentes muestran el parcial en vivo
+    return x.tipo === 'jornada' ? pasaron < 10 * 24 * HORA : pasaron > 0 && pasaron < 30 * HORA && firme(x.marcadorDesde, ahora);
   });
   agregar('resultado', textoResultados(recientes), recientes.map((x) => x.tipo === 'jornada'
     ? { clave: `jornada|${x.secId}|${x.numero}`, params: { tipo: 'jornada', sec: x.secId, numero: x.numero }, formatos: ['historia', 'feed'] }
     : { clave: `resultado|${x.secId}|${x.fecha}`, params: { tipo: 'resultado', sec: x.secId, t: x.fecha }, formatos: ['historia', 'feed'] }));
 
   // ---- Rachas (solo justo después del partido que la estira) ----
-  const rachas = (datos.secciones || []).map(racha).filter((r) => r && esHito(r) && t - new Date(r.ultimo.fecha).getTime() < 30 * HORA);
+  const rachas = (datos.secciones || []).map(racha).filter((r) => r && esHito(r) && t - new Date(r.ultimo.fecha).getTime() < 30 * HORA && firme(r.ultimo.marcadorDesde, ahora));
   agregar('racha', textoRachas(rachas), rachas.map((r) => ({
     clave: `racha|${r.secId}|${r.tipo}|${r.valor}|${r.ultimo.fecha}`,
     params: { tipo: 'racha', sec: r.secId },

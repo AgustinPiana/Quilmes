@@ -8,6 +8,7 @@ import { leerPromiedos } from './sources/promiedos.js';
 import { leerDatafem } from './sources/datafem.js';
 import { leerFenaba } from './sources/fenaba.js';
 import { leerAat } from './sources/aat.js';
+import { marcarEnJuego } from './lib/envivo.js';
 
 const RUTA = new URL('../public/data/quilmes.json', import.meta.url);
 const config = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
@@ -70,6 +71,10 @@ try {
 } catch (e) {
   for (const t of config.ahba.torneos) agregar(t.id, { ok: false, error: e.message });
 }
+
+// Marcadores en vivo: hasta que pase la duración del partido no cuentan como resultado (FEBAMBA no distingue parcial de final)
+const enJuego = marcarEnJuego(secciones, anterior.secciones || [], new Date(ahora));
+if (enJuego) console.log(`… ${enJuego} partido(s) en juego: el marcador todavía no cuenta como resultado.`);
 
 await mkdir(new URL('../public/data/', import.meta.url), { recursive: true });
 await writeFile(RUTA, JSON.stringify({ generado: ahora, secciones, errores }, null, 2) + '\n');

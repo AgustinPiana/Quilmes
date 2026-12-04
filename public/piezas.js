@@ -55,6 +55,7 @@ export function itemPartido(sec, p) {
     torneo: [sec.competencia, p.ronda].filter(Boolean).join(' · '),
     ronda: p.ronda || '',
     res: r,
+    marcadorDesde: p.marcadorDesde || null,
     golesPropio: r ? (p.esLocal ? p.gl : p.gv) : null,
     golesRival: r ? (p.esLocal ? p.gv : p.gl) : null,
   };
