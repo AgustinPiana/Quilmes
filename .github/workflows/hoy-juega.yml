@@ -70,8 +70,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A public/hoy
           git commit -m "Placas para Instagram $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
-          git pull --rebase
-          git push
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "No se pudo subir (intento $i), reintento en 10 s…"; sleep 10; done
+          exit 1
 
       - name: Publicar en Instagram
         if: ${{ github.event.inputs.solo_verificar != 'true' }}
@@ -89,5 +89,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/hoy
           git commit -m "Instagram: publicado $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
-          git pull --rebase
-          git push
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "No se pudo subir (intento $i), reintento en 10 s…"; sleep 10; done
+          exit 1

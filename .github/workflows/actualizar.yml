@@ -48,7 +48,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data
           git commit -m "Datos actualizados $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
-          git push
+          # Si otra tarea subió algo mientras tanto, se trae lo último y se reintenta.
+          # En un choque sobre los datos gana lo de esta corrida, que es lo más nuevo (-X theirs en un rebase = el commit propio).
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            echo "No se pudo subir (intento $i), reintento en 10 s…"
+            sleep 10
+          done
+          exit 1
 
       # El bot no depende de los horarios de GitHub (se saltean): lo dispara esta tarea, que corre con cron-job.org.
       - name: ¿Falta publicar algo en Instagram?
