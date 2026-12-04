@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04T12:45:31.042Z",
+  "generado": "2026-12-04T16:15:28.605Z",
   "secciones": [
     {
       "id": "futbol",
@@ -286,7 +286,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-02-21T20:00:00-03:00",
@@ -297,7 +298,8 @@
           "gl": 0,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-01T17:00:00-03:00",
@@ -308,7 +310,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-14T20:00:00-03:00",
@@ -319,7 +322,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-21T14:00:00-03:00",
@@ -330,7 +334,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-29T16:00:00-03:00",
@@ -341,7 +346,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-05T17:00:00-03:00",
@@ -352,7 +358,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-12T15:00:00-03:00",
@@ -363,7 +370,8 @@
           "gl": 3,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-18T16:30:00-03:00",
@@ -374,7 +382,8 @@
           "gl": 0,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T17:30:00-03:00",
@@ -385,7 +394,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-04T20:00:00-03:00",
@@ -396,7 +406,8 @@
           "gl": 0,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-10T16:00:00-03:00",
@@ -407,7 +418,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-17T17:00:00-03:00",
@@ -418,7 +430,8 @@
           "gl": 0,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-24T16:00:00-03:00",
@@ -429,7 +442,8 @@
           "gl": 0,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-31T17:00:00-03:00",
@@ -440,7 +454,8 @@
           "gl": 2,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-07T17:30:00-03:00",
@@ -451,7 +466,8 @@
           "gl": 0,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-13T17:00:00-03:00",
@@ -462,7 +478,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-20T15:00:00-03:00",
@@ -473,7 +490,8 @@
           "gl": 3,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-04T18:00:00-03:00",
@@ -484,7 +502,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-12T16:00:00-03:00",
@@ -495,7 +514,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-26T19:00:00-03:00",
@@ -506,7 +526,8 @@
           "gl": 0,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-01T15:30:00-03:00",
@@ -517,7 +538,8 @@
           "gl": 3,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-05T19:00:00-03:00",
@@ -528,7 +550,8 @@
           "gl": 2,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-09T17:00:00-03:00",
@@ -539,7 +562,8 @@
           "gl": 1,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-15T19:00:00-03:00",
@@ -550,7 +574,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-23T15:30:00-03:00",
@@ -561,7 +586,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-30T19:00:00-03:00",
@@ -572,7 +598,8 @@
           "gl": 0,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-07T17:00:00-03:00",
@@ -583,7 +610,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-12T17:00:00-03:00",
@@ -594,7 +622,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-20T15:00:00-03:00",
@@ -605,7 +634,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-26T16:00:00-03:00",
@@ -616,7 +646,8 @@
           "gl": 2,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-03T15:00:00-03:00",
@@ -627,7 +658,8 @@
           "gl": 0,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-10T16:00:00-03:00",
@@ -638,7 +670,8 @@
           "gl": 0,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-16T21:00:00-03:00",
@@ -649,7 +682,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-24T17:00:00-03:00",
@@ -660,7 +694,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-01T19:00:00-03:00",
@@ -671,10 +706,11 @@
           "gl": 0,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -963,7 +999,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-23T13:00:00-03:00",
@@ -974,7 +1011,8 @@
           "gl": 1,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-05T13:00:00-03:00",
@@ -985,7 +1023,8 @@
           "gl": 1,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-13T13:00:00-03:00",
@@ -996,7 +1035,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-19T13:00:00-03:00",
@@ -1007,7 +1047,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-26T13:00:00-03:00",
@@ -1018,7 +1059,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-03T17:00:00-03:00",
@@ -1029,7 +1071,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-08T13:00:00-03:00",
@@ -1040,7 +1083,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-16T13:00:00-03:00",
@@ -1051,7 +1095,8 @@
           "gl": 1,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-23T13:00:00-03:00",
@@ -1062,7 +1107,8 @@
           "gl": 0,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-30T13:00:00-03:00",
@@ -1073,7 +1119,8 @@
           "gl": 1,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-06T13:00:00-03:00",
@@ -1084,7 +1131,8 @@
           "gl": 1,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-13T13:00:00-03:00",
@@ -1095,7 +1143,8 @@
           "gl": 1,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-21T13:00:00-03:00",
@@ -1106,7 +1155,8 @@
           "gl": 4,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-29T13:00:00-03:00",
@@ -1117,7 +1167,8 @@
           "gl": 0,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-04T12:00:00-03:00",
@@ -1128,7 +1179,8 @@
           "gl": 2,
           "gv": 4,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-10T12:00:00-03:00",
@@ -1139,7 +1191,8 @@
           "gl": 0,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-17T14:00:00-03:00",
@@ -1150,10 +1203,11 @@
           "gl": 0,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1321,7 +1375,8 @@
           "gv": 11,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Berazategui Auxiliar"
+          "lugar": "Berazategui Auxiliar",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T15:00:00-03:00",
@@ -1333,7 +1388,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-16T15:00:00-03:00",
@@ -1345,7 +1401,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-31T10:00:00-03:00",
@@ -1357,7 +1414,8 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Polideportivo Parque Alberdi"
+          "lugar": "Polideportivo Parque Alberdi",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-06T15:00:00-03:00",
@@ -1369,7 +1427,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-26T19:00:00-03:00",
@@ -1381,7 +1440,8 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Predio Javier Zanetti"
+          "lugar": "Predio Javier Zanetti",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-04T15:00:00-03:00",
@@ -1393,7 +1453,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-18T15:00:00-03:00",
@@ -1405,7 +1466,8 @@
           "gv": 3,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Polideportivo Ernesto Duchini"
+          "lugar": "Polideportivo Ernesto Duchini",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-25T12:00:00-03:00",
@@ -1417,7 +1479,8 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Complejo La Candela"
+          "lugar": "Complejo La Candela",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-01T15:00:00-03:00",
@@ -1429,7 +1492,8 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-08T15:00:00-03:00",
@@ -1441,7 +1505,8 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-23T13:00:00-03:00",
@@ -1453,7 +1518,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Predio Nito San Andrés"
+          "lugar": "Predio Nito San Andrés",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-06T15:15:00-03:00",
@@ -1465,7 +1531,8 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Predio Comunidad Deportiva Real Pilar"
+          "lugar": "Predio Comunidad Deportiva Real Pilar",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-12T15:00:00-03:00",
@@ -1477,7 +1544,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-19T15:00:00-03:00",
@@ -1489,7 +1557,8 @@
           "gv": 4,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Estadio Jorge Arín"
+          "lugar": "Estadio Jorge Arín",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-26T15:00:00-03:00",
@@ -1501,7 +1570,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-14T15:00:00-03:00",
@@ -1513,7 +1583,8 @@
           "gv": 3,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Predio Rancho Taxco"
+          "lugar": "Predio Rancho Taxco",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-17T15:00:00-03:00",
@@ -1525,7 +1596,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-24T15:00:00-03:00",
@@ -1537,7 +1609,8 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-01T10:00:00-03:00",
@@ -1549,7 +1622,8 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Estadio Ricardo Puga"
+          "lugar": "Estadio Ricardo Puga",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-14T15:00:00-03:00",
@@ -1561,7 +1635,8 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Fútbol Juvenil e Infantil del CAQ"
+          "lugar": "Fútbol Juvenil e Infantil del CAQ",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-22T11:00:00-03:00",
@@ -1573,10 +1648,11 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "lugar": "Centro Recreativo 19 de Mayo AEFIP"
+          "lugar": "Centro Recreativo 19 de Mayo AEFIP",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1731,7 +1807,8 @@
           "estado": "Finalizado",
           "lugar": "Quilmes A.C. Sede Central",
           "escudoLocal": "https://www.febamba.com/escudos/82/94325",
-          "escudoVisitante": "https://www.febamba.com/escudos/156/94441"
+          "escudoVisitante": "https://www.febamba.com/escudos/156/94441",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-23T21:30:00-03:00",
@@ -1745,7 +1822,8 @@
           "estado": "Finalizado",
           "lugar": "Quilmes A.C. Sede Central",
           "escudoLocal": "https://www.febamba.com/escudos/82/94325",
-          "escudoVisitante": "https://www.febamba.com/escudos/104/95057"
+          "escudoVisitante": "https://www.febamba.com/escudos/104/95057",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-02T20:30:00-03:00",
@@ -1759,7 +1837,8 @@
           "estado": "Finalizado",
           "lugar": "Microestadio Antonio Rotilli-Club A.Lanus",
           "escudoLocal": "https://www.febamba.com/escudos/63/94315",
-          "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
+          "escudoVisitante": "https://www.febamba.com/escudos/82/94325",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-06T21:30:00-03:00",
@@ -1773,7 +1852,8 @@
           "estado": "Finalizado",
           "lugar": "Quilmes A.C. Sede Central",
           "escudoLocal": "https://www.febamba.com/escudos/82/94325",
-          "escudoVisitante": "https://www.febamba.com/escudos/2676/97008"
+          "escudoVisitante": "https://www.febamba.com/escudos/2676/97008",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-13T21:30:00-03:00",
@@ -1787,7 +1867,8 @@
           "estado": "Finalizado",
           "lugar": "Luis Arribas-Cooperarios de Quilmes",
           "escudoLocal": "https://www.febamba.com/escudos/405/97708",
-          "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
+          "escudoVisitante": "https://www.febamba.com/escudos/82/94325",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-16T21:30:00-03:00",
@@ -1801,7 +1882,8 @@
           "estado": "Finalizado",
           "lugar": "Quilmes A.C. Sede Central",
           "escudoLocal": "https://www.febamba.com/escudos/82/94325",
-          "escudoVisitante": "https://www.febamba.com/escudos/293/94941"
+          "escudoVisitante": "https://www.febamba.com/escudos/293/94941",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-20T21:30:00-03:00",
@@ -1815,7 +1897,8 @@
           "estado": "Finalizado",
           "lugar": "Club Soc. Y Dep. Berazategui",
           "escudoLocal": "https://www.febamba.com/escudos/225/95081",
-          "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
+          "escudoVisitante": "https://www.febamba.com/escudos/82/94325",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-23T21:30:00-03:00",
@@ -1829,7 +1912,8 @@
           "estado": "Finalizado",
           "lugar": "Quilmes A.C. Sede Central",
           "escudoLocal": "https://www.febamba.com/escudos/82/94325",
-          "escudoVisitante": "https://www.febamba.com/escudos/278/97355"
+          "escudoVisitante": "https://www.febamba.com/escudos/278/97355",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-12-02T21:30:00-03:00",
@@ -1843,7 +1927,8 @@
           "estado": "Finalizado",
           "lugar": "LOS ANDES - SANTIAGO AGOSTI",
           "escudoLocal": "https://www.febamba.com/escudos/156/94441",
-          "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
+          "escudoVisitante": "https://www.febamba.com/escudos/82/94325",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-12-07T20:30:00-03:00",
@@ -1860,7 +1945,7 @@
           "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-03T03:01:00.092Z"
     },
@@ -1972,7 +2057,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-30T14:15:00-03:00",
@@ -1983,7 +2069,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-06T16:00:00-03:00",
@@ -1994,7 +2081,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-13T12:30:00-03:00",
@@ -2005,7 +2093,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-11T16:00:00-03:00",
@@ -2016,7 +2105,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-25T12:30:00-03:00",
@@ -2027,7 +2117,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -2052,7 +2143,7 @@
         "categoria": "Caballeros +35",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2175,7 +2266,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-29T12:30:00-03:00",
@@ -2186,7 +2278,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-05T12:30:00-03:00",
@@ -2197,7 +2290,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-26T16:00:00-03:00",
@@ -2208,7 +2302,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-17T14:15:00-03:00",
@@ -2219,7 +2314,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-24T16:00:00-03:00",
@@ -2230,7 +2326,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-31T16:00:00-03:00",
@@ -2241,7 +2338,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -2267,7 +2365,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2390,7 +2488,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-29T12:30:00-03:00",
@@ -2401,7 +2500,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-05T14:15:00-03:00",
@@ -2412,7 +2512,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-12T12:30:00-03:00",
@@ -2423,7 +2524,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-19T12:30:00-03:00",
@@ -2434,7 +2536,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-26T14:15:00-03:00",
@@ -2445,7 +2548,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-17T16:00:00-03:00",
@@ -2456,7 +2560,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -2481,7 +2586,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Cuarta"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2604,7 +2709,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-20T10:45:00-03:00",
@@ -2615,7 +2721,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-11T10:45:00-03:00",
@@ -2626,7 +2733,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-12T10:45:00-03:00",
@@ -2637,7 +2745,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-25T10:45:00-03:00",
@@ -2648,7 +2757,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-08T10:45:00-03:00",
@@ -2659,7 +2769,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-22T10:45:00-03:00",
@@ -2670,7 +2781,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -2697,7 +2809,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2820,7 +2932,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-20T12:30:00-03:00",
@@ -2831,7 +2944,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-04T10:45:00-03:00",
@@ -2842,7 +2956,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-11T12:30:00-03:00",
@@ -2853,7 +2968,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-25T10:45:00-03:00",
@@ -2864,7 +2980,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-15T12:30:00-03:00",
@@ -2875,7 +2992,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-22T12:30:00-03:00",
@@ -2886,7 +3004,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -2914,7 +3033,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3037,7 +3156,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-17T12:30:00-03:00",
@@ -3048,7 +3168,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-24T12:30:00-03:00",
@@ -3059,7 +3180,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-31T12:30:00-03:00",
@@ -3070,7 +3192,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-07T12:30:00-03:00",
@@ -3081,7 +3204,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-14T12:30:00-03:00",
@@ -3092,7 +3216,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-21T12:30:00-03:00",
@@ -3103,7 +3228,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -3126,7 +3252,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3249,7 +3375,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-10T12:30:00-03:00",
@@ -3260,7 +3387,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-17T12:30:00-03:00",
@@ -3271,7 +3399,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-31T12:30:00-03:00",
@@ -3282,7 +3411,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-07T12:30:00-03:00",
@@ -3293,7 +3423,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-21T12:30:00-03:00",
@@ -3304,7 +3435,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-28T12:30:00-03:00",
@@ -3315,7 +3447,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": null,
@@ -3348,7 +3481,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3493,7 +3626,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-04T11:00:00-03:00",
@@ -3504,7 +3638,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-11T11:00:00-03:00",
@@ -3515,7 +3650,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-18T11:00:00-03:00",
@@ -3526,7 +3662,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-25T11:00:00-03:00",
@@ -3537,7 +3674,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-02T11:00:00-03:00",
@@ -3548,7 +3686,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-20T11:00:00-03:00",
@@ -3559,7 +3698,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-12-04T11:00:00-03:00",
@@ -3608,7 +3748,7 @@
         "categoria": "Caballeros +75",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3720,7 +3860,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-22T14:15:00-03:00",
@@ -3731,7 +3872,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-19T14:15:00-03:00",
@@ -3742,7 +3884,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-26T14:15:00-03:00",
@@ -3753,7 +3896,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-03T12:30:00-03:00",
@@ -3764,7 +3908,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-10T12:30:00-03:00",
@@ -3775,7 +3920,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": null,
@@ -3786,7 +3932,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -3814,7 +3961,7 @@
         "categoria": "Caballeros +40",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3937,7 +4084,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-18T12:30:00-03:00",
@@ -3948,7 +4096,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T12:30:00-03:00",
@@ -3959,7 +4108,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-16T12:30:00-03:00",
@@ -3970,7 +4120,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-23T12:30:00-03:00",
@@ -3981,7 +4132,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-30T12:30:00-03:00",
@@ -3992,7 +4144,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-06T14:00:00-03:00",
@@ -4003,7 +4156,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -4028,7 +4182,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4140,7 +4294,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-11T12:30:00-03:00",
@@ -4151,7 +4306,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T14:15:00-03:00",
@@ -4162,7 +4318,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-02T12:30:00-03:00",
@@ -4173,7 +4330,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-16T14:15:00-03:00",
@@ -4184,7 +4342,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-13T12:30:00-03:00",
@@ -4195,7 +4354,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -4223,7 +4383,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Tercera"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4335,7 +4495,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-11T12:30:00-03:00",
@@ -4346,7 +4507,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-18T14:15:00-03:00",
@@ -4357,7 +4519,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T16:00:00-03:00",
@@ -4368,7 +4531,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-16T16:00:00-03:00",
@@ -4379,7 +4543,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-30T14:15:00-03:00",
@@ -4390,7 +4555,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -4413,7 +4579,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Quinta"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4536,7 +4702,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-12T10:45:00-03:00",
@@ -4547,7 +4714,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-19T10:45:00-03:00",
@@ -4558,7 +4726,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-26T10:45:00-03:00",
@@ -4569,7 +4738,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-10T10:45:00-03:00",
@@ -4580,7 +4750,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-17T10:45:00-03:00",
@@ -4591,7 +4762,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-28T10:45:00-03:00",
@@ -4602,7 +4774,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -4628,7 +4801,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4740,7 +4913,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-24T10:45:00-03:00",
@@ -4751,7 +4925,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-19T10:45:00-03:00",
@@ -4762,7 +4937,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-26T12:30:00-03:00",
@@ -4773,7 +4949,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-03T10:45:00-03:00",
@@ -4784,7 +4961,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-10T12:30:00-03:00",
@@ -4795,7 +4973,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -4819,7 +4998,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4931,7 +5110,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-10T10:45:00-03:00",
@@ -4942,7 +5122,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-24T10:45:00-03:00",
@@ -4953,7 +5134,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-15T10:45:00-03:00",
@@ -4964,7 +5146,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-22T10:45:00-03:00",
@@ -4975,7 +5158,8 @@
           "gl": 1,
           "gv": 2,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-12T10:45:00-03:00",
@@ -4986,7 +5170,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": null,
@@ -4997,7 +5182,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -5022,7 +5208,7 @@
         "categoria": "Caballeros +70",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5123,7 +5309,8 @@
           "gl": 0,
           "gv": 3,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-08T10:45:00-03:00",
@@ -5134,7 +5321,8 @@
           "gl": 2,
           "gv": 1,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-22T10:45:00-03:00",
@@ -5145,7 +5333,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-29T10:45:00-03:00",
@@ -5156,7 +5345,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-27T10:45:00-03:00",
@@ -5167,7 +5357,8 @@
           "gl": 3,
           "gv": 0,
           "jugado": true,
-          "estado": "Finalizado"
+          "estado": "Finalizado",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
       "jugadores": [
@@ -5192,7 +5383,7 @@
         "categoria": "Caballeros +80",
         "nivel": "Unica"
       },
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -7564,7 +7755,7 @@
         }
       ],
       "partidos": [],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -7785,7 +7976,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/7/3/7734a8567d95c36f.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-15T16:00:00-03:00",
@@ -7798,7 +7990,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/d/b/1db11118cb4f9ecf.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/d/b/1db11118cb4f9ecf.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-22T16:00:00-03:00",
@@ -7811,7 +8004,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/8/d/d8d2a2783e680e1f.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-29T16:00:00-03:00",
@@ -7824,7 +8018,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/2/a/92a7001067f4f4c4.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-12T16:00:00-03:00",
@@ -7837,7 +8032,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/e/a/1ea2b1e569ba79bb.webp"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/e/a/1ea2b1e569ba79bb.webp",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-19T16:00:00-03:00",
@@ -7850,7 +8046,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-26T16:00:00-03:00",
@@ -7863,7 +8060,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/1/6/9167faf83b5c4f41.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/1/6/9167faf83b5c4f41.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-03T16:00:00-03:00",
@@ -7876,7 +8074,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-10T16:00:00-03:00",
@@ -7889,7 +8088,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/b/f/3bf1f3d5cf562283.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/b/f/3bf1f3d5cf562283.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-17T16:00:00-03:00",
@@ -7902,7 +8102,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/9/4/e94d172e500cab8a.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-31T15:30:00-03:00",
@@ -7915,7 +8116,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-07T16:00:00-03:00",
@@ -7928,7 +8130,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-14T16:00:00-03:00",
@@ -7941,7 +8144,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-21T16:00:00-03:00",
@@ -7954,7 +8158,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/7/3/7734a8567d95c36f.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/7/3/7734a8567d95c36f.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-24T21:30:00-03:00",
@@ -7967,7 +8172,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/8/d/d8d2a2783e680e1f.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/8/d/d8d2a2783e680e1f.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-28T16:00:00-03:00",
@@ -7980,7 +8186,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/d/b/1db11118cb4f9ecf.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-12T16:00:00-03:00",
@@ -7993,7 +8200,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/2/a/92a7001067f4f4c4.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/2/a/92a7001067f4f4c4.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-09T16:00:00-03:00",
@@ -8006,7 +8214,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-06T16:00:00-03:00",
@@ -8019,7 +8228,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-13T16:00:00-03:00",
@@ -8032,7 +8242,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/b/f/3bf1f3d5cf562283.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-23T21:30:00-03:00",
@@ -8045,7 +8256,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/1/6/9167faf83b5c4f41.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-04T16:00:00-03:00",
@@ -8058,7 +8270,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-10T16:00:00-03:00",
@@ -8071,7 +8284,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-12T14:00:00-03:00",
@@ -8084,7 +8298,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/e/a/1ea2b1e569ba79bb.webp",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-21T21:00:00-03:00",
@@ -8097,7 +8312,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/9/4/e94d172e500cab8a.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/9/4/e94d172e500cab8a.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-25T16:00:00-03:00",
@@ -8110,10 +8326,11 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8308,7 +8525,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/d/e/4de215aba42e7477.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-21T16:00:00-03:00",
@@ -8321,7 +8539,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/9/4/f948350a69a99f09.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-28T16:00:00-03:00",
@@ -8334,7 +8553,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/9/8/0985958f304ea13a.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/9/8/0985958f304ea13a.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-05T16:00:00-03:00",
@@ -8347,7 +8567,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/a/4/aa4fb331314cecc0.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-09T16:00:00-03:00",
@@ -8360,7 +8581,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/2/0/92054b678327dd9c.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-12T16:00:00-03:00",
@@ -8373,7 +8595,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/d/b/adbcdfe12687bd90.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-09T16:00:00-03:00",
@@ -8386,7 +8609,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/7/9/2792eb181fcaf023.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-16T16:00:00-03:00",
@@ -8399,7 +8623,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/b/82b9bd01b6735c41.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-17T16:00:00-03:00",
@@ -8412,7 +8637,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/a/4/aa4fb331314cecc0.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/a/4/aa4fb331314cecc0.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-23T16:00:00-03:00",
@@ -8425,7 +8651,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/9/4/f948350a69a99f09.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/9/4/f948350a69a99f09.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-06T16:00:00-03:00",
@@ -8438,7 +8665,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/c/9/5/c956bf219aa5cf5f.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-13T16:00:00-03:00",
@@ -8451,7 +8679,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-23T21:00:00-03:00",
@@ -8464,7 +8693,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/7/9/2792eb181fcaf023.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/7/9/2792eb181fcaf023.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-04T16:00:00-03:00",
@@ -8477,7 +8707,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/b/82b9bd01b6735c41.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/b/82b9bd01b6735c41.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-10T16:00:00-03:00",
@@ -8490,7 +8721,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-12T16:00:00-03:00",
@@ -8503,7 +8735,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/2/0/92054b678327dd9c.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/2/0/92054b678327dd9c.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-18T12:00:00-03:00",
@@ -8516,7 +8749,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/b/f/3bf1f3d5cf562283.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-30T22:00:00-03:00",
@@ -8529,7 +8763,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/b/f/3bf1f3d5cf562283.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/b/f/3bf1f3d5cf562283.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-04T22:00:00-03:00",
@@ -8542,7 +8777,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/d/b/adbcdfe12687bd90.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/d/b/adbcdfe12687bd90.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-13T22:00:00-03:00",
@@ -8555,7 +8791,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/c/9/5/c956bf219aa5cf5f.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/c/9/5/c956bf219aa5cf5f.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-18T22:00:00-03:00",
@@ -8568,7 +8805,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/9/8/0985958f304ea13a.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-11-29T16:00:00-03:00",
@@ -8581,10 +8819,11 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/d/e/4de215aba42e7477.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/d/e/4de215aba42e7477.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8805,7 +9044,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/8/5/2855c5a35c3e4985.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/8/5/2855c5a35c3e4985.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-14T16:00:00-03:00",
@@ -8818,7 +9058,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/4/e/b4ebb6a703f3d055.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/4/e/b4ebb6a703f3d055.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-21T16:00:00-03:00",
@@ -8831,7 +9072,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/2/2/0226efd57d457322.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-28T16:00:00-03:00",
@@ -8844,7 +9086,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/8/3/6837355c8905ea35.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/8/3/6837355c8905ea35.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-11T16:00:00-03:00",
@@ -8857,7 +9100,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/f/b/ffb023bf431c1789.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-18T16:00:00-03:00",
@@ -8870,7 +9114,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/f/9/6f90d1d6db0a3c85.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/f/9/6f90d1d6db0a3c85.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T16:00:00-03:00",
@@ -8883,7 +9128,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/1/6/9167faf83b5c4f41.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-02T16:00:00-03:00",
@@ -8896,7 +9142,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/e/1/7e1461896071840a.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/e/1/7e1461896071840a.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-09T10:30:00-03:00",
@@ -8909,7 +9156,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-16T16:00:00-03:00",
@@ -8922,7 +9170,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/d/b/1db11118cb4f9ecf.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/d/b/1db11118cb4f9ecf.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-30T16:00:00-03:00",
@@ -8935,7 +9184,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/a/4/ea491ec9a1cfe7e3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-06T16:00:00-03:00",
@@ -8948,7 +9198,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/b/6/8b657a1c8b527b21.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/b/6/8b657a1c8b527b21.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-13T16:00:00-03:00",
@@ -8961,7 +9212,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-20T16:00:00-03:00",
@@ -8974,7 +9226,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/8/5/2855c5a35c3e4985.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-27T16:00:00-03:00",
@@ -8987,7 +9240,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/4/e/b4ebb6a703f3d055.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-04T16:00:00-03:00",
@@ -9000,7 +9254,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/2/2/0226efd57d457322.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/2/2/0226efd57d457322.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-11T16:00:00-03:00",
@@ -9013,7 +9268,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/8/3/6837355c8905ea35.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-18T16:00:00-03:00",
@@ -9026,7 +9282,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/f/b/ffb023bf431c1789.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/f/b/ffb023bf431c1789.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-08T16:00:00-03:00",
@@ -9039,7 +9296,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/f/9/6f90d1d6db0a3c85.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-05T16:00:00-03:00",
@@ -9052,7 +9310,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/e/1/7e1461896071840a.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-12T10:30:00-03:00",
@@ -9065,7 +9324,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-22T21:00:00-03:00",
@@ -9078,7 +9338,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/1/6/9167faf83b5c4f41.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/9/1/6/9167faf83b5c4f41.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-26T16:00:00-03:00",
@@ -9091,7 +9352,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/d/b/1db11118cb4f9ecf.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-03T16:00:00-03:00",
@@ -9104,7 +9366,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/a/4/ea491ec9a1cfe7e3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/a/4/ea491ec9a1cfe7e3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-11T16:00:00-03:00",
@@ -9117,7 +9380,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/b/6/8b657a1c8b527b21.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-31T16:00:00-03:00",
@@ -9130,10 +9394,11 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/0/7/407ad4a2a1673020.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9354,7 +9619,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/8/0/b80936e786dd2a9d.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-14T16:00:00-03:00",
@@ -9367,7 +9633,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/f/0/4f0444be47228800.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-21T16:00:00-03:00",
@@ -9380,7 +9647,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/8/9/089f9ebe4abd2226.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/8/9/089f9ebe4abd2226.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-28T16:00:00-03:00",
@@ -9393,7 +9661,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/6/4/d64527b0dd89aebc.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-11T16:00:00-03:00",
@@ -9406,7 +9675,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/f/9/6f90d1d6db0a3c85.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/f/9/6f90d1d6db0a3c85.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-18T16:00:00-03:00",
@@ -9419,7 +9689,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/c/2/6c2140bcbd3b137b.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T16:00:00-03:00",
@@ -9432,7 +9703,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/6/4/364c3153f6e5305e.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/6/4/364c3153f6e5305e.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-02T16:00:00-03:00",
@@ -9445,7 +9717,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/5/a/d5a61b6e6963f2a2.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-09T16:00:00-03:00",
@@ -9458,7 +9731,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/b/82b9bd01b6735c41.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/b/82b9bd01b6735c41.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-16T16:00:00-03:00",
@@ -9471,7 +9745,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/9/4/f948350a69a99f09.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-30T10:30:00-03:00",
@@ -9484,7 +9759,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/6/4/d64527b0dd89aebc.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/6/4/d64527b0dd89aebc.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-06T16:00:00-03:00",
@@ -9497,7 +9773,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/f/4/1f46183743ebbcf3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-13T16:00:00-03:00",
@@ -9510,7 +9787,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/e/3/7e3cd384a873ff5d.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/e/3/7e3cd384a873ff5d.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-20T10:30:00-03:00",
@@ -9523,7 +9801,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/8/0/b80936e786dd2a9d.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/8/0/b80936e786dd2a9d.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-27T16:00:00-03:00",
@@ -9536,7 +9815,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/f/0/4f0444be47228800.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/f/0/4f0444be47228800.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-04T16:00:00-03:00",
@@ -9549,7 +9829,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/8/9/089f9ebe4abd2226.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-11T16:00:00-03:00",
@@ -9562,7 +9843,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/6/4/d64527b0dd89aebc.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/6/4/d64527b0dd89aebc.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-18T16:00:00-03:00",
@@ -9575,7 +9857,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/f/9/6f90d1d6db0a3c85.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-08T16:00:00-03:00",
@@ -9588,7 +9871,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/c/2/6c2140bcbd3b137b.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/c/2/6c2140bcbd3b137b.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-05T16:00:00-03:00",
@@ -9601,7 +9885,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/5/a/d5a61b6e6963f2a2.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/5/a/d5a61b6e6963f2a2.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-12T10:30:00-03:00",
@@ -9614,7 +9899,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/b/82b9bd01b6735c41.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-19T16:00:00-03:00",
@@ -9627,7 +9913,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/6/4/364c3153f6e5305e.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-11T16:00:00-03:00",
@@ -9640,7 +9927,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/f/4/1f46183743ebbcf3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/f/4/1f46183743ebbcf3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-17T16:00:00-03:00",
@@ -9653,7 +9941,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/6/4/d64527b0dd89aebc.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-24T16:00:00-03:00",
@@ -9666,7 +9955,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/9/4/f948350a69a99f09.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/9/4/f948350a69a99f09.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-31T16:00:00-03:00",
@@ -9679,10 +9969,11 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/7/e/3/7e3cd384a873ff5d.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9903,7 +10194,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/f/6/df647746b225b44f.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-14T10:30:00-03:00",
@@ -9916,7 +10208,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/3/4/a34c997344ee6c9b.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/3/4/a34c997344ee6c9b.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-21T16:00:00-03:00",
@@ -9929,7 +10222,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/9/8/0985958f304ea13a.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-28T16:00:00-03:00",
@@ -9942,7 +10236,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/a/4/ea491ec9a1cfe7e3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/a/4/ea491ec9a1cfe7e3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-11T16:00:00-03:00",
@@ -9955,7 +10250,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/b/6/8b657a1c8b527b21.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-18T16:00:00-03:00",
@@ -9968,7 +10264,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/c/2/6c2140bcbd3b137b.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/c/2/6c2140bcbd3b137b.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T10:30:00-03:00",
@@ -9981,7 +10278,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-02T16:00:00-03:00",
@@ -9994,7 +10292,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-09T16:00:00-03:00",
@@ -10007,7 +10306,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/4/8244339c0bacb941.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-16T16:00:00-03:00",
@@ -10020,7 +10320,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/e/d/fed0430385000fd6.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/e/d/fed0430385000fd6.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-30T16:00:00-03:00",
@@ -10033,7 +10334,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/6/a/86a7efc5d0795ae1.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-06T16:00:00-03:00",
@@ -10046,7 +10348,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/b/9/1b9488d80ca46420.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/b/9/1b9488d80ca46420.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-13T10:30:00-03:00",
@@ -10059,7 +10362,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-20T16:00:00-03:00",
@@ -10072,7 +10376,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/f/6/df647746b225b44f.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/d/f/6/df647746b225b44f.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-27T10:30:00-03:00",
@@ -10085,7 +10390,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/a/3/4/a34c997344ee6c9b.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-04T16:00:00-03:00",
@@ -10098,7 +10404,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/9/8/0985958f304ea13a.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/9/8/0985958f304ea13a.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-11T16:00:00-03:00",
@@ -10111,7 +10418,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/a/4/ea491ec9a1cfe7e3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-18T16:00:00-03:00",
@@ -10124,7 +10432,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/b/6/8b657a1c8b527b21.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/b/6/8b657a1c8b527b21.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-08T16:00:00-03:00",
@@ -10137,7 +10446,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/c/2/6c2140bcbd3b137b.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-29T16:00:00-03:00",
@@ -10150,7 +10460,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/6/b/f6bc44ddd1f61697.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-05T16:00:00-03:00",
@@ -10163,7 +10474,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/4/f/f4f9bdccdc386b35.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-12T16:00:00-03:00",
@@ -10176,7 +10488,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/4/8244339c0bacb941.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/2/4/8244339c0bacb941.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-26T16:00:00-03:00",
@@ -10189,7 +10502,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/e/d/fed0430385000fd6.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-03T16:00:00-03:00",
@@ -10202,7 +10516,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/6/a/86a7efc5d0795ae1.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/6/a/86a7efc5d0795ae1.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-11T16:00:00-03:00",
@@ -10215,7 +10530,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/b/9/1b9488d80ca46420.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-31T16:00:00-03:00",
@@ -10228,10 +10544,11 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/7/b2764be549e53b6f.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -10452,7 +10769,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/7/d/87d69135ad01ca18.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/7/d/87d69135ad01ca18.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-14T16:00:00-03:00",
@@ -10465,7 +10783,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/0/5/f0578e0294754b51.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-21T10:30:00-03:00",
@@ -10478,7 +10797,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/6/6/1668da1bb12a7a2a.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/6/6/1668da1bb12a7a2a.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-03-28T16:00:00-03:00",
@@ -10491,7 +10811,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/f/0/4f0444be47228800.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-11T16:00:00-03:00",
@@ -10504,7 +10825,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/c/1/8c1d5bae2eedf9b0.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/c/1/8c1d5bae2eedf9b0.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-18T16:00:00-03:00",
@@ -10517,7 +10839,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/c/7/3c77eede93cf52b9.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-04-25T16:00:00-03:00",
@@ -10530,7 +10853,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/c/5/ec510cff4565f0e2.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/c/5/ec510cff4565f0e2.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-02T16:00:00-03:00",
@@ -10543,7 +10867,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/d/8/5d8f25057db7e590.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-09T16:00:00-03:00",
@@ -10556,7 +10881,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/a/b2adc9d9c0411fb5.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/a/b2adc9d9c0411fb5.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-16T16:00:00-03:00",
@@ -10569,7 +10895,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/2/2/0226efd57d457322.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-05-30T16:00:00-03:00",
@@ -10582,7 +10909,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/8/1/68121d5668dad0a8.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/8/1/68121d5668dad0a8.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-06T16:00:00-03:00",
@@ -10595,7 +10923,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/3/b/53b023ea82c2b495.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-13T16:00:00-03:00",
@@ -10608,7 +10937,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/6/3/563378194663a19a.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/6/3/563378194663a19a.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-20T16:00:00-03:00",
@@ -10621,7 +10951,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/7/d/87d69135ad01ca18.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-06-27T16:00:00-03:00",
@@ -10634,7 +10965,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/0/5/f0578e0294754b51.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/f/0/5/f0578e0294754b51.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-04T10:30:00-03:00",
@@ -10647,7 +10979,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/1/6/6/1668da1bb12a7a2a.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-09T16:00:00-03:00",
@@ -10660,7 +10993,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/f/0/4f0444be47228800.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/4/f/0/4f0444be47228800.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-07-18T16:00:00-03:00",
@@ -10673,7 +11007,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/8/c/1/8c1d5bae2eedf9b0.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-08-08T16:00:00-03:00",
@@ -10686,7 +11021,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/c/7/3c77eede93cf52b9.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/3/c/7/3c77eede93cf52b9.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-05T16:00:00-03:00",
@@ -10699,7 +11035,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/d/8/5d8f25057db7e590.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/d/8/5d8f25057db7e590.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-12T16:00:00-03:00",
@@ -10712,7 +11049,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/b/2/a/b2adc9d9c0411fb5.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-19T16:00:00-03:00",
@@ -10725,7 +11063,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/e/c/5/ec510cff4565f0e2.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-09-26T16:00:00-03:00",
@@ -10738,7 +11077,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/2/2/0226efd57d457322.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/0/2/2/0226efd57d457322.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-03T16:00:00-03:00",
@@ -10751,7 +11091,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/6/8/1/68121d5668dad0a8.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-10T10:30:00-03:00",
@@ -10764,7 +11105,8 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/3/b/53b023ea82c2b495.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/3/b/53b023ea82c2b495.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         },
         {
           "fecha": "2026-10-31T16:00:00-03:00",
@@ -10777,10 +11119,11 @@
           "jugado": true,
           "estado": "Finalizado",
           "escudoLocal": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/5/6/3/563378194663a19a.png",
-          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png"
+          "escudoVisitante": "https://d3ojtsl5tb0s7a.cloudfront.net/images/federacion/2/1/8/218e9126e8ccb3a3.png",
+          "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-04T12:45:31.042Z",
+      "actualizado": "2026-12-04T16:15:28.605Z",
       "desactualizado": false,
       "tablaCambio": null
     }
