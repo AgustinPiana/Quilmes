@@ -2,6 +2,7 @@
 import { MOTIVO, PELOTA, estilo, escudo, icono, esc, largo, PALABRA } from './placa-comun.js';
 import { ventanaTabla, rango, balance, textoBalance, SITIO } from './piezas.js';
 import { diaCorto, horaDe } from './hoy-datos.js';
+import d2 from './placa-d2.js';
 
 function placa(formato, dep, contenido) {
   const fondo = MOTIVO[dep]
@@ -119,4 +120,4 @@ function placaPostergado(x, formato) {
       ${pie(x.diaCorto)}`);
 }
 
-export default { postergado: placaPostergado, hoy: placaHoy, resultado: placaResultado, jornada: placaJornada, racha: placaRacha, tabla: placaTabla, lista: placaLista };
+export default { temporada: d2.temporada, postergado: placaPostergado, hoy: placaHoy, resultado: placaResultado, jornada: placaJornada, racha: placaRacha, tabla: placaTabla, lista: placaLista };

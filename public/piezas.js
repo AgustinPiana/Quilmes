@@ -167,7 +167,7 @@ const lineaResultado = (x) => x.tipo === 'jornada'
   ? `${x.deporteNombre} · ${x.competencia}\n${x.nombre}: puesto ${x.puesto} de ${x.equipos}, ${x.puntos} puntos. Medallas: ${x.oro} de oro, ${x.plata} de plata y ${x.bronce} de bronce.`
   : `${x.deporteNombre} · ${x.categoria}\n${marcador(x)}. ${PALABRA[x.res]} ${x.propio}.`;
 /** Agrega el punto final si el texto no termina ya en punto ("S.I.T.A.S."). */
-const punto = (t) => (/.$/.test(t) ? t : `${t}.`);
+const punto = (t) => (/\.$/.test(t) ? t : `${t}.`);
 const cierre = `Fixture, resultados y tablas de todos los deportes: ${SITIO}\n\n${ETIQUETAS}`;
 
 export function textoResultados(items) {
@@ -222,4 +222,77 @@ export function textoPostergados(items) {
   });
   const cab = items.every((x) => x.mismoDia) ? 'Cambio de horario.' : 'Partido reprogramado.';
   return `${cab}\n\n${lineas.join('\n\n')}\n\n${cierre}`;
+}
+
+// ---------- Temporada (balance del año de cada equipo) ----------
+const jugadosAsc = (sec) => (sec.partidos || []).filter((p) => resultado(p) && p.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
+/** ¿Terminó la temporada del equipo? (no le quedan partidos por jugar) */
+export const temporadaTerminada = (sec) => esNatacion(sec) || !(sec.partidos || []).some((p) => !p.jugado);
+
+/** Balance de la temporada de un equipo (fútbol, básquet, hockey o tenis) o de natación. */
+export function temporada(sec) {
+  if (esNatacion(sec)) {
+    const js = sec.jornadas || [];
+    if (!js.length) return null;
+    const suma = (k) => js.reduce((n, j) => n + (j[k] || 0), 0);
+    const mejor = js.reduce((m, j) => (j.puesto && (!m || j.puesto < m.puesto) ? j : m), null);
+    return { ...base(sec), tipo: 'natacion', anio: js.at(-1).fecha.slice(0, 4), jornadas: js.length, oro: suma('oro'), plata: suma('plata'), bronce: suma('bronce'),
+      puntos: suma('puntos'), mejorPuesto: mejor?.puesto ?? null, mejorJornada: mejor?.nombre ?? '', ultimoPuesto: js.at(-1).puesto, equipos: js.at(-1).equipos };
+  }
+  const js = jugadosAsc(sec);
+  if (!js.length) return null;
+  const items = js.map((p) => itemPartido(sec, p));
+  const q = sec.tabla?.filas?.find((f) => f.esQuilmes) || null;
+  const cuenta = (r) => items.filter((x) => x.res === r).length;
+  // Mejor racha de victorias y mayor diferencia a favor de todo el año
+  let racha = 0, mejorRacha = 0;
+  for (const x of items) { racha = x.res === 'G' ? racha + 1 : 0; mejorRacha = Math.max(mejorRacha, racha); }
+  const mayor = items.filter((x) => x.res === 'G').sort((a, b) => (b.golesPropio - b.golesRival) - (a.golesPropio - a.golesRival) || b.fecha.localeCompare(a.fecha))[0] || null;
+  const favor = items.reduce((n, x) => n + x.golesPropio, 0), contra = items.reduce((n, x) => n + x.golesRival, 0);
+  return {
+    ...base(sec), tipo: 'equipo', anio: js.at(-1).fecha.slice(0, 4),
+    partidos: items.length, G: cuenta('G'), E: cuenta('E'), P: cuenta('P'),
+    pos: q?.pos ?? null, total: sec.tabla?.filas?.length ?? null, pts: q?.pts ?? null, zona: sec.tabla?.nombre || '',
+    invicto: q ? q.pp === 0 && q.pj >= 5 : false,
+    mejorRacha, mayor, favor, contra,
+  };
+}
+
+/** Equipos de tenis por placa en la entrega de temporada (el titular es grande). */
+export const TENIS_POR_PAGINA = { historia: 6, feed: 4 };
+
+/** Tenis: todos los equipos del club en una sola entrega. */
+export function temporadaTenis(datos) {
+  const equipos = (datos.secciones || []).filter((s) => s.deporte === 'tenis').map(temporada).filter(Boolean)
+    .sort((a, b) => (a.pos ?? 99) - (b.pos ?? 99) || b.G - a.G);
+  if (!equipos.length) return null;
+  const s = (k) => equipos.reduce((n, x) => n + x[k], 0);
+  return { secId: 'tenis', deporte: 'tenis', deporteNombre: 'Tenis', categoria: `${equipos.length} equipos en el Interclub`, competencia: 'AAT · Interclub',
+    tipo: 'tenis', anio: equipos[0].anio, equipos, G: s('G'), P: s('P'), primeros: equipos.filter((x) => x.pos === 1).length };
+}
+
+/** Qué cosas vale la pena contar de la temporada, en orden. */
+export function destacados(t) {
+  const out = [];
+  const unidad = t.deporte === 'basquet' ? 'puntos' : t.deporte === 'tenis' ? 'series' : 'goles';
+  if (t.invicto) out.push(['Invicto', 'Ninguna derrota en la fase regular']);
+  if (t.mejorRacha >= 2) out.push(['Mejor racha', `${t.mejorRacha} victorias seguidas`]);
+  if (t.mayor) out.push(['Mayor victoria', `${t.mayor.golesPropio}-${t.mayor.golesRival} a ${t.mayor.rival}`]);
+  if (t.deporte !== 'tenis') out.push([unidad === 'puntos' ? 'Puntos' : 'Goles', `${t.favor} a favor · ${t.contra} en contra`]);
+  return out;
+}
+
+export function textoTemporada(t) {
+  if (!t) return '';
+  if (t.tipo === 'natacion') {
+    return `Temporada ${t.anio} · ${t.deporteNombre} ${t.categoria}\n\n${t.jornadas} jornadas del ${t.competencia}: ${t.oro} medallas de oro, ${t.plata} de plata y ${t.bronce} de bronce.${t.mejorPuesto ? ` Mejor puesto por equipos: ${t.mejorPuesto}° (${t.mejorJornada}).` : ''}\n\n${cierre}`;
+  }
+  if (t.tipo === 'tenis') {
+    const lineas = t.equipos.map((e) => `${e.categoria}: ${e.pos ? `${e.pos}° de ${e.total}` : ''}${e.pos ? ', ' : ''}${plural(e.G, 'serie ganada', 'series ganadas')} y ${plural(e.P, 'perdida', 'perdidas')}`);
+    return `Temporada ${t.anio} · Tenis\n\nAsí les fue a los ${t.equipos.length} equipos de Quilmes en el Interclub de la AAT${t.primeros ? `, con ${plural(t.primeros, 'equipo primero', 'equipos primeros')} de su grupo` : ''}.\n\n${lineas.join('\n')}\n\n${cierre}`;
+  }
+  const rec = [plural(t.G, 'ganado', 'ganados'), plural(t.E, 'empate', 'empates'), plural(t.P, 'perdido', 'perdidos')].filter((x) => !x.startsWith('0 ') || t.deporte !== 'basquet').join(', ');
+  const pos = t.pos ? `Terminó ${t.pos}° de ${t.total} en ${t.zona}${t.pts != null ? `, con ${t.pts} puntos` : ''}. ` : '';
+  const extra = destacados(t).filter(([k]) => k !== 'Invicto').map(([k, v]) => punto(`${k}: ${v}`)).join(' ');
+  return `Temporada ${t.anio} · ${t.deporteNombre} ${t.categoria}\n\n${t.invicto ? 'Invicto en la fase regular. ' : ''}${pos}${t.partidos} partidos: ${rec}.\n${extra}\n\n${cierre}`;
 }

@@ -16,7 +16,8 @@ import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { planificar, faltan } from './lib/plan.js';
 import { sumarDias } from '../public/piezas.js';
-import { hayCredenciales, publicarPosteo, publicarHistoria, verificar, pistaToken, diagnostico, cupo } from './lib/instagram.js';
+import { grabarVideo } from './lib/video.js';
+import { hayCredenciales, publicarPosteo, publicarReel, publicarHistoria, verificar, pistaToken, diagnostico, cupo } from './lib/instagram.js';
 
 const RAIZ = fileURLToPath(new URL('../public/', import.meta.url));
 const REGISTRO = path.join(RAIZ, 'hoy', 'publicado.json');
@@ -33,6 +34,8 @@ const ahora = () => (process.env.AHORA ? new Date(process.env.AHORA) : new Date(
 const leerJson = async (f, porDefecto) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return porDefecto; } };
 const guardarJson = async (f, d) => { await mkdir(path.dirname(f), { recursive: true }); await writeFile(f, JSON.stringify(d, null, 2) + '\n'); };
 const datos = () => leerJson(path.join(RAIZ, 'data', 'quilmes.json'), { secciones: [] });
+const configIG = async () => (await leerJson(path.join(RAIZ, '..', 'config.json'), {})).instagram || {};
+const opcionesPlan = async () => ({ ...(fechaArg ? { hoy: fechaArg } : {}), config: await configIG() });
 
 function mostrar(plan) {
   if (!plan.publicaciones.length) { console.log(`${plan.dia}: no hay nada para publicar ahora.`); return; }
@@ -43,7 +46,7 @@ function mostrar(plan) {
 }
 
 async function generar() {
-  const plan = planificar(await datos(), await leerJson(REGISTRO, {}), ahora(), fechaArg ? { hoy: fechaArg } : {});
+  const plan = planificar(await datos(), await leerJson(REGISTRO, {}), ahora(), await opcionesPlan());
   await rm(PLAN, { force: true });
   await limpiarViejas(plan.dia);
   mostrar(plan);
@@ -79,6 +82,13 @@ async function generar() {
           } else console.error(`✘ ${pl.clave} (${formato}): la placa no se pudo armar (${estado}); no se publica.`);
           await pg.close();
         }
+        // Reel: la placa de historia (9:16) animada, en video
+        if (pl.reel && pl.listas.includes('feed')) {
+          try {
+            await grabarVideo(navegador, `http://localhost:${srv.address().port}/placa.html?${new URLSearchParams({ ...pl.params, formato: 'historia', diseno })}`, path.join(carpeta, `${pl.archivo}-reel.mp4`));
+            pl.listas.push('reel');
+          } catch (e) { console.error(`✘ ${pl.clave}: no se pudo grabar el video (${e.message}); va como foto.`); }
+        }
       }
     }
   } finally {
@@ -98,13 +108,13 @@ async function limpiarViejas(dia) {
 }
 
 /** Espera a que la imagen esté disponible en su URL pública (recién subida al repo). */
-async function disponible(url) {
-  for (let i = 0; i < 12; i++) {
+async function disponible(url, intentos = 12) {
+  for (let i = 0; i < intentos; i++) {
     const r = await fetch(url, { method: 'HEAD' }).catch(() => null);
     if (r?.ok) return;
     await new Promise((res) => setTimeout(res, 10000));
   }
-  throw new Error(`La imagen no está disponible en ${url}`);
+  throw new Error(`El archivo no está disponible en ${url}`);
 }
 
 async function publicar() {
@@ -116,6 +126,9 @@ async function publicar() {
   const ref = process.env.PLACAS_REF || 'main';
   const base = process.env.PLACAS_BASE_URL || `https://raw.githubusercontent.com/${repo}/${ref}/public/hoy/${plan.dia}/`;
   const url = (pl, formato) => `${base}${pl.archivo}-${formato}.jpg`;
+  // Los videos se sirven desde el sitio (Vercel los entrega como video/mp4; GitHub raw no)
+  const sitio = process.env.SITIO_URL || 'https://quilmes-agenda.vercel.app';
+  const urlVideo = (pl) => `${sitio}/hoy/${plan.dia}/${pl.archivo}-reel.mp4`;
 
   // Tope de Instagram: si ya se usó casi todo en las últimas 24 h, lo que no entra queda para la próxima corrida.
   let quedan = LIMITE_DIARIO - RESERVA - ((await cupo().catch(() => null)) ?? 0);
@@ -136,9 +149,20 @@ async function publicar() {
       const grupo = feed.slice(i, i + 10);
       if (quedan < 1) { console.log(`… sin cupo de Instagram: el posteo de ${pub.tipo} queda para después.`); break; }
       try {
-        const urls = grupo.map((pl) => url(pl, 'feed'));
-        for (const u of urls) await disponible(u);
-        const id = await publicarPosteo(urls, pub.caption);
+        let id = null;
+        // Una sola placa con video: Reel. Si Instagram lo rechaza, se publica la foto.
+        if (grupo.length === 1 && grupo[0].listas?.includes('reel')) {
+          try {
+            await disponible(urlVideo(grupo[0]), 30); // el sitio se publica ~1 min después del push
+            id = await publicarReel(urlVideo(grupo[0]), pub.caption);
+            console.log(`✔ reel ${pub.tipo}: ${id}`);
+          } catch (e) { console.error(`✘ reel ${pub.tipo}: ${e.message}. Lo publico como foto.`); }
+        }
+        if (!id) {
+          const urls = grupo.map((pl) => url(pl, 'feed'));
+          for (const u of urls) await disponible(u);
+          id = await publicarPosteo(urls, pub.caption);
+        }
         quedan--;
         for (const pl of grupo) await anotar(pl, 'feed', id);
         console.log(`✔ posteo ${pub.tipo} (${grupo.length} placa/s): ${id}`);
@@ -159,7 +183,7 @@ async function publicar() {
   if (fallas) process.exitCode = 1;
 }
 
-if (modo === 'plan') mostrar(planificar(await datos(), await leerJson(REGISTRO, {}), ahora(), fechaArg ? { hoy: fechaArg } : {}));
+if (modo === 'plan') mostrar(planificar(await datos(), await leerJson(REGISTRO, {}), ahora(), await opcionesPlan()));
 else if (modo === 'generar') await generar();
 else if (modo === 'publicar') await publicar();
 else if (modo === 'verificar') {

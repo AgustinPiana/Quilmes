@@ -127,6 +127,35 @@
   },
   "instagram": {
     "diseno": 2,
-    "_diseno": "Diseño de las placas del bot: 1 = líneas y cancha (el que se usa hoy), 2 = afiche con curvas y la pelota protagonista."
+    "_diseno": "Diseño de las placas del bot: 1 = líneas y cancha (el que se usa hoy), 2 = afiche con curvas y la pelota protagonista.",
+    "reels": [
+      "temporada",
+      "hoy",
+      "resultado"
+    ],
+    "_reels": "Tipos que van al feed como Reel (video) cuando son una sola placa. Las historias siguen siendo imágenes.",
+    "temporada": {
+      "anio": "2026",
+      "desde": "2026-12-05",
+      "dias": [
+        3,
+        6
+      ],
+      "_dias": "0 = domingo … 6 = sábado. Sale una entrega por día elegido, desde las 12 h, de los equipos que ya terminaron su temporada.",
+      "orden": [
+        "futbol-femenino",
+        "hockey-damas",
+        "futbol",
+        "hockey-damas-b",
+        "tenis",
+        "natacion-master",
+        "futbol-reserva",
+        "hockey-caballeros",
+        "hockey-caballeros-b",
+        "hockey-damas-c",
+        "hockey-damas-d",
+        "basquet"
+      ]
+    }
   }
 }

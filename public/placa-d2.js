@@ -2,7 +2,7 @@
 // como protagonista, curvas en vez de líneas rectas y una banda curva abajo con los datos.
 // Solo los colores del club: los tonos de azul y blanco de cada tema (placa-comun.js).
 import { TEMA, PELOTA, estilo, escudo, icono, esc, PALABRA } from './placa-comun.js';
-import { ventanaTabla, rango, textoBalance, SITIO } from './piezas.js';
+import { ventanaTabla, rango, textoBalance, destacados, SITIO } from './piezas.js';
 import { diaCorto, horaDe } from './hoy-datos.js';
 
 const ANCHO = { historia: 904, feed: 936 }; // ancho útil (sin márgenes)
@@ -218,4 +218,42 @@ function postergado(x, formato) {
       ${pie(x.mismoDia ? 'Cambio de horario' : 'Partido postergado')}`);
 }
 
-export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado };
+// ---------- Temporada ----------
+function temporadaP(t, formato) {
+  if (t.tipo === 'tenis') return temporadaTenisP(t, formato);
+  if (t.tipo === 'natacion') {
+    return placa(formato, t.deporte, 'temporada', `
+      ${cab(t)}
+      ${titulo('Temporada', t.anio, formato)}
+      <div class="d2-puesto"><b>${esc(t.mejorPuesto ?? '–')}°</b><span>mejor puesto<br>por equipos</span></div>
+      <ul class="d2-medallas">
+        <li><b>${t.oro}</b><span>Oros</span></li>
+        <li><b>${t.plata}</b><span>Platas</span></li>
+        <li><b>${t.bronce}</b><span>Bronces</span></li>
+      </ul>
+      ${info(String(t.jornadas), 'Jornadas', [['Torneo', t.competencia], ['Medallas', `${t.oro + t.plata + t.bronce} en total`]])}
+      ${pie(`Temporada ${t.anio}`)}`);
+  }
+  const sinEmpate = t.deporte === 'basquet' || t.deporte === 'tenis';
+  const circulos = [['G', t.G, t.G === 1 ? 'Ganado' : 'Ganados'], ...(sinEmpate ? [] : [['E', t.E, t.E === 1 ? 'Empate' : 'Empates']]), ['P', t.P, t.P === 1 ? 'Perdido' : 'Perdidos']];
+  const dest = destacados(t).filter(([k]) => k !== 'Invicto').slice(0, 3);
+  return placa(formato, t.deporte, 'temporada', `
+      ${cab(t)}
+      ${titulo('Temporada', t.anio, formato)}
+      <div class="d2-puesto">${t.pos ? `<b>${esc(t.pos)}°</b><span>de ${esc(t.total)}<br>${esc(t.zona)}</span>` : `<b>${t.partidos}</b><span>partidos</span>`}</div>
+      <ul class="d2-medallas d2-gep">${circulos.map(([r, n, txt]) => `<li class="r-${r}"><b>${n}</b><span>${txt}</span></li>`).join('')}</ul>
+      ${info(t.pts != null ? String(t.pts) : String(t.partidos), t.invicto ? 'Invicto' : t.pts != null ? 'Puntos' : 'Partidos', dest)}
+      ${pie(`Temporada ${t.anio}`)}`);
+}
+
+function temporadaTenisP(t, formato) {
+  const fila = (e) => `<li><span class="dia"><b>${esc(e.pos ?? '–')}°</b>de ${esc(e.total ?? '')}</span>${icono('tenis')}<span class="quien"><b style="font-size:${Math.max(26, Math.min(38, Math.floor(500 / (e.categoria.length * 0.56))))}px">${esc(e.categoria)}</b><small>${esc(e.zona)} · ${e.partidos} series</small></span><span class="der"><b>${e.G}-${e.P}</b></span></li>`;
+  return placa(formato, 'tenis', 'temporada', `
+      ${cab({ deporte: 'tenis', deporteNombre: 'Tenis', categoria: 'Interclub AAT' })}
+      ${titulo('Temporada', 'tenis', formato, 1)}
+      <p class="d2-sub"><b>${esc(t.anio)}</b>${t.equipos.length} equipos · ${t.G} series ganadas</p>
+      <ul class="d2-lista">${t.parte.map(fila).join('')}</ul>
+      ${pie(t.paginas > 1 ? `${t.pag + 1} de ${t.paginas}` : `Temporada ${t.anio}`)}`, { bola: false, banda: 'baja' });
+}
+
+export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP };

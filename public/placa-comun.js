@@ -2,7 +2,7 @@
 // escudo, y qué dato muestra cada placa según su dirección.
 import { partidosDelDia } from './hoy-datos.js';
 import {
-  seccion, itemPartido, itemJornada, reprogramado, resultadosEntre, agendaEntre, racha, tabla, ultimoJugado, sumarDias, lunesDe,
+  seccion, itemPartido, itemJornada, reprogramado, temporada, temporadaTenis, TENIS_POR_PAGINA, resultadosEntre, agendaEntre, racha, tabla, ultimoJugado, sumarDias, lunesDe,
 } from './piezas.js';
 
 export const POR_PAGINA = { historia: 8, feed: 5 }; // igual que scripts/lib/plan.js
@@ -98,6 +98,11 @@ export function resolver(p, d, formato) {
     case 'jornada': { const j = sec?.jornadas?.find((z) => String(z.numero) === String(p.numero)); x = j && itemJornada(sec, j); break; }
     case 'racha': x = sec && racha(sec); break;
     case 'tabla': x = sec && tabla(sec); break;
+    case 'temporada': {
+      if (p.sec === 'tenis') { const t = temporadaTenis(d); const por = TENIS_POR_PAGINA[formato], pag = Number(p.pag || 0); x = t && { ...t, pag, paginas: Math.ceil(t.equipos.length / por), parte: t.equipos.slice(pag * por, pag * por + por) }; }
+      else x = sec && temporada(sec);
+      break;
+    }
     case 'postergado': { const y = sec?.partidos.find((z) => z.fecha === p.t); x = y && reprogramado(d, { sec: p.sec, fecha: p.antes, rival: itemPartido(sec, y).rival }); break; }
     case 'lista': x = lista(d, p.modo, p.desde, p.hasta, Number(p.pag || 0), formato); break;
   }

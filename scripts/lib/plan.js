@@ -12,18 +12,21 @@
 //   resumen     lunes desde las 12 h: los resultados de la semana sí       sí (carrusel)
 //   tabla       después de cada fecha, con la tabla actualizada  sí        sí
 //   postergado  si un partido ya anunciado cambia de día u hora  sí        sí
+//   temporada   balance del año de cada equipo, en los días de config (instagram.temporada), uno por día
+//
+// Los tipos de config.instagram.reels van al feed como Reel (video) cuando son una sola placa.
 import { partidosDelDia, textoPublicacion, diaDe } from '../../public/hoy-datos.js';
 import { firme } from './envivo.js';
 import {
   sumarDias, diaSemana, lunesDe, esNatacion, reprogramado, resultadosEntre, agendaEntre, racha, esHito, tabla, ultimoJugado,
-  textoResultados, textoResumen, textoAgenda, textoRachas, textoTablas, textoPostergados,
+  textoResultados, textoResumen, textoAgenda, textoRachas, textoTablas, textoPostergados, temporada, temporadaTenis, temporadaTerminada, textoTemporada, seccion, TENIS_POR_PAGINA,
 } from '../../public/piezas.js';
 
 const TZ = 'America/Argentina/Buenos_Aires';
 const HORA = 3600e3;
 /** Filas por placa en las listas (agenda y resumen). */
 export const POR_PAGINA = { historia: 8, feed: 5 };
-const PRIORIDAD = { postergado: 0, hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6 };
+const PRIORIDAD = { postergado: 0, hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6, temporada: 7 };
 
 export const horaAR = (ahora) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(ahora));
 
@@ -150,6 +153,37 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
     params: { tipo: 'tabla', sec: s.id },
     formatos: ['historia', 'feed'],
   })));
+
+  // ---- Serie "Temporada": una entrega por día elegido, en orden, de equipos que ya terminaron ----
+  const ct = opciones.config?.temporada;
+  if (ct?.orden?.length && dia >= ct.desde && (ct.dias || []).includes(diaSemana(dia)) && hora >= 12) {
+    const claveT = (id) => `temporada|${ct.anio}|${id}`;
+    // Registros de una entrega (tenis tiene una por página y formato: "temporada|2026|tenis|feed|1")
+    const registros = (id) => Object.keys(registro).filter((k) => k === claveT(id) || k.startsWith(`${claveT(id)}|`));
+    const completo = (k) => (k.includes('|feed|') ? registro[k].feed : k.includes('|historia|') ? registro[k].historia : registro[k].feed && registro[k].historia);
+    const hecha = (id) => registros(id).length > 0 && registros(id).every(completo);
+    const empezada = (id) => registros(id).length > 0 && !hecha(id);
+    const salioHoy = ct.orden.some((id) => registros(id).some((k) => diaDe(new Date(registro[k].cuando || 0)) === dia));
+    const lista = (id) => (id === 'tenis'
+      ? (datos.secciones || []).filter((s) => s.deporte === 'tenis').every(temporadaTerminada) && temporadaTenis(datos)
+      : seccion(datos, id) && temporadaTerminada(seccion(datos, id)) && temporada(seccion(datos, id)));
+    // La próxima que falta; si hoy ya salió una, solo se completa la que haya quedado a medio publicar.
+    const id = ct.orden.find((x) => !hecha(x) && (!salioHoy || empezada(x)) && lista(x));
+    if (id) {
+      const t = lista(id);
+      const placas = id === 'tenis'
+        ? ['historia', 'feed'].flatMap((f) => Array.from({ length: Math.ceil(t.equipos.length / TENIS_POR_PAGINA[f]) }, (_, pag) => pag).map((pag) => ({ clave: `${claveT(id)}|${f}|${pag + 1}`, params: { tipo: 'temporada', sec: 'tenis', pag }, formatos: [f] })))
+        : [{ clave: claveT(id), params: { tipo: 'temporada', sec: id }, formatos: ['historia', 'feed'] }];
+      agregar('temporada', textoTemporada(t), placas);
+    }
+  }
+
+  // Reels: en los tipos elegidos, si el posteo es de una sola placa, va como video
+  const reels = opciones.config?.reels || [];
+  for (const p of pubs) {
+    const feed = p.placas.filter((pl) => pl.formatos.includes('feed'));
+    if (reels.includes(p.tipo) && feed.length === 1) feed[0].reel = true;
+  }
 
   return { dia, publicaciones: pubs.sort((a, b) => a.prioridad - b.prioridad) };
 }

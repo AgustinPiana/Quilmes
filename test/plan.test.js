@@ -156,3 +156,31 @@ test('plan: la tabla espera al resultado (marcador firme) y sale después de él
   assert.deepEqual(deBasquet(planificar(recien, {}, ar('2026-12-01T09:05'))), []);
   assert.deepEqual(deBasquet(planificar(recien, {}, ar('2026-12-01T09:20'))), ['resultado', 'tabla']);
 });
+
+const CONFIG = {
+  reels: ['temporada', 'hoy', 'resultado'],
+  temporada: { anio: '2026', desde: '2026-12-05', dias: [3, 6], orden: ['hockey', 'basquet', 'natacion'] },
+};
+
+test('plan: serie temporada, una entrega por día elegido, solo equipos que terminaron', () => {
+  // Sábado 5/12 al mediodía: hockey terminó (básquet todavía tiene partidos)
+  const sab = planificar(datos, {}, ar('2026-12-05T12:05'), { config: CONFIG });
+  assert.deepEqual(claves(sab, 'temporada'), ['temporada|2026|hockey']);
+  assert.ok(sab.publicaciones.find((p) => p.tipo === 'temporada').caption.startsWith('Temporada 2026 · Hockey Damas'));
+  // Antes del mediodía o un día que no es de la serie: nada
+  assert.deepEqual(claves(planificar(datos, {}, ar('2026-12-05T09:05'), { config: CONFIG }), 'temporada'), []);
+  assert.deepEqual(claves(planificar(datos, {}, ar('2026-12-07T13:05'), { config: CONFIG }), 'temporada'), []);
+  // Ya salió hoy: no sale otra el mismo día; el miércoles siguiente, la próxima que terminó (básquet no: sigue jugando)
+  const reg = { 'temporada|2026|hockey': { feed: '1', historia: '2', cuando: ar('2026-12-05T12:10').toISOString() } };
+  assert.deepEqual(claves(planificar(datos, reg, ar('2026-12-05T17:05'), { config: CONFIG }), 'temporada'), []);
+  assert.deepEqual(claves(planificar(datos, reg, ar('2026-12-09T13:05'), { config: CONFIG }), 'temporada'), ['temporada|2026|natacion']);
+});
+
+test('plan: Reel solo en los tipos elegidos y cuando el posteo es de una sola placa', () => {
+  const plan = planificar(datos, {}, ar('2026-12-05T12:05'), { config: CONFIG });
+  assert.equal(plan.publicaciones.find((p) => p.tipo === 'temporada').placas[0].reel, true);
+  const hoy = planificar(datos, {}, ar('2026-12-02T09:05'), { config: CONFIG }).publicaciones.find((p) => p.tipo === 'hoy');
+  assert.equal(hoy.placas[0].reel, true);
+  const sinReels = planificar(datos, {}, ar('2026-12-02T09:05'), { config: { reels: [] } }).publicaciones.find((p) => p.tipo === 'hoy');
+  assert.ok(!sinReels.placas[0].reel);
+});

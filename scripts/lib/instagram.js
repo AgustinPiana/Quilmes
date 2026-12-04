@@ -55,18 +55,18 @@ export async function cuentaIG() {
 }
 
 /** Instagram procesa cada imagen antes de poder publicarla. */
-async function esperar(id) {
-  for (let i = 0; i < 20; i++) {
+async function esperar(id, { intentos = 20, cada = 3000 } = {}) {
+  for (let i = 0; i < intentos; i++) {
     const { status_code } = await ig(`/${id}?fields=status_code`);
     if (status_code === 'FINISHED') return;
     if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error(`El contenedor ${id} quedó en estado ${status_code}`);
-    await new Promise((r) => setTimeout(r, 3000));
+    await new Promise((r) => setTimeout(r, cada));
   }
   throw new Error(`El contenedor ${id} tardó demasiado en procesarse`);
 }
 
-async function publicarContenedor(creationId) {
-  await esperar(creationId);
+async function publicarContenedor(creationId, espera) {
+  await esperar(creationId, espera);
   const { id } = await ig(`/${(await cuentaIG()).id}/media_publish`, { method: 'POST', body: { creation_id: creationId } });
   return id;
 }
@@ -122,4 +122,16 @@ export async function diagnostico() {
 /** Cuántas publicaciones por API se usaron en las últimas 24 h (Meta permite 50). null si no se pudo saber. */
 export async function cupo() {
   try { return (await ig(`/${(await cuentaIG()).id}/content_publishing_limit?fields=quota_usage`)).data?.[0]?.quota_usage ?? null; } catch { return null; }
+}
+
+/**
+ * Reel (video): sale en la pestaña de Reels y también en el feed (share_to_feed).
+ * El video tiene que ser un MP4 público; Instagram lo procesa antes de publicarlo (puede tardar unos minutos).
+ */
+export async function publicarReel(videoUrl, caption, { portadaMs = 5000 } = {}) {
+  const { id } = await ig(`/${(await cuentaIG()).id}/media`, {
+    method: 'POST',
+    body: { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: true, thumb_offset: portadaMs },
+  });
+  return publicarContenedor(id, { intentos: 60, cada: 5000 });
 }

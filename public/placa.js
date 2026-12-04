@@ -14,6 +14,8 @@ const q = new URLSearchParams(location.search);
 const hoyAR = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
 const DISENOS = { 1: d1, 2: d2 };
 const diseno = DISENOS[q.get('diseno')] || d1;
+// Modo video (Reels): las placas entran animadas; el bot las graba cuadro por cuadro
+if (q.has('video')) document.body.classList.add('video');
 
 const $ = document.getElementById('placas');
 let estado = 'vacio';
