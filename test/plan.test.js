@@ -152,7 +152,7 @@ test('plan: la tabla espera al resultado (marcador firme) y sale después de él
   const p = recien.secciones[0].partidos.find((x) => x.fecha.startsWith('2026-11-30'));
   p.marcadorDesde = '2026-12-01T12:00:00.000Z'; // el 70-81 apareció recién a las 09:00
   recien.secciones[0].tablaCambio = '2026-12-01T12:00:00.000Z';
-  assert.deepEqual(tipos(planificar(recien, {}, ar('2026-12-01T09:05'))).filter((x) => x === 'resultado' || x === 'tabla'), []);
-  const despues = tipos(planificar(recien, {}, ar('2026-12-01T09:20'))).filter((x) => x === 'resultado' || x === 'tabla');
-  assert.deepEqual(despues, ['resultado', 'tabla']);
+  const deBasquet = (plan) => plan.publicaciones.flatMap((p) => p.placas.map((pl) => pl.clave)).filter((c) => /^(resultado|tabla)\|basquet/.test(c)).map((c) => c.split('|')[0]);
+  assert.deepEqual(deBasquet(planificar(recien, {}, ar('2026-12-01T09:05'))), []);
+  assert.deepEqual(deBasquet(planificar(recien, {}, ar('2026-12-01T09:20'))), ['resultado', 'tabla']);
 });
