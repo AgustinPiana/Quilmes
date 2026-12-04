@@ -146,3 +146,13 @@ test('plan: la tabla solo sale si la liga la actualizó después del partido', (
   delete vieja.secciones[0].tablaCambio;
   assert.ok(!tipos(planificar(vieja, {}, ar('2026-12-01T09:05'))).includes('tabla'));
 });
+
+test('plan: la tabla espera al resultado (marcador firme) y sale después de él', () => {
+  const recien = structuredClone(datos);
+  const p = recien.secciones[0].partidos.find((x) => x.fecha.startsWith('2026-11-30'));
+  p.marcadorDesde = '2026-12-01T12:00:00.000Z'; // el 70-81 apareció recién a las 09:00
+  recien.secciones[0].tablaCambio = '2026-12-01T12:00:00.000Z';
+  assert.deepEqual(tipos(planificar(recien, {}, ar('2026-12-01T09:05'))).filter((x) => x === 'resultado' || x === 'tabla'), []);
+  const despues = tipos(planificar(recien, {}, ar('2026-12-01T09:20'))).filter((x) => x === 'resultado' || x === 'tabla');
+  assert.deepEqual(despues, ['resultado', 'tabla']);
+});

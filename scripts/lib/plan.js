@@ -142,7 +142,9 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
   const tablas = (datos.secciones || []).filter((s) => !esNatacion(s)).map((s) => ({ s, tb: tabla(s), ult: ultimoJugado(s) }))
     .filter(({ s, tb, ult }) => tb && ult && t - new Date(ult.fecha).getTime() < 30 * HORA && ult.dia >= sumarDias(dia, -2)
       // la liga tiene que haber actualizado la tabla después del partido (si no, es la de antes o la de una fase terminada)
-      && s.tablaCambio && new Date(s.tablaCambio).getTime() > new Date(ult.fecha).getTime());
+      && s.tablaCambio && new Date(s.tablaCambio).getTime() > new Date(ult.fecha).getTime()
+      // y junto con el resultado (que espera el marcador firme): primero el resultado, después la tabla
+      && firme(ult.marcadorDesde, ahora));
   agregar('tabla', textoTablas(tablas.map(({ tb }) => tb)), tablas.map(({ s, tb }) => ({
     clave: `tabla|${s.id}|${tb.quilmes.pj ?? tb.quilmes.pts}`,
     params: { tipo: 'tabla', sec: s.id },
