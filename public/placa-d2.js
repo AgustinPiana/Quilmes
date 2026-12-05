@@ -54,7 +54,7 @@ const pelotaFutbol = (() => {
       hexagonos.push(cara(ordenar([A[0] + B[0] + C[0], A[1] + B[1] + C[1], A[2] + B[2] + C[2]], pts)));
     }
   })));
-  const vis = (x) => x.z > -0.05;
+  const vis = (x) => x.z > 0.06; // solo las caras que miran al frente (las del borde dejan astillas)
   return `<defs><clipPath id="bola-f"><circle cx="100" cy="100" r="96"/></clipPath></defs><g clip-path="url(#bola-f)">`
     + hexagonos.filter(vis).map((h) => `<path d="${h.d}"/>`).join('')
     + pentagonos.filter(vis).map((p) => `<path d="${p.d}" fill="currentColor"/>`).join('')
@@ -261,7 +261,10 @@ function temporadaTenisP(t, formato) {
 function portada(x) {
   return `<article class="placa d2 historia portada" data-dep="club" style="${estilo('club')}">
       <div class="luz"></div>
-      <svg class="ico-portada" viewBox="0 0 24 24" aria-hidden="true">${ICONO[x.deporte] || ''}</svg>
+      ${x.deporte === 'futbol'
+        // Fútbol: la pelota de verdad (pentágonos y hexágonos), en línea blanca como los otros íconos
+        ? `<svg class="ico-portada pelota-portada" viewBox="-8 -8 216 216" aria-hidden="true">${pelotaFutbol}</svg>`
+        : `<svg class="ico-portada" viewBox="0 0 24 24" aria-hidden="true">${ICONO[x.deporte] || ''}</svg>`}
     </article>`;
 }
 
