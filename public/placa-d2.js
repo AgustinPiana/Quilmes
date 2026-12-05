@@ -1,7 +1,7 @@
 // Diseño 2 "afiche": titulares condensados (una palabra calada y otra llena), la pelota del deporte con volumen
 // como protagonista, curvas en vez de líneas rectas y una banda curva abajo con los datos.
 // Solo los colores del club: los tonos de azul y blanco de cada tema (placa-comun.js).
-import { TEMA, PELOTA, estilo, escudo, icono, esc, PALABRA } from './placa-comun.js';
+import { TEMA, PELOTA, ICONO, estilo, escudo, icono, esc, PALABRA } from './placa-comun.js';
 import { ventanaTabla, rango, textoBalance, destacados, SITIO } from './piezas.js';
 import { diaCorto, horaDe } from './hoy-datos.js';
 
@@ -256,4 +256,29 @@ function temporadaTenisP(t, formato) {
       ${pie(t.paginas > 1 ? `${t.pag + 1} de ${t.paginas}` : `Temporada ${t.anio}`)}`, { bola: false, banda: 'baja' });
 }
 
-export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP };
+// ---------- Destacadas del perfil ----------
+/** Portada del círculo de la destacada: solo el ícono del deporte, grande y centrado. */
+function portada(x) {
+  return `<article class="placa d2 historia portada" data-dep="club" style="${estilo('club')}">
+      <div class="luz"></div>
+      <svg class="ico-portada" viewBox="0 0 24 24" aria-hidden="true">${ICONO[x.deporte] || ''}</svg>
+    </article>`;
+}
+
+const QUE = { natacion: 'Resultados de cada jornada y medallas', tenis: 'Hoy juega, resultados y tablas del Interclub' };
+/** Historia de presentación: qué equipos del deporte seguimos. */
+function destacada(x, formato) {
+  const tenis = x.deporte === 'tenis';
+  const edades = tenis ? [...new Set(x.equipos.map((e) => (e.titulo.match(/\+\d+/) || [''])[0]).filter(Boolean))].sort((a, b) => parseInt(a) - parseInt(b)) : [];
+  const filas = tenis
+    ? `<ul class="d2-chips">${edades.map((e) => `<li>${esc(e)}</li>`).join('')}</ul><p class="d2-nota">Caballeros, todas las categorías del Interclub de la AAT</p>`
+    : `<ul class="d2-lista d2-equipos${x.equipos.length > 4 ? ' compacta' : ''}">${x.equipos.map((e) => `<li>${icono(x.deporte)}<span class="quien"><b>${esc(e.titulo)}</b><small>${esc(e.competencia)}</small></span></li>`).join('')}</ul>`;
+  return placa(formato, x.deporte, 'destacada', `
+      ${cab({ deporte: x.deporte, sub: 'Agenda del Cervecero' })}
+      ${titulo('Seguimos', x.deporteNombre, formato, 1)}
+      ${filas}
+      ${info(String(x.equipos.length), x.equipos.length === 1 ? 'Equipo' : 'Equipos', [['Publicamos', QUE[x.deporte] || 'Hoy juega, resultados, rachas y tablas'], ['Datos', x.fuente.join(' · ')]])}
+      ${pie('@agenda.cervecera')}`, { bola: false });
+}
+
+export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP, destacada, portada };

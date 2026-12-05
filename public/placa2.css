@@ -216,3 +216,18 @@
 /* Datos sobre la banda */
 .video .d2-info { animation: d2-sube .7s 1.6s both; }
 .video .d2-pie { animation: d2-aparece .6s 1.9s both; }
+
+/* ---------- Destacadas del perfil ---------- */
+.d2.portada { display: grid; place-items: center; }
+.d2.portada .ico-portada { position: relative; width: 720px; height: 720px; fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.d2-equipos { margin-top: 56px; }
+.d2-equipos li { grid-template-columns: 50px 1fr; padding: 0 34px; height: 116px; }
+.d2-chips { list-style: none; margin: 60px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.d2-chips li { padding: 18px 30px; border-radius: 44px; background: var(--texto); color: var(--fondo); font: 900 54px/1 Archivo; font-stretch: 125%; }
+.d2-nota { margin: 34px 0 0; font: 700 30px/1.3 Archivo; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.d2-equipos.compacta { margin-top: 40px; gap: 8px; }
+.d2-equipos.compacta li { height: 84px; }
+.d2-equipos.compacta .quien { gap: 6px; font-size: 34px; }
+.d2-equipos.compacta .quien small { font-size: 19px; }
+.d2-equipos.compacta .ico { width: 40px; height: 40px; }
+.d2[data-tipo="destacada"] .d2-titulo { row-gap: 44px; }

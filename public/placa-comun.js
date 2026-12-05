@@ -98,6 +98,12 @@ export function resolver(p, d, formato) {
     case 'jornada': { const j = sec?.jornadas?.find((z) => String(z.numero) === String(p.numero)); x = j && itemJornada(sec, j); break; }
     case 'racha': x = sec && racha(sec); break;
     case 'tabla': x = sec && tabla(sec); break;
+    case 'destacada': case 'portada': {
+      // Destacadas de Instagram: qué equipos de cada deporte seguimos
+      const secs = (d.secciones || []).filter((s) => s.deporte === p.dep);
+      if (secs.length) x = { deporte: p.dep, deporteNombre: secs[0].deporteNombre, equipos: secs.map((s) => ({ titulo: s.titulo, competencia: s.competencia })), fuente: [...new Set(secs.map((s) => s.fuente).filter(Boolean))] };
+      break;
+    }
     case 'temporada': {
       if (p.sec === 'tenis') { const t = temporadaTenis(d); const por = TENIS_POR_PAGINA[formato], pag = Number(p.pag || 0); x = t && { ...t, pag, paginas: Math.ceil(t.equipos.length / por), parte: t.equipos.slice(pag * por, pag * por + por) }; }
       else x = sec && temporada(sec);
