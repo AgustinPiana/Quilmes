@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T20:52:13.506Z",
+  "generado": "2026-12-05T23:00:38.644Z",
   "secciones": [
     {
       "id": "futbol",
@@ -710,7 +710,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1207,7 +1207,7 @@
           "marcadorDesde": "2026-12-05T20:45:44.321Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1652,7 +1652,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1945,7 +1945,7 @@
           "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-03T03:01:00.092Z"
     },
@@ -2143,7 +2143,7 @@
         "categoria": "Caballeros +35",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2365,7 +2365,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2586,7 +2586,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Cuarta"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2809,10 +2809,9 @@
         "categoria": "Caballeros +55",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-05T20:45:44.321Z",
-      "desactualizado": true,
-      "tablaCambio": null,
-      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +55 Intermedia"
+      "actualizado": "2026-12-05T23:00:38.644Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-21-2-a",
@@ -3034,10 +3033,9 @@
         "categoria": "Caballeros +55",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-05T20:45:44.321Z",
-      "desactualizado": true,
-      "tablaCambio": null,
-      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +55 Segunda"
+      "actualizado": "2026-12-05T23:00:38.644Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-83-2-a",
@@ -3232,6 +3230,17 @@
           "jugado": true,
           "estado": "Finalizado",
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
+        },
+        {
+          "fecha": null,
+          "ronda": "Llave Campeonato · Semifinal",
+          "local": "Quilmes",
+          "visitante": "ATLETICO MONTE GRANDE",
+          "esLocal": true,
+          "gl": null,
+          "gv": null,
+          "jugado": false,
+          "estado": "Programado"
         }
       ],
       "jugadores": [
@@ -3254,10 +3263,9 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-05T20:45:44.321Z",
-      "desactualizado": true,
-      "tablaCambio": null,
-      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +65 Segunda"
+      "actualizado": "2026-12-05T23:00:38.644Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-83-2-b",
@@ -3484,10 +3492,9 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-05T20:45:44.321Z",
-      "desactualizado": true,
-      "tablaCambio": null,
-      "error": "AAT: no encontré a QUILMES ATLETICO-B en Caballeros +65 Segunda"
+      "actualizado": "2026-12-05T23:00:38.644Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "tenis-152-23-1-a",
@@ -3753,10 +3760,9 @@
         "categoria": "Caballeros +75",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-05T20:45:44.321Z",
-      "desactualizado": true,
-      "tablaCambio": "2026-12-04T20:01:20.024Z",
-      "error": "AAT: no encontré a QUILMES ATLETICO-A en Caballeros +75 Primera"
+      "actualizado": "2026-12-05T23:00:38.644Z",
+      "desactualizado": false,
+      "tablaCambio": "2026-12-04T20:01:20.024Z"
     },
     {
       "id": "tenis-147-96-2-a",
@@ -3967,7 +3973,7 @@
         "categoria": "Caballeros +40",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4188,7 +4194,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4389,7 +4395,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Tercera"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4585,7 +4591,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Quinta"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4807,7 +4813,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5004,7 +5010,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5214,7 +5220,7 @@
         "categoria": "Caballeros +70",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5389,7 +5395,7 @@
         "categoria": "Caballeros +80",
         "nivel": "Unica"
       },
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -7761,10 +7767,9 @@
         }
       ],
       "partidos": [],
-      "actualizado": "2026-12-05T20:45:44.321Z",
-      "desactualizado": true,
-      "tablaCambio": null,
-      "error": "FENABA: la API respondió HTML en vez de datos (\"<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf…\")"
+      "actualizado": "2026-12-05T23:00:38.644Z",
+      "desactualizado": false,
+      "tablaCambio": null
     },
     {
       "id": "hockey-caballeros",
@@ -8337,7 +8342,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8830,7 +8835,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9405,7 +9410,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9980,7 +9985,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -10555,7 +10560,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -11130,17 +11135,10 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-05T20:52:13.506Z",
+      "actualizado": "2026-12-05T23:00:38.644Z",
       "desactualizado": false,
       "tablaCambio": null
     }
   ],
-  "errores": [
-    "tenis-152-21-7-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +55 Intermedia",
-    "tenis-152-21-2-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +55 Segunda",
-    "tenis-152-83-2-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +65 Segunda",
-    "tenis-152-83-2-b: AAT: no encontré a QUILMES ATLETICO-B en Caballeros +65 Segunda",
-    "tenis-152-23-1-a: AAT: no encontré a QUILMES ATLETICO-A en Caballeros +75 Primera",
-    "natacion-master: FENABA: la API respondió HTML en vez de datos (\"<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf…\")"
-  ]
+  "errores": []
 }
