@@ -284,4 +284,21 @@ function destacada(x, formato) {
       ${pie('@agenda.cervecera')}`, { bola: false });
 }
 
-export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP, destacada, portada };
+// ---------- Portada de la página de Facebook (1640×924; lo importante en la franja del medio) ----------
+function portadaFB() {
+  const bolas = [['basquet', 'b1'], ['futbol', 'b2'], ['tenis', 'b3'], ['hockey', 'b4']];
+  return `<article class="placa d2 portadafb" data-dep="club" style="${estilo('club')};--banda:#fff;--banda-texto:#232f5f">
+      <div class="luz"></div>
+      <div class="puntos"></div>
+      <svg class="barrido" viewBox="0 0 1640 924" preserveAspectRatio="none" aria-hidden="true"><circle cx="1500" cy="700" r="760" fill="currentColor" opacity=".05"/><circle cx="1500" cy="700" r="560" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3"/><circle cx="-80" cy="120" r="320" fill="none" stroke="currentColor" stroke-opacity=".08" stroke-width="3"/></svg>
+      ${bolas.map(([dep, c]) => `<div class="pfb-bola ${c}">${pelota(dep)}</div>`).join('')}
+      <div class="pfb-texto">
+        <header class="d2-cab">${escudo('club')}<div><b>Quilmes Atlético Club</b><span>Agenda del Cervecero</span></div></header>
+        <h1 class="d2-titulo"><span class="calado">Todos los partidos</span><span>Todos los deportes</span></h1>
+        <p class="pfb-deportes">Fútbol · Básquet · Hockey · Tenis · Natación</p>
+        <p class="pfb-web">quilmes-agenda.vercel.app <span>@agenda.cervecera</span></p>
+      </div>
+    </article>`;
+}
+
+export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP, destacada, portada, portadafb: portadaFB };

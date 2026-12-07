@@ -233,3 +233,24 @@
 .d2[data-tipo="destacada"] .d2-titulo { row-gap: 44px; }
 .d2.portada .pelota-portada { width: 640px; height: 640px; color: #fff; stroke-width: 4.2; }
 .d2.portada .pelota-portada > circle { stroke-width: 10; } /* el borde grueso tapa las aristas de las caras de costado */
+
+/* ---------- Portada de la página de Facebook ----------
+   1640×924. En la compu Facebook muestra la franja del medio (~1640×624): todo lo importante va entre y=180 y y=740. */
+.placa.d2.portadafb { width: 1640px; height: 924px; padding: 0; }
+.portadafb > .puntos { width: 900px; height: 700px; }
+.pfb-texto { position: absolute !important; left: 110px; top: 50%; transform: translateY(-50%); display: grid; gap: 30px; }
+.portadafb .d2-cab .escudo { width: 104px; }
+.portadafb .d2-cab b { font-size: 28px; }
+.portadafb .d2-cab span { font-size: 22px; }
+.portadafb .d2-titulo { margin: 0; }
+.portadafb .d2-titulo span { font-size: 104px; }
+.portadafb .calado { -webkit-text-stroke-width: 2.5px; }
+.pfb-deportes { margin: 0; font: 700 22px/1 Archivo; letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); }
+.pfb-web { margin: 6px 0 0; display: flex; align-items: baseline; gap: 26px; font: 800 30px/1 Archivo; color: #fff; }
+.pfb-web span { font: 700 20px/1 Archivo; letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); }
+.pfb-bola { position: absolute !important; }
+.pfb-bola .bola { position: static; width: 100%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .3)); }
+.pfb-bola.b2 { width: 420px; right: 110px; top: 170px; }   /* fútbol, la grande */
+.pfb-bola.b1 { width: 270px; right: 450px; top: 200px; }   /* básquet */
+.pfb-bola.b3 { width: 220px; right: 440px; top: 470px; }   /* tenis */
+.pfb-bola.b4 { width: 270px; right: 70px; top: 470px; }    /* hockey */

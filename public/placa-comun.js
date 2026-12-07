@@ -98,6 +98,7 @@ export function resolver(p, d, formato) {
     case 'jornada': { const j = sec?.jornadas?.find((z) => String(z.numero) === String(p.numero)); x = j && itemJornada(sec, j); break; }
     case 'racha': x = sec && racha(sec); break;
     case 'tabla': x = sec && tabla(sec); break;
+    case 'portadafb': x = {}; break;
     case 'destacada': case 'portada': {
       // Destacadas de Instagram: qué equipos de cada deporte seguimos
       const secs = (d.secciones || []).filter((s) => s.deporte === p.dep);
