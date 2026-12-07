@@ -135,3 +135,51 @@ export async function publicarReel(videoUrl, caption, { portadaMs = 5000 } = {})
   });
   return publicarContenedor(id, { intentos: 60, cada: 5000 });
 }
+
+// ---------- Página de Facebook ----------
+// El mismo token (usuario del sistema con pages_show_list, pages_read_engagement y pages_manage_posts) da acceso a la
+// página; para publicar en ella se usa el token propio de la página, que se pide a /me/accounts.
+// FB_PAGE_NAME (opcional) elige la página si el token ve más de una; si no, la primera.
+let pagina = null;
+export async function paginaFB() {
+  if (pagina) return pagina;
+  const r = await fetch(`https://graph.facebook.com/v23.0/me/accounts?fields=id,name,access_token`, { headers: { Authorization: `Bearer ${token()}` } });
+  const d = await r.json();
+  if (!r.ok || d.error) throw new Error(`Facebook /me/accounts: ${d.error?.message || r.statusText}`);
+  const nombre = limpio(process.env.FB_PAGE_NAME).toLowerCase();
+  const p = (d.data || []).find((x) => !nombre || x.name.toLowerCase() === nombre) || null;
+  if (!p) throw new Error('el token no tiene acceso a ninguna página de Facebook');
+  return (pagina = { id: p.id, nombre: p.name, token: p.access_token });
+}
+
+async function fb(path, body) {
+  const pg = await paginaFB();
+  const r = await fetch(`https://graph.facebook.com/v23.0/${pg.id}${path}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${pg.token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const d = await r.json();
+  if (!r.ok || d.error) throw new Error(`Facebook ${path}: ${d.error?.message || r.statusText}`);
+  return d;
+}
+
+/** Posteo en la página: una foto, o varias en una misma publicación. */
+export async function publicarFotosFB(urls, mensaje) {
+  if (urls.length === 1) return (await fb('/photos', { url: urls[0], message: mensaje, published: true })).post_id;
+  const ids = [];
+  for (const url of urls) ids.push((await fb('/photos', { url, published: false })).id);
+  return (await fb('/feed', { message: mensaje, attached_media: ids.map((id) => ({ media_fbid: id })) })).id;
+}
+
+/** Video en la página (el mismo MP4 del Reel). */
+export async function publicarVideoFB(url, mensaje) {
+  return (await fb('/videos', { file_url: url, description: mensaje })).id;
+}
+
+/** Historia de la página con una imagen. */
+export async function publicarHistoriaFB(url) {
+  const { id } = await fb('/photos', { url, published: false });
+  const d = await fb('/photo_stories', { photo_id: id });
+  return d.post_id || id;
+}

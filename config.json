@@ -156,6 +156,8 @@
         "hockey-damas-d",
         "basquet"
       ]
-    }
+    },
+    "facebook": true,
+    "_facebook": "true = lo que se publica en Instagram sale también en la página de Facebook (mismo token, con permisos de páginas)."
   }
 }

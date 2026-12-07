@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { planificar, faltan } from './lib/plan.js';
 import { sumarDias } from '../public/piezas.js';
 import { grabarVideo } from './lib/video.js';
-import { hayCredenciales, publicarPosteo, publicarReel, publicarHistoria, verificar, pistaToken, diagnostico, cupo } from './lib/instagram.js';
+import { hayCredenciales, publicarPosteo, publicarReel, publicarHistoria, verificar, pistaToken, diagnostico, cupo, paginaFB, publicarFotosFB, publicarVideoFB, publicarHistoriaFB } from './lib/instagram.js';
 
 const RAIZ = fileURLToPath(new URL('../public/', import.meta.url));
 const REGISTRO = path.join(RAIZ, 'hoy', 'publicado.json');
@@ -134,6 +134,12 @@ async function publicar() {
   let quedan = LIMITE_DIARIO - RESERVA - ((await cupo().catch(() => null)) ?? 0);
   let fallas = 0;
   const registro = await leerJson(REGISTRO, {});
+  // Página de Facebook: config.instagram.facebook = true. Si el token no llega a la página, se sigue solo con Instagram.
+  let conFacebook = false;
+  if ((await configIG()).facebook) {
+    try { const p = await paginaFB(); conFacebook = true; console.log(`También se publica en la página de Facebook "${p.nombre}".`); }
+    catch (e) { console.error(`✘ Facebook: ${e.message}. Sigo solo con Instagram.`); }
+  }
   // Guarda el id publicado; en "Hoy juega" también qué partido se anunció, para avisar si después lo reprograman.
   const anotar = async (pl, campo, id) => {
     const clave = pl.clave;
@@ -149,23 +155,32 @@ async function publicar() {
       const grupo = feed.slice(i, i + 10);
       if (quedan < 1) { console.log(`… sin cupo de Instagram: el posteo de ${pub.tipo} queda para después.`); break; }
       try {
-        let id = null;
+        let id = null, esVideo = false;
         // Una sola placa con video: Reel. Si Instagram lo rechaza, se publica la foto.
         if (grupo.length === 1 && grupo[0].listas?.includes('reel')) {
           try {
             await disponible(urlVideo(grupo[0]), 30); // el sitio se publica ~1 min después del push
             id = await publicarReel(urlVideo(grupo[0]), pub.caption);
+            esVideo = true;
             console.log(`✔ reel ${pub.tipo}: ${id}`);
           } catch (e) { console.error(`✘ reel ${pub.tipo}: ${e.message}. Lo publico como foto.`); }
         }
+        const urls = grupo.map((pl) => url(pl, 'feed'));
         if (!id) {
-          const urls = grupo.map((pl) => url(pl, 'feed'));
           for (const u of urls) await disponible(u);
           id = await publicarPosteo(urls, pub.caption);
         }
         quedan--;
         for (const pl of grupo) await anotar(pl, 'feed', id);
         console.log(`✔ posteo ${pub.tipo} (${grupo.length} placa/s): ${id}`);
+        // Lo mismo en la página de Facebook (si falla, Instagram ya salió: solo se avisa)
+        if (conFacebook) {
+          try {
+            const idFb = esVideo ? await publicarVideoFB(urlVideo(grupo[0]), pub.caption) : await publicarFotosFB(urls, pub.caption);
+            for (const pl of grupo) await anotar(pl, 'fb_feed', idFb);
+            console.log(`  ✔ también en Facebook: ${idFb}`);
+          } catch (e) { console.error(`  ✘ Facebook (posteo ${pub.tipo}): ${e.message}`); }
+        }
       } catch (e) { fallas++; console.error(`✘ posteo ${pub.tipo}: ${e.message}`); }
     }
     // Historias: una por placa
@@ -177,6 +192,13 @@ async function publicar() {
         quedan--;
         await anotar(pl, 'historia', id);
         console.log(`✔ historia ${pl.clave}: ${id}`);
+        if (conFacebook) {
+          try {
+            const idFb = await publicarHistoriaFB(url(pl, 'historia'));
+            await anotar(pl, 'fb_historia', idFb);
+            console.log(`  ✔ historia también en Facebook: ${idFb}`);
+          } catch (e) { console.error(`  ✘ Facebook (historia ${pl.clave}): ${e.message}`); }
+        }
       } catch (e) { fallas++; console.error(`✘ historia ${pl.clave}: ${e.message}`); }
     }
   }
@@ -192,6 +214,12 @@ else if (modo === 'verificar') {
     const v = await verificar();
     console.log(`✔ Credenciales OK: cuenta @${v.username} (id ${v.id}), servidor ${v.host}${v.cupo ? `, publicaciones usadas hoy: ${v.cupo.quota_usage}` : ''}`);
     if (v.distinto) console.log(`  Nota: IG_USER_ID no era el de la cuenta; usé la cuenta ${v.origen}. Podés cambiar el secreto IG_USER_ID por ${v.id} (no es obligatorio: el bot la encuentra solo).`);
+    try {
+      const p = await paginaFB();
+      const d = await diagnostico();
+      const puede = /pages_manage_posts/.test(d.permisos);
+      console.log(`${puede ? '✔' : '✘'} Página de Facebook: "${p.nombre}" (id ${p.id})${puede ? ', con permiso para publicar' : ' — falta el permiso pages_manage_posts en el token'}`);
+    } catch (e) { console.log(`✘ Página de Facebook: ${e.message}`); }
   } catch (e) {
     console.error(`✘ Instagram rechazó las credenciales (${pistaToken()}): ${e.message}`);
     const d = await diagnostico();
