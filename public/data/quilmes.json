@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-07T01:00:40.208Z",
+  "generado": "2026-12-07T01:15:36.967Z",
   "secciones": [
     {
       "id": "futbol",
@@ -710,7 +710,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1207,7 +1207,7 @@
           "marcadorDesde": "2026-12-06T23:30:37.996Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1652,7 +1652,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1945,7 +1945,7 @@
           "escudoVisitante": "https://www.febamba.com/escudos/82/94325"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-03T03:01:00.092Z"
     },
@@ -2143,7 +2143,7 @@
         "categoria": "Caballeros +35",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2365,7 +2365,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2586,7 +2586,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Cuarta"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2809,7 +2809,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3033,7 +3033,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3263,7 +3263,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3504,7 +3504,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3772,7 +3772,7 @@
         "categoria": "Caballeros +75",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-04T20:01:20.024Z"
     },
@@ -3985,7 +3985,7 @@
         "categoria": "Caballeros +40",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4206,7 +4206,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4407,7 +4407,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Tercera"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4603,7 +4603,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Quinta"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4825,7 +4825,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5022,7 +5022,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5232,7 +5232,7 @@
         "categoria": "Caballeros +70",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5407,7 +5407,7 @@
         "categoria": "Caballeros +80",
         "nivel": "Unica"
       },
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8355,7 +8355,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8848,7 +8848,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9423,7 +9423,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9998,7 +9998,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -10573,7 +10573,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -11148,7 +11148,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-07T01:00:40.208Z",
+      "actualizado": "2026-12-07T01:15:36.967Z",
       "desactualizado": false,
       "tablaCambio": null
     }
