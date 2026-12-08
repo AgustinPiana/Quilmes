@@ -51,7 +51,7 @@ test('piezas: textos de las publicaciones', () => {
   const r = resultadosEntre(datos, '2026-11-30', '2026-11-30');
   assert.match(textoResultados(r), /^Así le fue a Quilmes, lunes 30 de noviembre\.\n\nBásquet · Mayores masculino\nLos Andes 70 – 81 Quilmes\. Ganó Quilmes\./);
   const s = textoResumen(resultadosEntre(datos, '2026-11-23', '2026-11-29'), '2026-11-23', '2026-11-29');
-  assert.match(s, /^La semana de Quilmes, del 23 al 29 de noviembre: 1 ganado, 1 empate\./);
+  assert.match(s, /^La semana pasada de Quilmes, del 23 al 29 de noviembre: 1 ganado, 1 empate\./);
   assert.match(s, /8ª jornada: puesto 5 de 23/);
   assert.match(textoAgenda(agendaEntre(datos, '2026-11-30', '2026-12-06'), '2026-11-30', '2026-12-06'), /Mié 2 dic, 21:30 h · Básquet Mayores masculino\nLos Andes vs Quilmes/);
 });

@@ -191,7 +191,7 @@ export function textoBalance(items) {
 export function textoResumen(items, desde, hasta) {
   if (!items.length) return '';
   const bal = textoBalance(items);
-  return `La semana de Quilmes, ${rangoLargo(desde, hasta)}${bal ? `: ${bal}` : ''}.\n\n${items.map(lineaResultado).join('\n\n')}\n\n${cierre}`;
+  return `La semana pasada de Quilmes, ${rangoLargo(desde, hasta)}${bal ? `: ${bal}` : ''}.\n\n${items.map(lineaResultado).join('\n\n')}\n\n${cierre}`;
 }
 
 export function textoAgenda(items, desde, hasta) {

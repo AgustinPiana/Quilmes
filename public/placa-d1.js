@@ -102,7 +102,7 @@ function placaLista({ modo, desde, hasta, pag, total, todos: items, items: parte
     return `<li><span class="cuando">${esc(x.diaCorto.split(' ')[0])}<b>${esc(x.diaCorto.split(' ')[1])}</b></span>${icono(x.deporte)}<span class="quien">${esc(quien)}<small>${esc(sobre)}</small></span><span class="der">${der}</span></li>`;
   };
   return placa(formato, 'club', `
-      ${cab(modo === 'agenda' ? 'Esta semana juega' : 'La semana de')}
+      ${cab(modo === 'agenda' ? 'Esta semana juega' : 'La semana pasada de')}
       <div class="sub"><b>${esc(rango(desde, hasta))}</b><span>${esc(sub)}</span></div>
       <ul class="lista">${parte.map(fila).join('')}</ul>
       ${pie(total > 1 ? `${pag + 1} de ${total}` : modo === 'agenda' ? 'Agenda' : 'Resultados')}`);

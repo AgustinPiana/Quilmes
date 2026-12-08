@@ -199,7 +199,7 @@ function lista({ modo, desde, hasta, pag, total, todos, items }, formato) {
   };
   return placa(formato, 'club', 'lista', `
       ${cab({ sub: rango(desde, hasta) })}
-      ${titulo(modo === 'agenda' ? 'Esta' : 'La', 'semana', formato, 1)}
+      ${modo === 'agenda' ? titulo('Esta', 'semana', formato, 1) : titulo('La semana', 'pasada', formato, 1)}
       <p class="d2-sub"><b>${esc(rango(desde, hasta))}</b>${esc(sub)}</p>
       <ul class="d2-lista">${items.map(fila).join('')}</ul>
       ${pie(total > 1 ? `${pag + 1} de ${total}` : modo === 'agenda' ? 'Agenda' : 'Resultados')}`, { bola: false, banda: 'baja' });
