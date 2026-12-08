@@ -9,7 +9,8 @@ const ANCHO = { historia: 904, feed: 936 }; // ancho útil (sin márgenes)
 const K = (f) => (f === 'feed' ? 0.62 : 1);
 /** Tamaño de letra para que una palabra condensada entre en el ancho disponible. */
 const ajustar = (texto, max, ancho, factor = 0.53) => {
-  const n = Math.max(3, ...String(texto).split(/\s+/).map((w) => w.length));
+  // El titular va en una sola línea: cuenta el renglón entero, espacios incluidos ("LA SEMANA", no solo "SEMANA")
+  const n = Math.max(3, String(texto).length);
   return Math.floor(Math.min(max, ancho / (n * factor)));
 };
 const VEREDICTO = { G: 'Victoria', E: 'Empate', P: 'Derrota' };
