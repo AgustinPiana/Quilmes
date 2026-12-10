@@ -33,7 +33,7 @@ jobs:
       FECHA: ${{ github.event.inputs.fecha }}
     steps:
       - if: ${{ github.event.inputs.solo_verificar == 'true' }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Probar la conexión con Instagram (sin publicar)
         if: ${{ github.event.inputs.solo_verificar == 'true' }}
         env:
@@ -42,10 +42,10 @@ jobs:
           IG_API_HOST: ${{ secrets.IG_API_HOST }}
         run: node scripts/hoy.js verificar
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: ${{ github.event.inputs.solo_verificar != 'true' }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: ${{ github.event.inputs.solo_verificar != 'true' }}
         with:
           node-version: 22
@@ -56,7 +56,10 @@ jobs:
 
       - name: Instalar navegador para las placas
         if: ${{ github.event.inputs.solo_verificar != 'true' }}
-        run: npx playwright install --with-deps chromium
+        run: |
+          # La descarga a veces falla en las máquinas de GitHub: reintenta antes de dar error
+          for i in 1 2 3; do npx playwright install --with-deps chromium && exit 0; echo "Falló la instalación (intento $i), reintento en 20 s…"; sleep 20; done
+          exit 1
 
       - name: ffmpeg para los Reels
         if: ${{ github.event.inputs.solo_verificar != 'true' }}

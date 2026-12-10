@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -33,7 +33,10 @@ jobs:
       - run: npm ci
 
       - name: Instalar navegador para hockey
-        run: npx playwright install --with-deps chromium
+        run: |
+          # La descarga a veces falla en las máquinas de GitHub: reintenta antes de dar error
+          for i in 1 2 3; do npx playwright install --with-deps chromium && exit 0; echo "Falló la instalación (intento $i), reintento en 20 s…"; sleep 20; done
+          exit 1
 
       - name: Juntar datos
         run: npm run update
