@@ -423,7 +423,11 @@ function filtros(grupo) {
 }
 
 function listaEquipos(dep) {
-  const tarjetas = deLa(dep)
+  // En "Todos", tenis ocupa un solo lugar (su mejor equipo); los demás están con el filtro Tenis o en su solapa.
+  const tenis = dep === 'todos' ? mejorTenis() : null;
+  const secs = dep === 'todos' ? deLa(dep).filter((s) => s.deporte !== 'tenis').concat(tenis ? [tenis] : []) : deLa(dep);
+  const otrosTenis = dep === 'todos' ? datos.secciones.filter((s) => s.deporte === 'tenis' && filaQuilmes(s)).length - (tenis ? 1 : 0) : 0;
+  const tarjetas = secs
     .map((sec) => {
       const f = filaQuilmes(sec);
       if (!f) return '';
@@ -439,16 +443,30 @@ function listaEquipos(dep) {
         </a>`;
     })
     .join('');
-  return tarjetas ? `<div class="equipos">${tarjetas}</div>` : '<p class="vacio">No hay tablas de este deporte.</p>';
+  if (!tarjetas) return '<p class="vacio">No hay tablas de este deporte.</p>';
+  return `<div class="equipos">${tarjetas}</div>${otrosTenis > 0 ? `<p class="mas-tenis"><a href="#tenis">Y ${otrosTenis} ${otrosTenis === 1 ? 'equipo' : 'equipos'} más de tenis <span class="flecha">→</span></a></p>` : ''}`;
 }
 
-// Todos: el último partido de cada equipo. Un deporte: sus 8 partidos más recientes.
+// Todos: el último partido de cada equipo. Un deporte: todos sus partidos.
+// Se ven los 5 más recientes; el resto, en un desplegable (si no, la sección queda larguísima).
+const VISIBLES = 5;
 function ultimosResultados(dep) {
   const items = dep === 'todos'
     ? deLa(dep).map((sec) => (esNatacion(sec) ? { j: ultimaJornada(sec), sec } : { p: jugados(sec)[0], sec })).filter((x) => x.p || x.j)
     : deLa(dep).flatMap((sec) => (esNatacion(sec) ? sec.jornadas.map((j) => ({ j, sec })) : jugados(sec).map((p) => ({ p, sec }))));
   items.sort((a, b) => fechaDe(b).localeCompare(fechaDe(a)));
-  return listaResultados(dep === 'todos' ? items : items.slice(0, 8));
+  const resto = items.slice(VISIBLES);
+  return listaResultados(items.slice(0, VISIBLES))
+    + (resto.length ? `<details class="fixture"><summary>Ver más resultados · ${resto.length}</summary>${listaResultados(resto)}</details>` : '');
+}
+
+/** El equipo de tenis que representa al deporte en "Todos": el mejor ubicado (prefiere los que están jugando). */
+function mejorTenis() {
+  const conTabla = datos.secciones.filter((s) => s.deporte === 'tenis' && filaQuilmes(s));
+  const activos = conTabla.filter((s) => proximos(s).length);
+  const pool = activos.length ? activos : conTabla;
+  const clave = (s) => { const f = filaQuilmes(s); return [f.pos / (s.tabla.filas.length || 1), -(f.pts / (f.pj || 1)), f.pp]; };
+  return pool.slice().sort((a, b) => { const x = clave(a), y = clave(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; })[0] || null;
 }
 
 document.addEventListener('click', (e) => {
