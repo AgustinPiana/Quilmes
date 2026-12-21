@@ -579,3 +579,24 @@ details.fixture + details.fixture summary { border-top: 0; }
 .toast { position: fixed; left: 50%; bottom: calc(var(--nav-alto) + 16px + env(safe-area-inset-bottom)); z-index: 90; transform: translate(-50%, 20px); max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 14px; font-weight: 600; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: all .2s ease; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 @media (min-width: 900px) { .toast { bottom: 28px; } }
+
+/* Hora de actualización: "Actualizado" arriba y la fecha con hora abajo, sin cortarse */
+.edicion b { display: block; font-weight: inherit; white-space: nowrap; }
+@media (max-width: 899px) { .edicion { max-width: none; } }
+
+/* Avisos: filas con interruptor (más claro que los chips para saber qué está prendido) */
+.hoja-opciones { display: grid; }
+.hoja-opcion { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--linea); cursor: pointer; }
+.hoja-opcion:last-child { border-bottom: 1px solid var(--linea); }
+.hoja-opcion > svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--azul); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.hoja-opcion > span { flex: 1; min-width: 0; }
+.hoja-opcion b { display: block; color: var(--tinta); font-size: 16px; }
+.hoja-opcion small { display: block; margin-top: 2px; color: var(--gris); font-size: 13px; line-height: 1.35; }
+.interruptor {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; margin: 0;
+  width: 51px; height: 31px; border-radius: 31px; background: #d6d9e4; cursor: pointer; transition: background .2s ease;
+}
+.interruptor::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+.interruptor:checked { background: var(--azul); }
+.interruptor:checked::after { transform: translateX(20px); }
+.interruptor:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }

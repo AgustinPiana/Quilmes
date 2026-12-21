@@ -31,13 +31,25 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
+    // Avisos de prueba: solo al celular que lo pide (tiene que estar suscripto; se identifica por su endpoint)
+    if (req.method === 'PUT' && b.prueba) {
+      const yo = subs.find((x) => x.endpoint === b.endpoint);
+      if (!yo) return res.status(404).json({ error: 'este celular no tiene los avisos activados' });
+      if (!listoParaAvisar()) return res.status(500).json({ error: 'faltan las claves de avisos' });
+      const ejemplos = [
+        { title: 'Hoy juega Quilmes · Básquet', body: 'Lanús vs Quilmes, 20:30 h · Mayores masculino · Microestadio Lanús (aviso de prueba)', url: '/#basquet', tag: 'prueba-hoy' },
+        { title: 'Ganó Quilmes · Hockey Damas', body: 'Final: Quilmes 3 – 1 G. y Esgrima B (aviso de prueba)', url: '/#hockey', tag: 'prueba-resultado' },
+      ];
+      for (const m of ejemplos) await webpush.sendNotification({ endpoint: yo.endpoint, keys: yo.keys }, JSON.stringify(m), { TTL: 600 });
+      return res.status(200).json({ ok: true, enviados: ejemplos.length });
+    }
     if (req.method === 'DELETE') {
       if (!b.endpoint) return res.status(400).json({ error: 'falta endpoint' });
       const otras = subs.filter((x) => x.endpoint !== b.endpoint);
       if (otras.length !== subs.length) await guardar(SUBS, otras);
       return res.status(200).json({ ok: true });
     }
-    res.setHeader('Allow', 'POST, DELETE');
+    res.setHeader('Allow', 'POST, PUT, DELETE');
     return res.status(405).json({ error: 'método no permitido' });
   } catch (e) {
     return res.status(500).json({ error: e.message });

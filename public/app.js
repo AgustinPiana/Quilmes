@@ -631,7 +631,8 @@ function seguirIndice() {
 }
 try {
   datos = await cargar();
-  document.getElementById('actualizado').textContent = `Actualizado ${fechaBreve(datos.generado).toLowerCase()}, ${hora(datos.generado)} h`;
+  // "Actualizado" y la fecha con hora por separado: la fecha no se corta (antes la "h" quedaba sola en otro renglón)
+  document.getElementById('actualizado').innerHTML = `<span>Actualizado</span> <b>${esc(fechaBreve(datos.generado).toLowerCase())}, ${esc(hora(datos.generado))} h</b>`;
   document.getElementById('cinta').innerHTML = cinta();
   window.addEventListener('hashchange', mostrar);
   mostrar();

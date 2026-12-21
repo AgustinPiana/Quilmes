@@ -103,11 +103,15 @@ const pasosIOS = `<ol class="hoja-pasos">
   </ol>`;
 
 function eleccion() {
+  // Una fila por opción con su interruptor (prendido / apagado), como en la configuración del celular
+  const fila = (attr, on, icono, titulo, detalle = '') => `<label class="hoja-opcion">${icono}<span><b>${titulo}</b>${detalle ? `<small>${detalle}</small>` : ''}</span><input type="checkbox" class="interruptor" ${attr} ${on ? 'checked' : ''}></label>`;
   return `<p class="hoja-titulito">De qué deportes</p>
-    <div class="hoja-chips">${DEPORTES.map(([d, n]) => `<button type="button" class="chip" data-dep="${d}" aria-pressed="${prefs.deportes.includes(d)}">${ico(d)}<span>${n}</span></button>`).join('')}</div>
+    <div class="hoja-opciones">${DEPORTES.map(([d, n]) => fila(`data-dep="${d}" aria-label="Avisos de ${n}"`, prefs.deportes.includes(d), ico(d), n)).join('')}</div>
     <p class="hoja-titulito">Qué avisos</p>
-    <label class="hoja-tilde"><input type="checkbox" data-tipo="hoy" ${prefs.tipos.hoy ? 'checked' : ''}><span><b>Hoy juega</b><small>A las 9, los partidos del día. Y si se reprograma alguno.</small></span></label>
-    <label class="hoja-tilde"><input type="checkbox" data-tipo="resultado" ${prefs.tipos.resultado ? 'checked' : ''}><span><b>Resultados</b><small>Apenas termina cada partido.</small></span></label>`;
+    <div class="hoja-opciones">
+      ${fila('data-tipo="hoy" aria-label="Avisos de Hoy juega"', prefs.tipos.hoy, '', 'Hoy juega', 'A las 9, los partidos del día. Y si se reprograma alguno.')}
+      ${fila('data-tipo="resultado" aria-label="Avisos de resultados"', prefs.tipos.resultado, '', 'Resultados', 'Apenas termina cada partido.')}
+    </div>`;
 }
 
 async function panelAvisos() {
@@ -126,22 +130,12 @@ async function panelAvisos() {
       <div class="hoja-botones"><button type="button" class="boton" data-activar>Activar avisos</button></div>`,
     prendido: `<p class="hoja-prendido"><i></i>Avisos activados en este celular</p><h2>Ya estás adentro</h2>
       <p>Cambiá cuando quieras de qué deportes y qué avisos recibís.</p>${eleccion()}
-      <div class="hoja-botones"><button type="button" class="boton boton-claro" data-desactivar>Desactivar avisos</button></div>`,
+      <div class="hoja-botones"><button type="button" class="boton" data-probar>Mandarme avisos de prueba</button><button type="button" class="boton boton-claro" data-desactivar>Desactivar avisos</button></div>`,
   }[st];
   abrir(html, 'Avisos');
 }
 
 $cuerpo.addEventListener('click', async (e) => {
-  const chip = e.target.closest('.chip');
-  if (chip) {
-    const d = chip.dataset.dep;
-    const on = chip.getAttribute('aria-pressed') !== 'true';
-    if (!on && prefs.deportes.length === 1) return; // al menos un deporte
-    chip.setAttribute('aria-pressed', String(on));
-    prefs.deportes = on ? [...prefs.deportes, d] : prefs.deportes.filter((x) => x !== d);
-    guardarPrefs();
-    return;
-  }
   const b = e.target.closest('button');
   if (b?.hasAttribute('data-activar')) {
     b.disabled = true; b.textContent = 'Activando…';
@@ -151,6 +145,16 @@ $cuerpo.addEventListener('click', async (e) => {
       if (ok) { await panelAvisos(); aviso('Listo: te vamos a avisar de cada partido'); } else await panelAvisos();
     } catch { b.disabled = false; b.textContent = 'Activar avisos'; aviso('No se pudo activar. Probá de nuevo.'); }
     marcarCampana();
+  }
+  if (b?.hasAttribute('data-probar')) {
+    b.disabled = true; b.textContent = 'Mandando…';
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      const sub = reg && (await reg.pushManager.getSubscription());
+      const r = await fetch('/api/suscripcion', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prueba: true, endpoint: sub?.endpoint }) });
+      aviso(r.ok ? 'Listo: en unos segundos te llegan dos avisos de ejemplo' : 'No se pudieron mandar. Probá desactivar y activar de nuevo.');
+    } catch { aviso('No se pudieron mandar. Probá de nuevo.'); }
+    b.disabled = false; b.textContent = 'Mandarme avisos de prueba';
   }
   if (b?.hasAttribute('data-desactivar')) {
     b.disabled = true;
@@ -166,6 +170,13 @@ $cuerpo.addEventListener('click', async (e) => {
   }
 });
 $cuerpo.addEventListener('change', (e) => {
+  const dep = e.target.closest('[data-dep]');
+  if (dep) {
+    if (!dep.checked && prefs.deportes.length === 1) { dep.checked = true; aviso('Dejá al menos un deporte'); return; }
+    prefs.deportes = dep.checked ? [...new Set([...prefs.deportes, dep.dataset.dep])] : prefs.deportes.filter((x) => x !== dep.dataset.dep);
+    guardarPrefs();
+    return;
+  }
   const t = e.target.closest('[data-tipo]');
   if (!t) return;
   prefs.tipos[t.dataset.tipo] = t.checked;
