@@ -2,7 +2,7 @@
 //   POST   { subscription, prefs }  → guarda o actualiza este celular
 //   DELETE { endpoint }             → lo saca
 // Solo se toca la entrada de ese celular (se identifica por su endpoint), nunca la lista entera desde el navegador.
-import { leer, guardar, cuerpo, SUBS } from './_base.js';
+import { leer, guardar, cuerpo, SUBS, listoParaAvisar, webpush } from './_base.js';
 
 const DEPORTES = ['futbol', 'basquet', 'hockey', 'tenis', 'natacion'];
 const limpiarPrefs = (p = {}) => ({
@@ -21,6 +21,14 @@ export default async function handler(req, res) {
       const previa = subs.find((x) => x.endpoint === s.endpoint);
       otras.push({ endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth }, prefs: limpiarPrefs(b.prefs), alta: previa?.alta || new Date().toISOString(), cambio: new Date().toISOString() });
       await guardar(SUBS, otras.slice(-5000));
+      // Celular nuevo: un aviso de bienvenida, así se ve en el momento que funciona
+      if (!previa && listoParaAvisar()) {
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify({
+          title: 'Avisos activados',
+          body: 'Te vamos a avisar cuándo juega Quilmes y cómo salió. ¡Vamos Cervecero!',
+          url: '/', tag: 'bienvenida',
+        }), { TTL: 3600 }).catch(() => {});
+      }
       return res.status(200).json({ ok: true });
     }
     if (req.method === 'DELETE') {
