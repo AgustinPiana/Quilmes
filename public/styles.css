@@ -487,7 +487,8 @@ details.fixture + details.fixture summary { border-top: 0; }
   .cabecera {
     position: sticky; top: 0; z-index: 30;
     max-width: none; margin: 0;
-    padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+    /* +36: en iOS el difuminado de la zona del reloj tapaba el escudo (igual que en Libertadores) */
+    padding: calc(env(safe-area-inset-top) + 36px) 16px 12px;
     background: var(--azul); color: #fff;
     box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
   }
@@ -526,3 +527,55 @@ details.fixture + details.fixture summary { border-top: 0; }
   .equipo:active, .titulares a:active, .indice a:active { background: rgba(35, 47, 95, .05); }
   details.fixture summary:active { opacity: .6; }
 }
+
+/* ---------- Avisos: campanita, hojas que suben desde abajo y cartelito ---------- */
+.campana { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -8px 0 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--azul); cursor: pointer; position: relative; }
+.campana svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.campana.prendida svg { fill: currentColor; }
+.campana:active { transform: scale(.9); }
+@media (min-width: 900px) { .campana { margin-left: 14px; } .campana:hover { background: rgba(35, 47, 95, .07); } }
+@media (max-width: 899px) {
+  .campana { color: #fff; }
+  .edicion { max-width: 92px; font-size: 9px; letter-spacing: .06em; margin-left: auto; }
+}
+@media (max-width: 370px) { .edicion { display: none; } }
+
+.hoja-fondo { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgba(12, 17, 40, .45); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.hoja-fondo.abierta { opacity: 1; pointer-events: auto; }
+.con-hoja, .con-hoja body { overflow: hidden; }
+.hoja {
+  position: relative; width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--blanco); border-radius: 22px 22px 0 0; padding: 30px 22px calc(24px + env(safe-area-inset-bottom));
+  transform: translateY(100%); transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+.hoja-fondo.abierta .hoja { transform: none; }
+@media (min-width: 900px) { .hoja-fondo { align-items: center; } .hoja { border-radius: 22px; padding-bottom: 28px; } }
+.hoja-asa { position: absolute; top: 9px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: #d6d9e4; }
+.hoja-cerrar { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #eef0f6; color: var(--azul); font: 400 24px/1 var(--f); cursor: pointer; }
+.hoja h2 { margin: 0 0 8px; font: 900 26px/1.02 var(--f); font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; color: var(--azul); padding-right: 40px; }
+.hoja p { margin: 0 0 14px; color: var(--gris); }
+.hoja-escudo { width: 44px; margin-bottom: 14px; }
+.hoja-titulito { margin: 20px 0 10px !important; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta) !important; }
+.hoja-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px 8px; border: 0; border-radius: 999px; background: #eef0f6; color: var(--gris); font: 800 12px/1 var(--f); font-stretch: 125%; text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+.chip svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.chip[aria-pressed="true"] { background: var(--azul); color: #fff; }
+.chip:active { transform: scale(.95); }
+.hoja-tilde { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--linea); cursor: pointer; }
+.hoja-tilde input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--azul); flex: none; }
+.hoja-tilde b { display: block; color: var(--tinta); }
+.hoja-tilde small { display: block; color: var(--gris); font-size: 13px; line-height: 1.35; }
+.hoja-pasos, .hoja-lista { margin: 4px 0 16px; padding-left: 20px; color: var(--tinta); }
+.hoja-pasos li, .hoja-lista li { margin: 0 0 8px; }
+.hoja-nota { font-size: 13px; }
+.hoja-botones { display: grid; gap: 6px; margin-top: 22px; }
+.boton { padding: 15px; border: 0; border-radius: 14px; background: var(--azul); color: #fff; font: 800 14px/1 var(--f); font-stretch: 125%; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.boton:disabled { opacity: .6; }
+.boton-claro { background: #eef0f6; color: var(--azul); }
+.boton-texto { padding: 12px; border: 0; background: none; color: var(--gris); font: 700 14px/1 var(--f); cursor: pointer; }
+.hoja-prendido { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--azul) !important; }
+.hoja-prendido i { width: 9px; height: 9px; border-radius: 50%; background: #3fbf7f; }
+
+.toast { position: fixed; left: 50%; bottom: calc(var(--nav-alto) + 16px + env(safe-area-inset-bottom)); z-index: 90; transform: translate(-50%, 20px); max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 14px; font-weight: 600; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: all .2s ease; }
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 900px) { .toast { bottom: 28px; } }

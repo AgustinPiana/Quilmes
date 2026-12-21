@@ -1,6 +1,6 @@
 // Service worker: la página abre al instante y funciona sin señal con los últimos datos bajados.
 // Lo que cambia se pide primero a la red; fuentes e íconos salen del caché.
-const VERSION = 'qac-v1';
+const VERSION = 'qac-v2';
 const BASE = ['/', '/index.html', '/styles.css', '/app.js', '/escudo.svg', '/fonts/archivo-variable.woff2', '/icono-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -41,4 +41,24 @@ self.addEventListener('fetch', (e) => {
       return guardada || nueva;
     }),
   );
+});
+
+// ---------- Avisos al celular ----------
+self.addEventListener('push', (e) => {
+  let d = { title: 'Agenda del Cervecero', body: 'Hay novedades de Quilmes.', url: '/' };
+  try { if (e.data) d = { ...d, ...e.data.json() }; } catch { /* aviso sin datos */ }
+  const opciones = { body: d.body, icon: '/icono-192.png', badge: '/icono-192.png', data: { url: d.url || '/' }, lang: 'es-AR' };
+  if (d.tag) { opciones.tag = d.tag; opciones.renotify = true; }
+  e.waitUntil(self.registration.showNotification(d.title, opciones));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = e.notification.data?.url || '/';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ventanas) => {
+    for (const v of ventanas) {
+      if ('focus' in v) { v.navigate?.(url); return v.focus(); }
+    }
+    return self.clients.openWindow?.(url);
+  }));
 });

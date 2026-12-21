@@ -70,3 +70,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run hoy-juega.yml --ref main
+
+      # Avisos al celular (notificaciones): el sitio decide qué avisar con los datos recién subidos y nunca repite.
+      # Si falla, no frena la actualización.
+      - name: Avisos al celular
+        run: |
+          curl -sS -m 90 -X POST https://quilmes-agenda.vercel.app/api/avisar || echo "No se pudieron mandar los avisos."
