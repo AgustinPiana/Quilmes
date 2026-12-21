@@ -8,6 +8,7 @@ import { leerPromiedos } from './sources/promiedos.js';
 import { leerDatafem } from './sources/datafem.js';
 import { leerFenaba } from './sources/fenaba.js';
 import { leerAat } from './sources/aat.js';
+import { leerFutsal } from './sources/futsal.js';
 import { marcarEnJuego } from './lib/envivo.js';
 
 const RUTA = new URL('../public/data/quilmes.json', import.meta.url);
@@ -57,6 +58,14 @@ await intentar(config.afa.id, () => leerAfa(config.afa, zona));
 await intentar(config.reserva.id, () => leerPromiedos(config.reserva, zona));
 await intentar(config.femenino.id, () => leerDatafem(config.femenino, zona));
 await intentar(config.febamba.id, () => leerFebamba(config.febamba, zona));
+// Futsal: mientras Quilmes no figure en la Primera D, no hay sección (y no es un error)
+try {
+  const s = await leerFutsal(config.futsal);
+  if (s) agregar(config.futsal.id, { ok: true, seccion: s });
+  else console.log(`… futsal: Quilmes todavía no figura en la Primera D`);
+} catch (e) {
+  agregar(config.futsal.id, { ok: false, error: e.message });
+}
 try {
   // "conocidas": los equipos de tenis de la corrida anterior, por si la página del club no responde bien
   const conocidas = anterior.secciones?.filter((x) => x.deporte === 'tenis') || [];

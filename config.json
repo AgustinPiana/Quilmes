@@ -159,5 +159,25 @@
     },
     "facebook": true,
     "_facebook": "true = lo que se publica en Instagram sale también en la página de Facebook (mismo token, con permisos de páginas)."
+  },
+  "futsal": {
+    "id": "futsal",
+    "deporte": "futbol",
+    "deporteNombre": "Fútbol",
+    "titulo": "Futsal",
+    "competencia": "Futsal AFA · Primera D",
+    "descripcion": "La Primera D es la cuarta categoría del futsal de AFA, con dos zonas. La fuente (Paren La Pelota Futsal) publica la tabla y los resultados fecha por fecha, pero no los días ni los horarios.",
+    "patronEquipo": "^quilmes",
+    "zonas": [
+      {
+        "nombre": "Zona A",
+        "ruta": "primeraDA/primera"
+      },
+      {
+        "nombre": "Zona B",
+        "ruta": "primeraDB/primera"
+      }
+    ],
+    "_nota": "Quilmes se busca solo en las zonas. Si en 2027 la D pasa a otra ruta o se suma una zona, agregarla acá."
   }
 }

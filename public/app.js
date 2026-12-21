@@ -100,11 +100,15 @@ function proximos(sec) {
   const limite = Date.now() - 3 * 3600e3;
   const conFecha = sec.partidos.filter((p) => !p.jugado && p.fecha && new Date(p.fecha).getTime() >= limite);
   // Partidos sin día todavía (ej. la vuelta de una final "a confirmar"): van después de los que ya tienen fecha.
-  const sinFecha = sec.partidos.filter((p) => !p.jugado && !p.fecha);
-  return [...conFecha, ...sinFecha];
+  // Si la fuente no publica días (futsal), solo el próximo, para no llenar la lista con todo el fixture.
+  const sinFecha = sec.partidos.filter((p) => !p.jugado && !p.fecha).sort((a, b) => nroFecha(a) - nroFecha(b));
+  return [...conFecha, ...(conFecha.length || sec.partidos.some((p) => p.fecha) ? sinFecha : sinFecha.slice(0, 1))];
 }
+/** Número de fecha de la ronda ("Fecha 12" → 12), para ordenar cuando no hay día. */
+const nroFecha = (p) => Number((p.ronda || '').match(/Fecha (\d+)/)?.[1] || 0);
 // Los jugados sin fecha (cruces de llave en tenis) son posteriores a la fase de grupos: van como los más recientes.
-const jugados = (sec) => sec.partidos.filter((p) => p.jugado).sort((a, b) => (b.fecha || '9999').localeCompare(a.fecha || '9999'));
+// Si ninguno tiene día (futsal), se ordenan por número de fecha.
+const jugados = (sec) => sec.partidos.filter((p) => p.jugado).sort((a, b) => (b.fecha || '9999').localeCompare(a.fecha || '9999') || nroFecha(b) - nroFecha(a));
 const filaQuilmes = (sec) => sec.tabla?.filas.find((f) => f.esQuilmes) || null;
 
 function situacion(sec) {
