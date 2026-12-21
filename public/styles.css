@@ -470,3 +470,59 @@ details.fixture + details.fixture summary { border-top: 0; }
 .mas-tenis { margin: 18px 0 0; text-align: center; }
 .mas-tenis a { font: 800 12px/1 var(--f); font-stretch: 125%; text-transform: uppercase; letter-spacing: .06em; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
 .mas-tenis .flecha { margin-left: 4px; }
+
+/* =====================================================================
+   Celular: que se sienta una app (misma idea que Libertadores de Marlboro)
+   - barra de arriba azul, fija y compacta (también tapa la franja de la hora del iPhone)
+   - barra de abajo con íconos de cada deporte, con el activo resaltado
+   - filtros como chips redondeados que se deslizan, respuesta al tocar
+   La compu queda igual que antes.
+   ===================================================================== */
+.nav-ico { display: none; }
+@media (max-width: 899px) {
+  html { background: var(--azul); -webkit-tap-highlight-color: transparent; }
+  body { background: var(--blanco); min-height: 100vh; }
+
+  /* Barra de arriba */
+  .cabecera {
+    position: sticky; top: 0; z-index: 30;
+    max-width: none; margin: 0;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+    background: var(--azul); color: #fff;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .marca .escudo { width: 28px; color: #fff; --escudo-claro: var(--azul); }
+  .marca strong { color: #fff; font-size: 18px; }
+  .marca small { color: rgba(255, 255, 255, .6); }
+  .edicion { color: rgba(255, 255, 255, .6); }
+
+  /* Barra de abajo con íconos */
+  .nav {
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-top: 1px solid var(--linea);
+    padding: 4px 2px env(safe-area-inset-bottom);
+  }
+  .nav a { gap: 3px; letter-spacing: .02em; font-size: 10px; text-transform: none; font-weight: 700; }
+  .nav b { display: none; }
+  .nav a::after { display: none; }
+  .nav-ico {
+    display: block; width: 52px; height: 30px; padding: 4px 14px; border-radius: 15px;
+    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round;
+    transition: background .25s ease, transform .12s ease;
+  }
+  .nav a[aria-current="page"] { color: var(--azul); }
+  .nav a[aria-current="page"] .nav-ico { background: rgba(35, 47, 95, .1); stroke-width: 2.1; }
+  .nav a:active .nav-ico { transform: scale(.88); }
+
+  /* Filtros: chips redondeados que se deslizan */
+  .filtros { gap: 6px; margin-left: -16px; margin-right: -16px; padding: 0 16px 2px; scroll-snap-type: x proximity; }
+  .filtros button { border: 0; border-radius: 999px; background: #eef0f6; padding: 10px 14px 9px; scroll-snap-align: start; }
+  .filtros button:hover { color: var(--gris); }
+  .filtros button[aria-pressed="true"] { background: var(--fondo-azul); color: #fff; }
+  .filtros button:active { transform: scale(.95); }
+
+  /* Respuesta al tocar en tarjetas y filas */
+  .equipo:active, .titulares a:active, .indice a:active { background: rgba(35, 47, 95, .05); }
+  details.fixture summary:active { opacity: .6; }
+}
