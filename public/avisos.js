@@ -109,8 +109,8 @@ function eleccion() {
     <div class="hoja-opciones">${DEPORTES.map(([d, n]) => fila(`data-dep="${d}" aria-label="Avisos de ${n}"`, prefs.deportes.includes(d), ico(d), n)).join('')}</div>
     <p class="hoja-titulito">Qué avisos</p>
     <div class="hoja-opciones">
-      ${fila('data-tipo="hoy" aria-label="Avisos de Hoy juega"', prefs.tipos.hoy, '', 'Hoy juega', 'A las 9, los partidos del día. Y si se reprograma alguno.')}
-      ${fila('data-tipo="resultado" aria-label="Avisos de resultados"', prefs.tipos.resultado, '', 'Resultados', 'Apenas termina cada partido.')}
+      ${fila('data-tipo="hoy" aria-label="Avisos de Hoy juega"', prefs.tipos.hoy, '', 'Hoy juega')}
+      ${fila('data-tipo="resultado" aria-label="Avisos de resultados"', prefs.tipos.resultado, '', 'Resultados')}
     </div>`;
 }
 
@@ -130,7 +130,7 @@ async function panelAvisos() {
       <div class="hoja-botones"><button type="button" class="boton" data-activar>Activar avisos</button></div>`,
     prendido: `<p class="hoja-prendido"><i></i>Avisos activados en este celular</p><h2>Ya estás adentro</h2>
       <p>Cambiá cuando quieras de qué deportes y qué avisos recibís.</p>${eleccion()}
-      <div class="hoja-botones"><button type="button" class="boton" data-probar>Mandarme avisos de prueba</button><button type="button" class="boton boton-claro" data-desactivar>Desactivar avisos</button></div>`,
+      <div class="hoja-botones"><button type="button" class="boton boton-claro" data-desactivar>Desactivar avisos</button></div>`,
   }[st];
   abrir(html, 'Avisos');
 }
@@ -235,3 +235,7 @@ async function ofrecerAvisos() {
 }
 
 setTimeout(() => { if (!document.documentElement.classList.contains('con-hoja')) { ofrecerInstalar(); ofrecerAvisos(); } }, 6000);
+
+// ---------- Sin zoom (como una app) ----------
+// Safari en iPhone ignora user-scalable=no: se corta a mano el gesto de pellizcar (el doble toque lo frena touch-action en el CSS).
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });

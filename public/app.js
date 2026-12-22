@@ -408,6 +408,20 @@ function titularesHTML() {
 
 // ---------- Filtros por deporte del inicio ----------
 const filtro = { proximos: 'todos', equipos: 'todos', resultados: 'todos' };
+
+// Equipo elegido dentro de cada deporte (se ve uno por vez)
+const equipoElegido = {};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-equipo]');
+  if (!b || !datos) return;
+  const { equipo, deporte } = b.dataset;
+  if (equipoElegido[deporte] === equipo) return;
+  equipoElegido[deporte] = equipo;
+  b.parentElement.querySelectorAll('[data-equipo]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.equipo-seccion[id^="eq-"]').forEach((s) => { s.hidden = s.id !== `eq-${equipo}`; });
+  const visible = document.getElementById(`eq-${equipo}`);
+  visible?.classList.remove('cambio'); void visible?.offsetWidth; visible?.classList.add('cambio');
+});
 const deportes = () => [...new Map(datos.secciones.map((s) => [s.deporte, s.deporteNombre])).entries()];
 // Tenis tiene muchos equipos: en "Todos" solo se muestran los que están en actividad
 // (con partido por jugar o jugado en las últimas 3 semanas). Con el filtro "Tenis" se ven todos.
@@ -553,10 +567,14 @@ function seccionNatacion(sec, i) {
 function vistaDeporte(deporte) {
   const secs = datos.secciones.filter((s) => s.deporte === deporte);
   if (!secs.length) return '<p class="vacio">Todavía no hay datos de este deporte.</p>';
-  // Índice: un acceso por equipo, con su posición. Se mueve con scroll (el # de la URL elige el deporte).
-  const indice = secs.length > 1 ? `<nav class="indice" aria-label="Equipos de ${esc(secs[0].deporteNombre.toLowerCase())}"><div class="contenedor"><ol>${secs
-    .map((sec, i) => { const f = filaQuilmes(sec); return `<li><a href="#${esc(deporte)}" data-ir="eq-${esc(sec.id)}"><span>${dos(i + 1)}</span>${esc(deporte === 'tenis' ? sec.titulo.replace(/^Caballeros\s+/, '') : sec.titulo)}${f ? `<b>${esc(f.pos)}°</b>` : ''}</a></li>`; })
-    .join('')}</ol></div></nav>` : '';
+  // Elegir equipo: chips como los filtros del inicio (se acomodan en varias líneas, sin scroll al costado).
+  // Se ve un equipo por vez; el elegido se recuerda por deporte mientras dure la visita.
+  if (!secs.some((s) => s.id === equipoElegido[deporte])) equipoElegido[deporte] = secs[0].id;
+  const elegido = equipoElegido[deporte];
+  const nombreCorto = (sec) => (deporte === 'tenis' ? sec.titulo.replace(/^Caballeros\s+/, '').replace(' · Equipo B', ' B') : sec.titulo);
+  const indice = secs.length > 1 ? `<div class="contenedor"><div class="filtros elegir-equipo" role="group" aria-label="Equipos de ${esc(secs[0].deporteNombre.toLowerCase())}">${secs
+    .map((sec) => { const f = filaQuilmes(sec); return `<button type="button" data-equipo="${esc(sec.id)}" data-deporte="${esc(deporte)}" aria-pressed="${sec.id === elegido}">${esc(nombreCorto(sec))}${f ? `<b>${esc(f.pos)}°</b>` : ''}</button>`; })
+    .join('')}</div></div>` : '';
   return `<div class="portada-franja azul" style="--i:0"><div class="contenedor portada"><h1 style="--n:${largo(secs[0].deporteNombre)}">${esc(secs[0].deporteNombre)}</h1>${escudo()}</div></div>${indice}<div class="contenedor">` + secs
     .map((sec, i) => {
       if (esNatacion(sec)) return seccionNatacion(sec, i);
@@ -565,7 +583,7 @@ function vistaDeporte(deporte) {
       const ult = jugados(sec).slice(0, 5).map((p) => ({ p }));
       const todos = [...sec.partidos].sort((a, b) => (a.fecha || '9999').localeCompare(b.fecha || '9999')).map((p) => ({ p }));
       const dif = f ? (f.dif ?? (f.pf != null ? f.pf - f.pc : null)) : null;
-      return `<section class="equipo-seccion" id="eq-${esc(sec.id)}" style="--i:${i + 1}">
+      return `<section class="equipo-seccion" id="eq-${esc(sec.id)}" style="--i:1"${secs.length > 1 && sec.id !== elegido ? " hidden" : ""}>
         <header><span class="chica">${esc(sec.competencia)}</span><h2>${esc(sec.titulo)}</h2></header>
         ${aviso(sec)}
         <p class="categoria">${esc(sec.descripcion || '')} <span class="situacion">${esc(situacion(sec))}</span></p>
