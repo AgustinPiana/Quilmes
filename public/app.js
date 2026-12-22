@@ -136,7 +136,7 @@ function cuando(iso) {
 }
 
 const ICONO = {
-  futbol: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m12 8 3.2 2.3-1.2 3.7h-4l-1.2-3.7z"/></svg>',
+  futbol: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="pelota-borde"><circle cx="12" cy="12" r="9"/></clipPath></defs><circle cx="12" cy="12" r="9"/><g clip-path="url(#pelota-borde)" fill="currentColor" stroke="none"><path d="M12 8.6L15.23 10.95L14 14.75L10 14.75L8.77 10.95Z"/><path d="M12 6.3L9.24 4.3L10.3 1.05L13.7 1.05L14.76 4.3ZM17.42 10.24L18.48 6.99L21.88 6.99L22.94 10.24L20.18 12.24ZM15.35 16.61L18.75 16.61L19.81 19.86L17.05 21.86L14.29 19.86ZM8.65 16.61L9.71 19.86L6.95 21.86L4.19 19.86L5.25 16.61ZM6.58 10.24L3.82 12.24L1.06 10.24L2.12 6.99L5.52 6.99Z"/></g></svg>',
   basquet: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/></svg>',
   hockey: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5 9.5 17.5a2.5 2.5 0 0 1-2.4 1.6H4.5"/><circle cx="17.5" cy="18" r="2"/></svg>',
   tenis: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9.5" cy="9.5" rx="6" ry="6.5" transform="rotate(-45 9.5 9.5)"/><path d="m13.8 13.8 6.2 6.2M6.5 6.8l6 5.5M6.8 12.4l5.6-5.8"/><circle cx="19" cy="5" r="1.8"/></svg>',

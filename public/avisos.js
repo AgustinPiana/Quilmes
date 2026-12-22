@@ -6,7 +6,7 @@
 const CLAVE_PUBLICA = 'BAkAPnO1jUqi0WSuFBUIEHM96W72NuCE5FbK73T9zEG5ub19ReL-KgiW3xa_8a_lDKtXuEriLnRvt7t_EVwI1sI';
 const DEPORTES = [['futbol', 'Fútbol'], ['basquet', 'Básquet'], ['hockey', 'Hockey'], ['tenis', 'Tenis'], ['natacion', 'Natación']];
 const ICONO = {
-  futbol: '<circle cx="12" cy="12" r="8.5"/><path d="m12 8 3.2 2.3-1.2 3.7h-4l-1.2-3.7z"/>',
+  futbol: '<defs><clipPath id="pelota-borde"><circle cx="12" cy="12" r="9"/></clipPath></defs><circle cx="12" cy="12" r="9"/><g clip-path="url(#pelota-borde)" fill="currentColor" stroke="none"><path d="M12 8.6L15.23 10.95L14 14.75L10 14.75L8.77 10.95Z"/><path d="M12 6.3L9.24 4.3L10.3 1.05L13.7 1.05L14.76 4.3ZM17.42 10.24L18.48 6.99L21.88 6.99L22.94 10.24L20.18 12.24ZM15.35 16.61L18.75 16.61L19.81 19.86L17.05 21.86L14.29 19.86ZM8.65 16.61L9.71 19.86L6.95 21.86L4.19 19.86L5.25 16.61ZM6.58 10.24L3.82 12.24L1.06 10.24L2.12 6.99L5.52 6.99Z"/></g>',
   basquet: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/>',
   hockey: '<path d="M15 3.5 9.5 17.5a2.5 2.5 0 0 1-2.4 1.6H4.5"/><circle cx="17.5" cy="18" r="2"/>',
   tenis: '<circle cx="12" cy="12" r="8.5"/><path d="M5 6.5c3 2 3 9 0 11M19 6.5c-3 2-3 9 0 11"/>',
