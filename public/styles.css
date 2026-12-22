@@ -494,7 +494,8 @@ details.fixture + details.fixture summary { border-top: 0; }
     background: var(--azul); color: #fff;
     box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
   }
-  .marca .escudo { width: 28px; color: #fff; --escudo-claro: var(--azul); }
+  /* Escudo con sus colores reales (QAC blanco sobre la banda azul) y un contorno blanco para que se vea sobre el azul */
+  .marca .escudo { width: 28px; color: var(--azul); --escudo-claro: #fff; filter: drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff) drop-shadow(0 1.2px 0 #fff) drop-shadow(0 -1.2px 0 #fff); }
   .marca strong { color: #fff; font-size: 18px; }
   .marca small { color: rgba(255, 255, 255, .6); }
   .edicion { color: rgba(255, 255, 255, .6); }

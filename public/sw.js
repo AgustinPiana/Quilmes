@@ -1,6 +1,6 @@
 // Service worker: la página abre al instante y funciona sin señal con los últimos datos bajados.
 // Lo que cambia se pide primero a la red; fuentes e íconos salen del caché.
-const VERSION = 'qac-v2';
+const VERSION = 'qac-v3';
 const BASE = ['/', '/index.html', '/styles.css', '/app.js', '/escudo.svg', '/fonts/archivo-variable.woff2', '/icono-192.png'];
 
 self.addEventListener('install', (e) => {
