@@ -610,15 +610,15 @@ details.fixture + details.fixture summary { border-top: 0; }
 .equipo-seccion.cambio { animation: aparece .45s cubic-bezier(.22,1,.36,1); }
 @media (max-width: 899px) { .elegir-equipo { margin: 24px 0 30px; padding: 0; scroll-snap-type: none; } }
 
-/* Pie en el celular: escudo e Instagram arriba, el texto abajo a todo el ancho (la frase entra en un renglón) */
+/* Pie en el celular: escudo | texto | Instagram en una fila; la frase entra en un renglón (la letra se ajusta al ancho) */
 .pie-frase { white-space: nowrap; }
 @media (max-width: 899px) {
-  .pie { grid-template-columns: 1fr auto; grid-template-areas: "escudo ig" "texto texto"; row-gap: 14px; }
-  .pie .escudo { grid-area: escudo; }
-  .pie-ig { grid-area: ig; margin-right: -10px; }
-  .pie > p { grid-area: texto; font-size: 11.5px; }
+  .pie { grid-template-columns: auto 1fr auto; gap: 10px; }
+  .pie .escudo { width: 24px; }
+  .pie-ig { width: 36px; height: 36px; margin-right: -6px; }
+  .pie-ig svg { width: 22px; height: 22px; }
+  .pie > p { font-size: clamp(8.6px, 2.72vw, 12px); line-height: 1.5; }
 }
-@media (max-width: 359px) { .pie > p { font-size: 10.5px; } }
 
 /* Sin zoom (como una app): sin doble toque para agrandar */
 html { touch-action: manipulation; }
