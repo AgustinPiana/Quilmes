@@ -614,7 +614,6 @@ async function cargar() {
   return r.json();
 }
 
-document.getElementById('ano').textContent = new Date().getFullYear();
 
 // Índice de cada deporte: baja hasta el equipo y marca cuál se está viendo.
 document.addEventListener('click', (e) => {
