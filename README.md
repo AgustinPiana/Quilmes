@@ -67,6 +67,12 @@ Todo lo que cambia año a año está en `config.json`:
 - **Hockey:** cada torneo tiene su `nombreEquipo` (`QUILMES` o `QUILMES B`) tal como figura en la tabla de AHBA. `ahba.torneos[].codigo` es el pedazo de la URL del torneo en el sitio de AHBA
   (entrá con el club Quilmes elegido, abrí el torneo y copiá lo que está entre la `/` y el `?`).
 
+## Archivo de temporadas
+
+En cada actualización los datos se guardan también en `public/data/archivo/<año>.json` (`scripts/lib/archivo.js`).
+Cuando una liga pasa al torneo nuevo, el año anterior queda guardado como estaba. Desde el 1 de enero la página web muestra
+el enlace a la temporada anterior (`/#archivo/2026`, y por deporte `/#archivo/2026/hockey`). En la app instalada no aparece.
+
 ## Pendiente
 
 - Fútbol femenino e inferiores: AFA no los publica en formato de datos (solo noticias y PDF).

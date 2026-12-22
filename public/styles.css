@@ -53,7 +53,8 @@ a { color: inherit; }
 }
 .js .loader { display: flex; }
 .static .loader { display: none; }
-.loader .escudo { width: 74px; color: var(--blanco); --escudo-claro: var(--azul); }
+/* Colores reales: letras blancas sobre la banda azul, con contorno blanco para que se recorte del fondo */
+.loader .escudo { width: 84px; color: var(--azul); --escudo-claro: var(--blanco); filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
 .ld-ano { margin: 26px 0 0; font: 800 clamp(96px, 30vw, 220px)/.8 var(--f); font-stretch: 62%; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .ld-txt { margin: 18px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1.8; opacity: .7; }
 .ld-barra { width: 200px; height: 2px; margin-top: 30px; background: rgba(255,255,255,.2); overflow: hidden; }
@@ -389,17 +390,17 @@ details.fixture .resultados { border-top: 0; }
 /* ---------- Filtros por deporte (inicio) ---------- */
 .filtros { display: flex; gap: 8px; margin: 0 0 26px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .filtros::-webkit-scrollbar { display: none; }
-.filtros button {
+.filtros :is(button, a) {
   display: inline-flex; align-items: center; gap: 8px; flex: none;
   padding: 10px 14px 9px; border: 1px solid var(--gris-claro); background: var(--blanco); color: var(--gris);
   font: 800 11.5px/1 var(--f); font-stretch: 125%; text-transform: uppercase; letter-spacing: .03em;
   cursor: pointer; transition: background .25s, color .25s, border-color .25s;
 }
 .filtros svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.filtros button:hover { border-color: var(--fondo-azul); color: var(--fondo-azul); }
-.filtros button[aria-pressed="true"] { background: var(--fondo-azul); border-color: var(--fondo-azul); color: #fff; }
+.filtros :is(button, a):hover { border-color: var(--fondo-azul); color: var(--fondo-azul); }
+.filtros :is(button[aria-pressed="true"], a[aria-current]) { background: var(--fondo-azul); border-color: var(--fondo-azul); color: #fff; }
 @media (max-width: 480px) { .filtros button span { display: none; } .filtros button[aria-pressed="true"] span, .filtros button[data-valor="todos"] span { display: inline; } }
-@media (min-width: 900px) { .filtros { margin-bottom: 34px; } .filtros button { padding: 12px 18px 11px; font-size: 12px; } }
+@media (min-width: 900px) { .filtros { margin-bottom: 34px; } .filtros :is(button, a) { padding: 12px 18px 11px; font-size: 12px; } }
 
 /* Si la cantidad de equipos es impar, el último va centrado */
 @media (min-width: 760px) {
@@ -521,10 +522,10 @@ details.fixture + details.fixture summary { border-top: 0; }
 
   /* Filtros: chips redondeados que se deslizan */
   .filtros { gap: 6px; margin-left: -16px; margin-right: -16px; padding: 0 16px 2px; scroll-snap-type: x proximity; }
-  .filtros button { border: 0; border-radius: 999px; background: #eef0f6; padding: 10px 14px 9px; scroll-snap-align: start; }
-  .filtros button:hover { color: var(--gris); }
-  .filtros button[aria-pressed="true"] { background: var(--fondo-azul); color: #fff; }
-  .filtros button:active { transform: scale(.95); }
+  .filtros :is(button, a) { border: 0; border-radius: 999px; background: #eef0f6; padding: 10px 14px 9px; scroll-snap-align: start; }
+  .filtros :is(button, a):hover { color: var(--gris); }
+  .filtros :is(button[aria-pressed="true"], a[aria-current]) { background: var(--fondo-azul); color: #fff; }
+  .filtros :is(button, a):active { transform: scale(.95); }
 
   /* Respuesta al tocar en tarjetas y filas */
   .equipo:active, .titulares a:active, .indice a:active { background: rgba(35, 47, 95, .05); }
@@ -623,3 +624,21 @@ details.fixture + details.fixture summary { border-top: 0; }
 
 /* Sin zoom (como una app): sin doble toque para agrandar */
 html { touch-action: manipulation; }
+
+/* ---------- Receso y archivo de temporadas ---------- */
+.receso { padding: 8px 0 4px; }
+.receso h3 { margin: 0; font: 900 clamp(24px, 5.4vw, 44px)/1 var(--f); font-stretch: 125%; letter-spacing: -.03em; color: var(--azul); text-wrap: balance; }
+.receso p { margin: 14px 0 0; max-width: 56ch; color: var(--gris); font-size: 16px; }
+.enlace { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--azul); text-underline-offset: 4px; }
+.pie-archivo { color: inherit; }
+.archivo-cab { padding-top: 32px; padding-bottom: 32px; }
+.archivo-cab .filtros { margin: 0; }
+.archivo-cab .filtros a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.archivo-lista { list-style: none; margin: 0 0 56px; padding: 0; border-top: 1px solid var(--linea); }
+.archivo-lista a { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linea); text-decoration: none; }
+.archivo-lista a:hover b:first-child { text-decoration: underline; text-underline-offset: 4px; }
+.archivo-lista small { display: block; color: var(--gris); font-size: 13px; }
+.archivo-lista .puesto { font: 800 30px/1 var(--f); font-stretch: 62%; font-variant-numeric: tabular-nums; }
+.archivo-deporte { margin: 0 0 14px; font: 900 24px/1 var(--f); font-stretch: 125%; letter-spacing: -.02em; color: var(--azul); }
+@media (min-width: 900px) { .archivo-grilla { columns: 2; column-gap: 64px; } .archivo-lista li { break-inside: avoid; } .archivo-deporte { break-after: avoid; } }
+.aviso.nota { border-left: 0; }

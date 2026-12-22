@@ -10,6 +10,7 @@ import { leerFenaba } from './sources/fenaba.js';
 import { leerAat } from './sources/aat.js';
 import { leerFutsal } from './sources/futsal.js';
 import { marcarEnJuego } from './lib/envivo.js';
+import { guardarArchivo } from './lib/archivo.js';
 
 const RUTA = new URL('../public/data/quilmes.json', import.meta.url);
 const config = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
@@ -87,6 +88,12 @@ if (enJuego) console.log(`… ${enJuego} partido(s) en juego: el marcador todav�
 
 await mkdir(new URL('../public/data/', import.meta.url), { recursive: true });
 await writeFile(RUTA, JSON.stringify({ generado: ahora, secciones, errores }, null, 2) + '\n');
+// Archivo por año (para consultar la temporada cuando ya pasó). Si falla, no frena la actualización.
+try {
+  console.log(`Archivo: ${(await guardarArchivo(secciones, new URL('../public/data/archivo/', import.meta.url))).join(', ')}`);
+} catch (e) {
+  console.error(`✘ archivo: ${e.message}`);
+}
 console.log(`Listo: ${secciones.length} secciones, ${errores.length} errores.`);
 
 // Falla el proceso solo si no se pudo leer ninguna fuente.

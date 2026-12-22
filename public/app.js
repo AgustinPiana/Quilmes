@@ -6,6 +6,7 @@ const ES_QUILMES = /^(quilmes|quilmes atl[eé]tico( club)?)$/i;
 const $contenido = document.getElementById('contenido');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let datos = null;
+let aniosArchivo = []; // temporadas guardadas (data/archivo/indice.json)
 
 // ---------- Pantalla de carga ----------
 // Cuenta de 1887 al año actual mientras llegan los datos (mínimo 2 s la primera vez, 1 s después).
@@ -314,6 +315,79 @@ function cinta() {
   return `<div class="cinta-pista" aria-hidden="true">${items}${items}</div>`;
 }
 
+// ---------- Receso y archivo de temporadas ----------
+const anioActual = () => Number(partes(new Date(), { year: 'numeric' }).year);
+// El archivo se consulta desde la página web; en la app instalada no aparece.
+const instalada = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+/** Temporadas que ya son archivo: las de los años que terminaron. */
+const temporadasPasadas = () => (instalada() ? [] : aniosArchivo.filter((a) => a < anioActual()));
+/** Año de la temporada de un equipo: el de la mayoría de sus fechas. */
+function temporadaDe(sec) {
+  const n = {};
+  for (const x of [...sec.partidos, ...(sec.jornadas || [])]) { const a = x.fecha?.slice(0, 4); if (a) n[a] = (n[a] || 0) + 1; }
+  return Number(Object.keys(n).sort((a, b) => n[b] - n[a] || b - a)[0]) || null;
+}
+const enReceso = () => !datos.secciones.some((s) => enActividad(s) && proximos(s).length);
+
+function receso() {
+  const anio = Math.max(...datos.secciones.map((s) => temporadaDe(s) || 0));
+  return `<div class="receso"><h3>Terminó la temporada ${anio}</h3>
+      <p>Por ahora no hay partidos programados. Los próximos aparecen acá solos cuando las ligas publiquen el fixture.</p>
+      ${temporadasPasadas().includes(anio) ? `<a class="enlace" href="#archivo/${anio}">Ver toda la temporada ${anio}</a>` : ''}</div>`;
+}
+
+/** Desde el 1 de enero, y hasta que la liga cargue el torneo nuevo, aclara de qué año es lo que se ve. */
+function avisoTemporada(sec) {
+  const anio = temporadaDe(sec);
+  if (!anio || anio >= anioActual()) return '';
+  return `<div class="aviso nota">Estos datos son de la temporada ${anio}, que ya terminó. La nueva aparece cuando la liga la publique.</div>`;
+}
+
+const archivos = {}; // año → datos ya bajados
+async function bajarArchivo(anio) {
+  if (!archivos[anio]) {
+    const r = await fetch(`data/archivo/${anio}.json`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    archivos[anio] = await r.json();
+  }
+  return archivos[anio];
+}
+
+/** #archivo/2026 (todos los equipos) y #archivo/2026/hockey (un deporte, con el detalle completo). */
+function vistaArchivo({ anio, secciones }, deporte) {
+  const deps = [...new Map(secciones.map((s) => [s.deporte, s.deporteNombre])).entries()];
+  const chip = (href, texto, activo) => `<a href="${href}"${activo ? ' aria-current="page"' : ''}>${texto}</a>`;
+  const otros = aniosArchivo.filter((a) => a < anioActual() && a !== anio);
+  const cab = `<div class="contenedor archivo-cab"><nav class="filtros" aria-label="Temporada ${anio}">
+      ${chip(`#archivo/${anio}`, `Temporada ${anio}`, !deporte)}${deps.map(([d, n]) => chip(`#archivo/${anio}/${d}`, `${ICONO[d] || ''}${esc(n)}`, d === deporte)).join('')}${otros.map((a) => chip(`#archivo/${a}`, a)).join('')}
+    </nav></div>`;
+  if (deporte) return cab + vistaDeporte(deporte, { secciones, anio });
+  const equipo = (sec) => {
+    const f = filaQuilmes(sec);
+    const g = { G: 0, E: 0, P: 0 };
+    for (const p of jugados(sec)) { const r = resultado(p); if (r) g[r]++; }
+    const registro = esNatacion(sec)
+      ? `${sec.jornadas.length} jornadas, ${sec.jornadas.reduce((n, j) => n + totalMedallas(j), 0)} medallas`
+      : `${jugados(sec).length} partidos: ${g.G} ganados${SIN_EMPATE.has(sec.deporte) ? '' : `, ${g.E} empatados`} y ${g.P} perdidos`;
+    return `<li><a href="#archivo/${anio}/${esc(sec.deporte)}" data-elegir="${esc(sec.id)}"><span><b>${esc(sec.titulo)}</b><small>${esc(sec.competencia)}</small><small>${registro}</small></span><span class="puesto">${f ? `${esc(f.pos)}°` : ''}</span></a></li>`;
+  };
+  return `<div class="portada-franja azul" style="--i:0;margin-bottom:0"><div class="contenedor portada"><h1 style="--n:9">Año ${anio}</h1>${escudo()}</div></div>${cab}
+    <div class="contenedor archivo-grilla">${deps.map(([d, n]) => `<section><h2 class="archivo-deporte">${esc(n)}</h2><ul class="archivo-lista">${secciones.filter((s) => s.deporte === d).map(equipo).join('')}</ul></section>`).join('')}</div>`;
+}
+// Desde la lista del archivo se entra directo al equipo tocado
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-elegir]');
+  if (a) equipoElegido[a.getAttribute('href').split('/').pop()] = a.dataset.elegir;
+});
+
+/** Enlace al archivo en el pie, desde que termina el año. */
+function enlaceArchivo() {
+  const p = document.querySelector('.pie p');
+  const anios = temporadasPasadas();
+  if (!p || !anios.length || p.querySelector('.pie-archivo')) return;
+  p.insertAdjacentHTML('beforeend', `<br>Temporadas anteriores: ${anios.map((a) => `<a class="pie-archivo" href="#archivo/${a}">${a}</a>`).join(', ')}`);
+}
+
 // ---------- Vistas ----------
 // Próximo partido (grande) y los que siguen, de todos los deportes o de uno solo.
 function listaProximos(dep) {
@@ -323,7 +397,7 @@ function listaProximos(dep) {
   const [primero, ...resto] = futuros;
   if (!primero) {
     return dep === 'todos'
-      ? '<p class="vacio">No hay partidos programados por ahora. La página se actualiza sola cuando las ligas publican el fixture.</p>'
+      ? receso()
       : `<p class="vacio">No hay ${dep === 'natacion' ? 'jornadas programadas' : 'partidos programados'} de este deporte por ahora.</p>`;
   }
   return `${proximo(primero.p, primero.sec)}
@@ -341,7 +415,7 @@ function vistaResumen() {
       ${filtros('proximos')}<div data-lista="proximos" aria-live="polite">${listaProximos(filtro.proximos)}</div>
     </div></section>
     <section class="seccion" style="--i:1">
-      ${titulo('02', 'Cómo viene cada equipo', 'Posición y últimos cinco')}
+      ${titulo('02', enReceso() ? 'Cómo terminó cada equipo' : 'Cómo viene cada equipo', 'Posición y últimos cinco')}
       <div class="contenedor">${filtros('equipos')}<div data-lista="equipos" aria-live="polite">${listaEquipos(filtro.equipos)}</div></div>
     </section>
     <section class="seccion" style="--i:2">
@@ -564,8 +638,8 @@ function seccionNatacion(sec, i) {
     </section>`;
 }
 
-function vistaDeporte(deporte) {
-  const secs = datos.secciones.filter((s) => s.deporte === deporte);
+function vistaDeporte(deporte, { secciones = datos.secciones, anio = null } = {}) {
+  const secs = secciones.filter((s) => s.deporte === deporte);
   if (!secs.length) return '<p class="vacio">Todavía no hay datos de este deporte.</p>';
   // Elegir equipo: chips como los filtros del inicio (se acomodan en varias líneas, sin scroll al costado).
   // Se ve un equipo por vez; el elegido se recuerda por deporte mientras dure la visita.
@@ -579,13 +653,13 @@ function vistaDeporte(deporte) {
     .map((sec, i) => {
       if (esNatacion(sec)) return seccionNatacion(sec, i);
       const f = filaQuilmes(sec);
-      const futuros = proximos(sec);
+      const futuros = anio ? [] : proximos(sec);
       const ult = jugados(sec).slice(0, 5).map((p) => ({ p }));
-      const todos = [...sec.partidos].sort((a, b) => (a.fecha || '9999').localeCompare(b.fecha || '9999')).map((p) => ({ p }));
+      const todos = sec.partidos.filter((p) => !anio || p.jugado || p.fecha).sort((a, b) => (a.fecha || '9999').localeCompare(b.fecha || '9999')).map((p) => ({ p }));
       const dif = f ? (f.dif ?? (f.pf != null ? f.pf - f.pc : null)) : null;
       return `<section class="equipo-seccion" id="eq-${esc(sec.id)}" style="--i:1"${secs.length > 1 && sec.id !== elegido ? " hidden" : ""}>
         <header><span class="chica">${esc(sec.competencia)}</span><h2>${esc(sec.titulo)}</h2></header>
-        ${aviso(sec)}
+        ${anio ? '' : aviso(sec) + avisoTemporada(sec)}
         <p class="categoria">${esc(sec.descripcion || '')} <span class="situacion">${esc(situacion(sec))}</span></p>
         ${futuros[0] ? `<div class="panel-blanco">${proximo(futuros[0], sec)}</div>` : ''}
         ${f ? `<div class="cifras">
@@ -618,7 +692,14 @@ function mostrar() {
   const html = document.documentElement;
   const yaMostrado = html.classList.contains('mostrado');
   if (yaMostrado) html.classList.remove('mostrado');
-  $contenido.innerHTML = vista === 'resumen' ? vistaResumen() : vistaDeporte(vista);
+  const [, anio, dep] = instalada() ? [] : location.hash.match(/^#archivo\/(\d{4})(?:\/(\w+))?$/) || [];
+  if (anio) document.querySelectorAll('.nav a').forEach((a) => a.removeAttribute('aria-current'));
+  if (anio && !archivos[anio]) {
+    $contenido.innerHTML = '<div class="contenedor"><p class="vacio">Cargando…</p></div>';
+    bajarArchivo(anio).then(mostrar, () => { $contenido.innerHTML = `<div class="contenedor"><p class="vacio">No se pudo abrir la temporada ${anio}. <a href="#resumen">Volver al inicio</a></p></div>`; html.classList.add('mostrado'); });
+  } else {
+    $contenido.innerHTML = anio ? vistaArchivo(archivos[anio], dep) : vista === 'resumen' ? vistaResumen() : vistaDeporte(vista);
+  }
   window.scrollTo(0, 0);
   if (yaMostrado) requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('mostrado')));
   seguirIndice();
@@ -651,7 +732,11 @@ function seguirIndice() {
   document.querySelectorAll('.equipo-seccion[id]').forEach((s) => observador.observe(s));
 }
 try {
+  // El índice del archivo es opcional: si falla, la página anda igual, sin el enlace
+  const indice = fetch('data/archivo/indice.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   datos = await cargar();
+  aniosArchivo = (await indice)?.anios || [];
+  enlaceArchivo();
   // "Actualizado" y la fecha con hora por separado: la fecha no se corta (antes la "h" quedaba sola en otro renglón)
   document.getElementById('actualizado').innerHTML = `<span>Actualizado</span> <b>${esc(fechaBreve(datos.generado).toLowerCase())}, ${esc(hora(datos.generado))} h</b>`;
   document.getElementById('cinta').innerHTML = cinta();
