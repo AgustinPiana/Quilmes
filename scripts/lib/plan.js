@@ -13,6 +13,7 @@
 //   tabla       después de cada fecha, con la tabla actualizada  sí        sí
 //   postergado  si un partido ya anunciado cambia de día u hora  sí        sí
 //   temporada   balance del año de cada equipo, en los días de config (instagram.temporada), uno por día
+//   fixture     una sola vez, entre desde y hasta de config       sí        sí (carrusel)
 //
 // Los tipos de config.instagram.reels van al feed como Reel (video) cuando son una sola placa.
 import { partidosDelDia, textoPublicacion, diaDe } from '../../public/hoy-datos.js';
@@ -26,7 +27,7 @@ const TZ = 'America/Argentina/Buenos_Aires';
 const HORA = 3600e3;
 /** Filas por placa en las listas (agenda y resumen). */
 export const POR_PAGINA = { historia: 8, feed: 5 };
-const PRIORIDAD = { postergado: 0, hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6, temporada: 7 };
+const PRIORIDAD = { postergado: 0, hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6, temporada: 7, fixture: 8 };
 
 export const horaAR = (ahora) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(ahora));
 
@@ -176,6 +177,13 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
         : [{ clave: claveT(id), params: { tipo: 'temporada', sec: id }, formatos: ['historia', 'feed'] }];
       agregar('temporada', textoTemporada(t), placas);
     }
+  }
+
+  // ---- Fixture de la temporada nueva: posteo único, programado en config (instagram.fixture) ----
+  const fx = opciones.config?.fixture;
+  if (fx && t >= new Date(fx.desde).getTime() && t <= new Date(fx.hasta).getTime()) {
+    const placaFx = (formato, pag) => ({ clave: `fixture|${fx.anio}|${fx.sec}|${formato}|${pag + 1}`, params: { tipo: 'fixture', anio: fx.anio, sec: fx.sec, pag }, formatos: [formato] });
+    agregar('fixture', fx.texto, [placaFx('historia', 0), ...[0, 1, 2].map((pag) => placaFx('feed', pag))]);
   }
 
   // Reels: en los tipos elegidos, si el posteo es de una sola placa, va como video

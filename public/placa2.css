@@ -254,3 +254,38 @@
 .pfb-bola.b1 { width: 270px; right: 450px; top: 200px; }   /* básquet */
 .pfb-bola.b3 { width: 220px; right: 440px; top: 470px; }   /* tenis */
 .pfb-bola.b4 { width: 270px; right: 70px; top: 470px; }    /* hockey */
+
+/* ---------- Fixture de la temporada ---------- */
+.d2.feed .d2-debut { padding-bottom: 350px; }
+.d2-debut p { margin: 0 0 6px; font: 700 26px/1 Archivo; letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); }
+.d2-fix-th, .d2-fix li { display: grid; grid-template-columns: 96px 1fr 190px 104px; align-items: center; }
+.d2-fix-th { margin: 26px 0 10px; font: 600 19px/1 Archivo; letter-spacing: .14em; text-transform: uppercase; color: var(--tenue); }
+.d2-fix-th span:last-child, .d2-fix .vuelta { text-align: right; padding-right: 18px; }
+.d2-fix-th span:last-child { padding-right: 0; }
+.d2-fix { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.d2-fix li { height: 74px; border-radius: 37px; background: color-mix(in srgb, var(--texto) 7%, transparent); }
+.d2-fix .n { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; font: 900 40px/1 Archivo; font-stretch: 62%; box-shadow: inset 0 0 0 3px var(--texto); }
+.d2-fix .local .n { background: var(--texto); color: var(--fondo); }
+.d2-fix .quien { display: flex; align-items: baseline; gap: 18px; white-space: nowrap; }
+.d2-fix .quien b { font: 800 38px/1 Archivo; }
+.d2-fix .quien small { font: 600 19px/1 Archivo; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); }
+.d2-fix .cond { font: 700 21px/1 Archivo; letter-spacing: .1em; text-transform: uppercase; color: var(--tenue); }
+.d2-fix .local .cond { color: var(--texto); }
+.d2-fix .vuelta { font: 700 30px/1 Archivo; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.d2-fix-nota { margin: 20px 0 0; font: 600 23px/1.2 Archivo; color: var(--tenue); }
+.d2-titulo.d2-fix-t { display: flex; align-items: baseline; gap: 26px; }
+.d2-fix-t span { font-size: 150px; }
+.d2.feed .d2-titulo.d2-fix-t { margin-top: 30px; }
+.d2.feed .d2-fix-t span { font-size: 124px; }
+.d2.feed .d2-fix-th { margin-top: 24px; }
+.d2.feed[data-tipo="fixture"] > .ola.baja { height: 150px; }
+.d2.historia[data-tipo="fixture"] > .ola.baja { height: 200px; }
+.d2.historia .d2-fix-th { margin-top: 40px; }
+.d2.historia .d2-fix { gap: 8px; }
+.d2.historia .d2-fix li { height: 62px; }
+.d2.historia .d2-fix .n { width: 62px; height: 62px; font-size: 35px; }
+.d2.historia .d2-fix .quien b { font-size: 34px; }
+.d2.historia .d2-fix { gap: 7px; }
+.d2.historia .d2-fix li { height: 57px; }
+.d2.historia .d2-fix .n { width: 57px; height: 57px; }
+.d2.historia[data-tipo="fixture"] > .ola.baja { height: 180px; }

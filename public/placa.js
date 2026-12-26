@@ -25,6 +25,7 @@ try {
     fetch('escudo.svg').then((r) => r.text()),
   ]);
   ponerEscudo(svg);
+  if (q.get('tipo') === 'fixture') d.fixture = await fetch(`data/fixture-${Number(q.get('anio'))}.json`).then((r) => r.json());
   const formato = q.get('formato') === 'feed' ? 'feed' : 'historia';
   let html;
   if (q.has('muestra')) html = muestra(d, hoyAR).map(([tipo, x, f]) => diseno[tipo](x, f));

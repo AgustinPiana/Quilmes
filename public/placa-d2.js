@@ -257,6 +257,32 @@ function temporadaTenisP(t, formato) {
       ${pie(t.paginas > 1 ? `${t.pag + 1} de ${t.paginas}` : `Temporada ${t.anio}`)}`, { bola: false, banda: 'baja' });
 }
 
+// ---------- Fixture de la temporada ----------
+/** Feed: pag 0 = portada con el debut, 1 y 2 = la primera rueda de a 9. Historia: las 18 fechas juntas. */
+function fixture(x, formato) {
+  const rueda = x.ida.length;
+  if (formato === 'feed' && x.pag === 0) {
+    const [debut] = x.ida, casa = x.ida.find((p) => p.local), inter = x.ida.find((p) => p.interzonal);
+    const w = ANCHO.feed - 40;
+    const eq = (t, propio) => `<div class="eq${propio ? '' : ' calado'}" style="font-size:${Math.floor(Math.min(118, w / (t.length * 0.5)))}px">${esc(t)}</div>`;
+    return placa(formato, x.deporte, 'fixture', `
+      ${cab(x)}
+      ${titulo('Fixture', x.anio, formato)}
+      <div class="d2-cruce d2-debut"><p>El debut</p>${debut.local ? eq('Quilmes', true) : eq(debut.rival, false)}<i class="d2-vs">vs</i>${debut.local ? eq(debut.rival, false) : eq('Quilmes', true)}</div>
+      ${info(String(x.fechas), 'Fechas', [['Torneo', `${x.competencia} · ${x.zona}`], ['Primer partido de local', `${casa.rival} · fecha ${casa.fecha}`], ['Interzonal', `${inter.rival} · fechas ${inter.fecha} y ${inter.fecha + rueda}`]])}
+      ${pie('Deslizá')}`);
+  }
+  const por = 9, items = formato === 'feed' ? x.ida.slice((x.pag - 1) * por, x.pag * por) : x.ida;
+  const fila = (p) => `<li class="${p.local ? 'local' : 'visita'}"><b class="n">${p.fecha}</b><span class="quien"><b>${esc(p.rival)}</b>${p.interzonal ? '<small>Interzonal</small>' : ''}</span><span class="cond">${p.local ? 'Local' : 'Visitante'}</span><span class="vuelta">${p.fecha + rueda}</span></li>`;
+  return placa(formato, x.deporte, 'fixture', `
+      ${cab(x)}
+      <h1 class="d2-titulo d2-fix-t"><span class="calado">Fixture</span><span>${esc(x.anio)}</span></h1>
+      <div class="d2-fix-th"><span>Fecha</span><span>Rival</span><span></span><span>Vuelta</span></div>
+      <ol class="d2-fix">${items.map(fila).join('')}</ol>
+      <p class="d2-fix-nota">En la vuelta se invierte la localía. Días y horarios, a confirmar.</p>
+      ${pie(`${x.competencia} · ${x.zona}`)}`, { bola: false, banda: 'baja' });
+}
+
 // ---------- Destacadas del perfil ----------
 /** Portada del círculo de la destacada: solo el ícono del deporte, grande y centrado. */
 function portada(x) {
@@ -302,4 +328,4 @@ function portadaFB() {
     </article>`;
 }
 
-export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP, destacada, portada, portadafb: portadaFB };
+export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP, fixture, destacada, portada, portadafb: portadaFB };

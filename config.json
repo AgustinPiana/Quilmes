@@ -157,6 +157,14 @@
         "basquet"
       ]
     },
+    "fixture": {
+      "anio": 2027,
+      "sec": "futbol",
+      "desde": "2026-12-27T13:00:00-03:00",
+      "hasta": "2026-12-28T00:59:00-03:00",
+      "texto": "Ya está el fixture 2027 💙🤍\n\nQuilmes debuta de visitante ante Arsenal y en la fecha 2 recibe a Chaco For Ever. En el interzonal nos toca San Telmo, en las fechas 7 y 25.\n\nFixture, resultados y tablas de todos los deportes: quilmes-agenda.vercel.app\n\n#Quilmes #ElDecano #QuilmesAC"
+    },
+    "_fixture": "Posteo único del fixture de la temporada (public/data/fixture-<anio>.json): sale una vez entre desde y hasta, carrusel de 3 placas más una historia.",
     "facebook": true,
     "_facebook": "true = lo que se publica en Instagram sale también en la página de Facebook (mismo token, con permisos de páginas)."
   },

@@ -184,3 +184,14 @@ test('plan: Reel solo en los tipos elegidos y cuando el posteo es de una sola pl
   const sinReels = planificar(datos, {}, ar('2026-12-02T09:05'), { config: { reels: [] } }).publicaciones.find((p) => p.tipo === 'hoy');
   assert.ok(!sinReels.placas[0].reel);
 });
+
+test('plan: fixture de la temporada, una sola vez y recién a la hora programada', () => {
+  const config = { fixture: { anio: 2027, sec: 'futbol', desde: '2026-12-27T13:00:00-03:00', hasta: '2026-12-28T00:59:00-03:00', texto: 'Fixture' } };
+  const en = (s, reg = {}) => claves(planificar(datos, reg, ar(s), { config }), 'fixture');
+  assert.deepEqual(en('2026-12-26T13:05'), []);
+  assert.deepEqual(en('2026-12-27T12:59'), []);
+  const todas = en('2026-12-27T13:01');
+  assert.deepEqual(todas, ['fixture|2027|futbol|historia|1', 'fixture|2027|futbol|feed|1', 'fixture|2027|futbol|feed|2', 'fixture|2027|futbol|feed|3']);
+  assert.deepEqual(en('2026-12-27T17:05', Object.fromEntries(todas.map((k) => [k, { feed: '1', historia: '1' }]))), []);
+  assert.deepEqual(en('2026-12-28T09:05'), []);
+});

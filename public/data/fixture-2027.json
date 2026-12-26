@@ -1,0 +1,99 @@
+{
+ "anio": 2027,
+ "sec": "futbol",
+ "zona": "Zona A",
+ "fechas": 36,
+ "ida": [
+  {
+   "fecha": 1,
+   "rival": "Arsenal",
+   "local": false
+  },
+  {
+   "fecha": 2,
+   "rival": "Chaco For Ever",
+   "local": true
+  },
+  {
+   "fecha": 3,
+   "rival": "Ferro",
+   "local": false
+  },
+  {
+   "fecha": 4,
+   "rival": "Central Norte",
+   "local": false
+  },
+  {
+   "fecha": 5,
+   "rival": "Almagro",
+   "local": true
+  },
+  {
+   "fecha": 6,
+   "rival": "Deportivo Morón",
+   "local": false
+  },
+  {
+   "fecha": 7,
+   "rival": "San Telmo",
+   "local": true,
+   "interzonal": true
+  },
+  {
+   "fecha": 8,
+   "rival": "Racing (Cba)",
+   "local": true
+  },
+  {
+   "fecha": 9,
+   "rival": "Mitre (SdE)",
+   "local": false
+  },
+  {
+   "fecha": 10,
+   "rival": "Almirante Brown",
+   "local": true
+  },
+  {
+   "fecha": 11,
+   "rival": "Agropecuario",
+   "local": false
+  },
+  {
+   "fecha": 12,
+   "rival": "Temperley",
+   "local": true
+  },
+  {
+   "fecha": 13,
+   "rival": "Gimnasia (Jujuy)",
+   "local": false
+  },
+  {
+   "fecha": 14,
+   "rival": "Aldosivi",
+   "local": true
+  },
+  {
+   "fecha": 15,
+   "rival": "All Boys",
+   "local": false
+  },
+  {
+   "fecha": 16,
+   "rival": "Excursionistas",
+   "local": true
+  },
+  {
+   "fecha": 17,
+   "rival": "San Martín (SJ)",
+   "local": false
+  },
+  {
+   "fecha": 18,
+   "rival": "Patronato",
+   "local": true
+  }
+ ]
+}
