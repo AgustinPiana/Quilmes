@@ -55,3 +55,13 @@ test('avisos: el registro se poda a 40 días', () => {
   const log = { viejo: { cuando: '2026-10-01T00:00:00Z' }, nuevo: { cuando: '2026-12-20T00:00:00Z' } };
   assert.deepEqual(Object.keys(podarLog(log, new Date('2026-12-21T00:00:00Z'))), ['nuevo']);
 });
+
+test('avisos: el saludo de fin de año sale una sola vez, a la hora programada y a todos los celulares', () => {
+  const en = (s, log = {}) => avisosPendientes({ secciones: [] }, log, new Date(`${s}:00-03:00`));
+  assert.equal(en('2026-12-31T16:46').length, 0);
+  const [a] = en('2026-12-31T17:02');
+  assert.equal(a.clave, 'saludo|2027');
+  assert.ok(quiere({ deportes: ['tenis'], tipos: { hoy: false, resultado: false } }, a));
+  assert.equal(en('2026-12-31T17:16', { 'saludo|2027': { cuando: '2026-12-31T20:02:00Z' } }).length, 0);
+  assert.equal(en('2027-01-01T09:00').length, 0);
+});

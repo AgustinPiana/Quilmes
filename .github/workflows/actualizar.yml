@@ -76,3 +76,8 @@ jobs:
       - name: Avisos al celular
         run: |
           curl -sS -m 90 -X POST https://quilmes-agenda.vercel.app/api/avisar || echo "No se pudieron mandar los avisos."
+
+      # Saludo de fin de año de Libertadores: el sitio lo manda una sola vez, el 31/12 desde las 17. Se puede borrar en enero de 2027.
+      - name: Saludo de Libertadores
+        run: |
+          curl -sS -m 60 -X POST https://libertadores-de-marlboro.vercel.app/api/saludo || echo "No se pudo mandar el saludo."

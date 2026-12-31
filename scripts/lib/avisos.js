@@ -5,11 +5,18 @@
 //   hoy        día de partido, desde las 9 y antes de empezar  tipos.hoy
 //   postergado un partido anunciado cambia de día u hora       tipos.hoy
 //   resultado  cuando termina el partido (marcador firme)       tipos.resultado
+//   saludo     mensaje único, entre desde y hasta (SALUDOS)     a todos
 //
 // `log` es el registro de avisos ya mandados ({ clave: { cuando, partido? } }); nunca se avisa dos veces lo mismo.
 import { planificar } from './plan.js';
 import { partidosDelDia, diaCorto, horaDe } from '../../public/hoy-datos.js';
 import { seccion, itemPartido, itemJornada, reprogramado } from '../../public/piezas.js';
+
+/** Mensajes únicos para todos los celulares: salen una sola vez, entre desde y hasta. */
+export const SALUDOS = [{
+  clave: 'saludo|2027', desde: '2026-12-31T16:55:00-03:00', hasta: '2026-12-31T23:59:00-03:00',
+  title: '¡Feliz 2027, Cervecero! 💙🤍', body: 'Gracias por seguir la Agenda este año. Nos vemos en la cancha.', url: '/',
+}];
 
 const PALABRA = { G: 'Ganó Quilmes', E: 'Empate', P: 'Perdió Quilmes' };
 const cruce = (x) => (x.esLocal ? `${x.propio} vs ${x.rival}` : `${x.rival} vs ${x.propio}`);
@@ -82,12 +89,15 @@ export function avisosPendientes(datos, log = {}, ahora = new Date()) {
       if (a) out.push({ clave: pl.clave, tag: pl.clave, ...a });
     }
   }
+  for (const { desde, hasta, ...s } of SALUDOS) {
+    if (!log[s.clave] && ahora >= new Date(desde) && ahora <= new Date(hasta)) out.push({ tipo: 'saludo', tag: s.clave, ...s });
+  }
   return out;
 }
 
 /** ¿Este celular quiere este aviso? prefs = { deportes: [...], tipos: { hoy, resultado } }; sin prefs, todo. */
 export function quiere(prefs, a) {
-  if (!prefs) return true;
+  if (!prefs || a.tipo === 'saludo') return true;
   if (Array.isArray(prefs.deportes) && !prefs.deportes.includes(a.deporte)) return false;
   if (prefs.tipos && prefs.tipos[a.tipo] === false) return false;
   return true;
