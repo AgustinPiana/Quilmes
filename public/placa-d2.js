@@ -63,9 +63,10 @@ const pelotaFutbol = (() => {
 })();
 
 // ---------- La pelota con volumen ----------
-function pelota(dep) {
-  const t = TEMA[dep] || TEMA.club;
-  const id = `b-${dep}`;
+/** cero = true: la bola sola, siempre blanca sobre azul (el cero del saludo de fin de año). */
+function pelota(dep, cero = false) {
+  const t = (!cero && TEMA[dep]) || TEMA.club;
+  const id = `b-${dep}${cero ? '-0' : ''}`;
   // Sobre azul: pelota blanca con costuras azules. Sobre blanco: pelota azul con costuras blancas.
   const [luz, sombra, costura] = t.claro ? ['#4a5ca0', '#141b3d', '#ffffff'] : ['#ffffff', '#aab4dc', t.fondo];
   const defs = `<defs>
@@ -80,7 +81,14 @@ function pelota(dep) {
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-s)"/>
       <ellipse cx="${cx - r * 0.38}" cy="${cy - r * 0.42}" rx="${r * 0.2}" ry="${r * 0.11}" transform="rotate(-35 ${cx - r * 0.38} ${cy - r * 0.42})" fill="#fff" opacity="${t.claro ? 0.18 : 0.55}"/>`;
   let cuerpo;
-  if (dep === 'hockey') {
+  if (cero && dep !== 'futbol') {
+    const hoyo = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="8.5" ry="8.5" fill="${costura}" stroke="none" opacity=".45"/>`;
+    const dibujo = {
+      hockey: [[100, 100], ...Array.from({ length: 6 }, (_, i) => [100 + 36 * Math.cos(i * 1.0472), 100 + 36 * Math.sin(i * 1.0472)]), ...Array.from({ length: 12 }, (_, i) => [100 + 70 * Math.cos(i * 0.5236 + 0.26), 100 + 70 * Math.sin(i * 0.5236 + 0.26)])].map(([x, y]) => hoyo(x.toFixed(1), y.toFixed(1))).join(''),
+      natacion: `<defs><clipPath id="agua"><circle cx="100" cy="100" r="94"/></clipPath></defs><g clip-path="url(#agua)" stroke-width="11">${[56, 86, 116, 146].map((y) => `<path d="M-20 ${y}${' q15 -18 30 0 t30 0'.repeat(4)}"/>`).join('')}</g>`,
+    }[dep] || PELOTA[dep];
+    cuerpo = esfera(100, 100, 96, dibujo, 5);
+  } else if (dep === 'hockey') {
     // Palo cruzado detrás de la bocha (con hoyuelos)
     const hoyos = [[-30, -20], [0, -34], [28, -18], [-14, 8], [16, 10], [-30, 26], [2, 34], [30, 28]].map(([x, y]) => `<circle cx="${100 + x}" cy="${100 + y}" r="5" fill="${costura}" opacity=".5"/>`).join('');
     cuerpo = `<path d="M210 -120 118 150c-10 30-34 48-66 48H-40" fill="none" stroke="${t.texto}" stroke-width="24" stroke-linecap="round" opacity=".9"/>${esfera(150, 150, 70, `<g transform="scale(1)">${hoyos}</g>`, 0)}`;
@@ -283,6 +291,19 @@ function fixture(x, formato) {
       ${pie(`${x.competencia} · ${x.zona}`)}`, { bola: false, banda: 'baja' });
 }
 
+// ---------- Saludo de fin de año ----------
+/** "Feliz 2027": el año en dos renglones, con la pelota en lugar del cero. En el Reel la pelota va cambiando de deporte. */
+const CEROS = ['futbol', 'basquet', 'tenis', 'hockey', 'natacion', 'futbol'];
+function saludo(x, formato) {
+  const cifra = (c) => (c === '0' ? `<span class="ceros">${CEROS.map((dep, i) => pelota(dep, true).replace('class="bola" viewBox="-60 -60 320 320"', `class="cero" style="--i:${i}" viewBox="3 3 194 194"`)).join('')}</span>` : `<b>${esc(c)}</b>`);
+  const [a, b, c, d] = String(x.anio);
+  return placa(formato, 'club', 'saludo', `
+      ${cab({ sub: 'Agenda del Cervecero' })}
+      <h1 class="d2-saludo" aria-label="Feliz ${esc(x.anio)}"><span class="calado">Feliz</span><span class="fila">${cifra(a)}${cifra(b)}</span><span class="fila">${cifra(c)}${cifra(d)}</span></h1>
+      <p class="d2-deseo">${esc(x.frase)}</p>
+      ${pie('@agenda.cervecera')}`, { bola: false, banda: 'baja' });
+}
+
 // ---------- Destacadas del perfil ----------
 /** Portada del círculo de la destacada: solo el ícono del deporte, grande y centrado. */
 function portada(x) {
@@ -328,4 +349,4 @@ function portadaFB() {
     </article>`;
 }
 
-export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP, fixture, destacada, portada, portadafb: portadaFB };
+export default { hoy, resultado, jornada, racha, tabla: tablaP, lista, postergado, temporada: temporadaP, fixture, saludo, destacada, portada, portadafb: portadaFB };

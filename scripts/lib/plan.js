@@ -14,6 +14,7 @@
 //   postergado  si un partido ya anunciado cambia de día u hora  sí        sí
 //   temporada   balance del año de cada equipo, en los días de config (instagram.temporada), uno por día
 //   fixture     una sola vez, entre desde y hasta de config       sí        sí (carrusel)
+//   saludo      feliz año: una sola vez, entre desde y hasta      sí        sí
 //
 // Los tipos de config.instagram.reels van al feed como Reel (video) cuando son una sola placa.
 import { partidosDelDia, textoPublicacion, diaDe } from '../../public/hoy-datos.js';
@@ -27,7 +28,7 @@ const TZ = 'America/Argentina/Buenos_Aires';
 const HORA = 3600e3;
 /** Filas por placa en las listas (agenda y resumen). */
 export const POR_PAGINA = { historia: 8, feed: 5 };
-const PRIORIDAD = { postergado: 0, hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6, temporada: 7, fixture: 8 };
+const PRIORIDAD = { postergado: 0, hoy: 1, resultado: 2, racha: 3, agenda: 4, resumen: 5, tabla: 6, temporada: 7, fixture: 8, saludo: 9 };
 
 export const horaAR = (ahora) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(ahora));
 
@@ -184,6 +185,12 @@ export function planificar(datos, registro = {}, ahora = new Date(), opciones = 
   if (fx && t >= new Date(fx.desde).getTime() && t <= new Date(fx.hasta).getTime()) {
     const placaFx = (formato, pag) => ({ clave: `fixture|${fx.anio}|${fx.sec}|${formato}|${pag + 1}`, params: { tipo: 'fixture', anio: fx.anio, sec: fx.sec, pag }, formatos: [formato] });
     agregar('fixture', fx.texto, [placaFx('historia', 0), ...[0, 1, 2].map((pag) => placaFx('feed', pag))]);
+  }
+
+  // ---- Saludo de fin de año: posteo único, programado en config (instagram.saludo) ----
+  const sl = opciones.config?.saludo;
+  if (sl && t >= new Date(sl.desde).getTime() && t <= new Date(sl.hasta).getTime()) {
+    agregar('saludo', sl.texto, [{ clave: `saludo|${sl.anio}`, params: { tipo: 'saludo', anio: sl.anio, frase: sl.frase }, formatos: ['historia', 'feed'] }]);
   }
 
   // Reels: en los tipos elegidos, si el posteo es de una sola placa, va como video

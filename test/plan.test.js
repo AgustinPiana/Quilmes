@@ -195,3 +195,12 @@ test('plan: fixture de la temporada, una sola vez y recién a la hora programada
   assert.deepEqual(en('2026-12-27T17:05', Object.fromEntries(todas.map((k) => [k, { feed: '1', historia: '1' }]))), []);
   assert.deepEqual(en('2026-12-28T09:05'), []);
 });
+
+test('plan: saludo de fin de año, una sola vez y recién a la hora programada', () => {
+  const config = { saludo: { anio: 2027, frase: 'x', desde: '2026-12-31T16:55:00-03:00', hasta: '2026-12-31T23:59:00-03:00', texto: 'Feliz' } };
+  const en = (s, reg = {}) => claves(planificar(datos, reg, ar(s), { config }), 'saludo');
+  assert.deepEqual(en('2026-12-31T16:00'), []);
+  assert.deepEqual(en('2026-12-31T17:02'), ['saludo|2027']);
+  assert.deepEqual(en('2026-12-31T17:02', { 'saludo|2027': { feed: '1', historia: '2' } }), []);
+  assert.deepEqual(en('2027-01-01T09:00'), []);
+});

@@ -289,3 +289,39 @@
 .d2.historia .d2-fix li { height: 57px; }
 .d2.historia .d2-fix .n { width: 57px; height: 57px; }
 .d2.historia[data-tipo="fixture"] > .ola.baja { height: 180px; }
+
+/* ---------- Saludo de fin de año ---------- */
+.d2-saludo { --n: 640px; margin: 90px 0 0; display: grid; justify-items: start; text-transform: uppercase; }
+.d2-saludo .calado { font: 900 330px/.8 Archivo; font-stretch: 62%; letter-spacing: -.005em; margin-bottom: 44px; }
+.d2-saludo .fila { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; width: 100%; height: calc(var(--n) * .74); }
+.d2-saludo .fila b { font: 900 var(--n)/.74 Archivo; font-stretch: 100%; letter-spacing: -.03em; }
+.d2-saludo .ceros { position: relative; width: calc(var(--n) * .71); height: calc(var(--n) * .71); }
+.d2-saludo .cero { position: absolute; inset: 0; width: 100%; height: 100%; }
+body:not(.video) .d2-saludo .cero:not(:first-child) { display: none; }
+.d2-deseo { position: absolute !important; left: 88px; right: 88px; bottom: 122px; margin: 0; font: 900 62px/1 Archivo; font-stretch: 100%; letter-spacing: -.01em; color: var(--banda-texto); }
+.d2.feed .d2-saludo { --n: 480px; margin-top: 40px; }
+.d2.feed .d2-saludo .calado { font-size: 190px; margin-bottom: 26px; }
+.d2.feed .d2-deseo { left: 72px; right: 72px; bottom: 92px; font-size: 52px; }
+.d2.feed .d2-saludo .fila { grid-template-columns: max-content calc(var(--n) * .71); column-gap: 48px; justify-content: start; }
+.d2.feed .d2-saludo .fila b { font-stretch: 125%; }
+.d2.feed .d2-saludo { --n: 500px; margin-top: 34px; }
+.d2.feed .d2-saludo .calado { margin-bottom: 22px; }
+
+/* Reel del saludo: la pelota del cero va girando y cambia de deporte cada 0,8 s; a los 5 s (portada del Reel) ya volvió la de fútbol.
+   La frase va más arriba porque Instagram tapa el borde de abajo con el nombre y el texto. */
+@keyframes d2-gira-entra { from { transform: scaleX(0); } }
+@keyframes d2-gira-sale { to { transform: scaleX(0); } }
+@keyframes d2-cero-rueda { from { rotate: -14deg; } to { rotate: 14deg; } }
+.video .d2-saludo { --n: 570px; margin-top: 70px; }
+.video .d2-saludo .calado { font-size: 290px; margin-bottom: 38px; animation: d2-izq .7s .2s cubic-bezier(.2, .8, .2, 1) both; }
+.video .d2-saludo .fila b { animation: d2-sube .6s cubic-bezier(.2, .8, .2, 1) both; }
+.video .d2-saludo .fila:nth-child(2) b { animation-delay: .4s; }
+.video .d2-saludo .fila:nth-child(3) b:nth-child(1) { animation-delay: .55s; }
+.video .d2-saludo .fila:nth-child(3) b:nth-child(2) { animation-delay: .7s; }
+.video .d2-saludo .ceros { animation: d2-rueda .9s .5s cubic-bezier(.15, .85, .25, 1) both; }
+.video .d2-saludo .cero { --t: calc(1.5s + (var(--i) - 1) * .8s); animation: d2-gira-entra .15s var(--t) ease-out both, d2-gira-sale .15s calc(var(--t) + .65s) ease-in forwards, d2-cero-rueda .95s var(--t) linear both; }
+.video .d2-saludo .cero:first-child { animation: d2-gira-sale .15s 1.35s ease-in forwards; }
+.video .d2-saludo .cero:last-child { animation: d2-gira-entra .15s var(--t) ease-out both; }
+.video .d2[data-tipo="saludo"] > .ola { height: 500px; }
+.video .d2-deseo { bottom: 300px; animation: d2-sube .7s 1s both; }
+.video .d2[data-tipo="saludo"] .d2-pie { bottom: 236px; animation-delay: 1.2s; }

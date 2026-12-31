@@ -112,6 +112,7 @@ export function resolver(p, d, formato) {
     }
     case 'postergado': { const y = sec?.partidos.find((z) => z.fecha === p.t); x = y && reprogramado(d, { sec: p.sec, fecha: p.antes, rival: itemPartido(sec, y).rival }); break; }
     case 'fixture': x = d.fixture && sec && { ...d.fixture, deporte: sec.deporte, deporteNombre: sec.deporteNombre, categoria: sec.titulo, competencia: sec.competencia, pag: Number(p.pag || 0) }; break;
+    case 'saludo': x = p.anio && { anio: p.anio, frase: p.frase || '' }; break;
     case 'lista': x = lista(d, p.modo, p.desde, p.hasta, Number(p.pag || 0), formato); break;
   }
   return x ? { tipo: p.tipo, x } : null;
