@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-31T12:30:41.321Z",
+  "generado": "2026-12-31T12:45:30.864Z",
   "secciones": [
     {
       "id": "futbol",
@@ -674,7 +674,7 @@
           "estado": "Sábado"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-31T12:30:41.321Z"
     },
@@ -955,7 +955,7 @@
       },
       "partidos": [
         {
-          "fecha": "2026-07-13T13:00:00-03:00",
+          "fecha": "2026-07-13T12:00:00-03:00",
           "ronda": "Fecha 1",
           "local": "Quilmes",
           "visitante": "Central Córdoba",
@@ -964,10 +964,10 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-07-23T13:00:00-03:00",
+          "fecha": "2026-07-23T12:00:00-03:00",
           "ronda": "Fecha 2",
           "local": "Estudiantes de La Plata",
           "visitante": "Quilmes",
@@ -976,10 +976,10 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-08-05T13:00:00-03:00",
+          "fecha": "2026-08-05T12:00:00-03:00",
           "ronda": "Fecha 3",
           "local": "Quilmes",
           "visitante": "Colón",
@@ -988,10 +988,10 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-08-13T13:00:00-03:00",
+          "fecha": "2026-08-13T12:00:00-03:00",
           "ronda": "Fecha 4",
           "local": "Quilmes",
           "visitante": "Platense",
@@ -1000,10 +1000,10 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-08-19T13:00:00-03:00",
+          "fecha": "2026-08-19T12:00:00-03:00",
           "ronda": "Fecha 5",
           "local": "Atlético de Rafaela",
           "visitante": "Quilmes",
@@ -1012,10 +1012,10 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-08-26T13:00:00-03:00",
+          "fecha": "2026-08-26T12:00:00-03:00",
           "ronda": "Fecha 6",
           "local": "Quilmes",
           "visitante": "Independiente",
@@ -1024,10 +1024,10 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-09-03T17:00:00-03:00",
+          "fecha": "2026-09-03T16:00:00-03:00",
           "ronda": "Fecha 7",
           "local": "Boca Juniors",
           "visitante": "Quilmes",
@@ -1036,10 +1036,10 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-09-08T13:00:00-03:00",
+          "fecha": "2026-09-08T12:00:00-03:00",
           "ronda": "Fecha 8",
           "local": "Quilmes",
           "visitante": "Ferro Carril Oeste",
@@ -1048,10 +1048,10 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-09-16T13:00:00-03:00",
+          "fecha": "2026-09-16T12:00:00-03:00",
           "ronda": "Fecha 9",
           "local": "Huracán",
           "visitante": "Quilmes",
@@ -1060,10 +1060,10 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-09-23T13:00:00-03:00",
+          "fecha": "2026-09-23T12:00:00-03:00",
           "ronda": "Fecha 10",
           "local": "Aldosivi",
           "visitante": "Quilmes",
@@ -1072,10 +1072,10 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-09-30T13:00:00-03:00",
+          "fecha": "2026-09-30T12:00:00-03:00",
           "ronda": "Fecha 11",
           "local": "Quilmes",
           "visitante": "Estudiantes RC",
@@ -1084,10 +1084,10 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-10-06T13:00:00-03:00",
+          "fecha": "2026-10-06T12:00:00-03:00",
           "ronda": "Fecha 12",
           "local": "Defensa y Justicia",
           "visitante": "Quilmes",
@@ -1096,10 +1096,10 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-10-13T13:00:00-03:00",
+          "fecha": "2026-10-13T12:00:00-03:00",
           "ronda": "Fecha 13",
           "local": "Quilmes",
           "visitante": "Newell's Old Boys",
@@ -1108,10 +1108,10 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-10-21T13:00:00-03:00",
+          "fecha": "2026-10-21T12:00:00-03:00",
           "ronda": "Fecha 14",
           "local": "Lanús",
           "visitante": "Quilmes",
@@ -1120,10 +1120,10 @@
           "gv": 1,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-10-29T13:00:00-03:00",
+          "fecha": "2026-10-29T12:00:00-03:00",
           "ronda": "Fecha 15",
           "local": "Quilmes",
           "visitante": "Belgrano",
@@ -1132,10 +1132,10 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-11-04T12:00:00-03:00",
+          "fecha": "2026-11-04T11:00:00-03:00",
           "ronda": "Fecha 16",
           "local": "Deportivo Riestra",
           "visitante": "Quilmes",
@@ -1144,10 +1144,10 @@
           "gv": 4,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-11-10T12:00:00-03:00",
+          "fecha": "2026-11-10T11:00:00-03:00",
           "ronda": "Fecha 17",
           "local": "Quilmes",
           "visitante": "Independiente Rivadavia",
@@ -1156,10 +1156,10 @@
           "gv": 2,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         },
         {
-          "fecha": "2026-11-17T14:00:00-03:00",
+          "fecha": "2026-11-17T13:00:00-03:00",
           "ronda": "Fecha 18",
           "local": "San Martín SJ",
           "visitante": "Quilmes",
@@ -1168,10 +1168,10 @@
           "gv": 0,
           "jugado": true,
           "estado": "Finalizado",
-          "marcadorDesde": "2026-12-31T03:45:32.585Z"
+          "marcadorDesde": "2026-12-31T12:45:30.864Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1616,7 +1616,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1880,7 +1880,7 @@
           "marcadorDesde": "2026-12-08T01:00:42.790Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-03T03:01:00.092Z"
     },
@@ -2078,7 +2078,7 @@
         "categoria": "Caballeros +35",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2300,7 +2300,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2521,7 +2521,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Cuarta"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2744,7 +2744,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2968,7 +2968,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3211,7 +3211,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3453,7 +3453,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3722,7 +3722,7 @@
         "categoria": "Caballeros +75",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-11T20:15:37.319Z"
     },
@@ -3935,7 +3935,7 @@
         "categoria": "Caballeros +40",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4156,7 +4156,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4357,7 +4357,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Tercera"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4553,7 +4553,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Quinta"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4775,7 +4775,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4972,7 +4972,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5182,7 +5182,7 @@
         "categoria": "Caballeros +70",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5357,7 +5357,7 @@
         "categoria": "Caballeros +80",
         "nivel": "Unica"
       },
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -7729,7 +7729,7 @@
         }
       ],
       "partidos": [],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8304,7 +8304,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8797,7 +8797,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9372,7 +9372,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9947,7 +9947,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -10522,7 +10522,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -11097,7 +11097,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:30:41.321Z",
+      "actualizado": "2026-12-31T12:45:30.864Z",
       "desactualizado": false,
       "tablaCambio": null
     }
