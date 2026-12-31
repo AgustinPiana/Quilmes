@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-31T12:15:42.279Z",
+  "generado": "2026-12-31T12:30:41.321Z",
   "secciones": [
     {
       "id": "futbol",
@@ -10,7 +10,7 @@
       "descripcion": "La Primera Nacional es la segunda categoría del fútbol argentino. Juegan 36 equipos repartidos en dos zonas: los ganadores de cada zona se cruzan en una final por el primer ascenso a Primera División y un reducido define el segundo.",
       "fuente": "AFA",
       "tabla": {
-        "nombre": "Zona B",
+        "nombre": "Zona A",
         "columnas": [
           "pts",
           "pj",
@@ -24,254 +24,254 @@
         "filas": [
           {
             "pos": 1,
-            "equipo": "Tristán Suárez",
-            "equipoId": 630,
-            "pts": 64,
-            "pj": 36,
-            "pg": 16,
-            "pe": 16,
-            "pp": 4,
-            "gf": 34,
-            "gc": 16,
-            "dif": 18,
+            "equipo": "Patronato",
+            "equipoId": 869,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 2,
-            "equipo": "Atlanta",
-            "equipoId": 670,
-            "pts": 62,
-            "pj": 36,
-            "pg": 19,
-            "pe": 5,
-            "pp": 12,
-            "gf": 42,
-            "gc": 34,
-            "dif": 8,
+            "equipo": "Chaco For Ever",
+            "equipoId": 853,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 3,
-            "equipo": "Temperley",
-            "equipoId": 682,
-            "pts": 61,
-            "pj": 36,
-            "pg": 16,
-            "pe": 13,
-            "pp": 7,
-            "gf": 43,
-            "gc": 31,
-            "dif": 12,
+            "equipo": "Excursionistas",
+            "equipoId": 689,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 4,
-            "equipo": "Gimnasia (J)",
-            "equipoId": 102,
-            "pts": 58,
-            "pj": 36,
-            "pg": 16,
-            "pe": 10,
-            "pp": 10,
-            "gf": 53,
-            "gc": 49,
-            "dif": 4,
+            "equipo": "Temperley",
+            "equipoId": 682,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 5,
-            "equipo": "Midland",
-            "equipoId": 785,
-            "pts": 55,
-            "pj": 36,
-            "pg": 15,
-            "pe": 10,
-            "pp": 11,
-            "gf": 43,
-            "gc": 29,
-            "dif": 14,
+            "equipo": "Dep. Morón",
+            "equipoId": 679,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 6,
-            "equipo": "Deportivo Maipú",
-            "equipoId": 862,
-            "pts": 52,
-            "pj": 36,
-            "pg": 14,
-            "pe": 10,
-            "pp": 12,
-            "gf": 43,
-            "gc": 34,
-            "dif": 9,
+            "equipo": "All Boys",
+            "equipoId": 668,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 7,
-            "equipo": "Colegiales",
-            "equipoId": 687,
-            "pts": 52,
-            "pj": 36,
-            "pg": 14,
-            "pe": 10,
-            "pp": 12,
-            "gf": 36,
-            "gc": 32,
-            "dif": 4,
+            "equipo": "Almirante Brown",
+            "equipoId": 665,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 8,
-            "equipo": "Gimnasia y Tiro",
-            "equipoId": 865,
-            "pts": 52,
-            "pj": 36,
-            "pg": 14,
-            "pe": 10,
-            "pp": 12,
-            "gf": 37,
-            "gc": 35,
-            "dif": 2,
+            "equipo": "Agropecuario Argentino",
+            "equipoId": 3683,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 9,
-            "equipo": "San Martín (SJ)",
-            "equipoId": 134,
-            "pts": 51,
-            "pj": 36,
-            "pg": 13,
-            "pe": 12,
-            "pp": 11,
-            "gf": 42,
-            "gc": 36,
-            "dif": 6,
+            "equipo": "Central Norte",
+            "equipoId": 1915,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 10,
-            "equipo": "San Martín (T)",
-            "equipoId": 490,
-            "pts": 47,
-            "pj": 36,
-            "pg": 11,
-            "pe": 14,
-            "pp": 11,
-            "gf": 39,
-            "gc": 37,
-            "dif": 2,
+            "equipo": "Mitre (SE)",
+            "equipoId": 1890,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 11,
-            "equipo": "Atlético Rafaela",
-            "equipoId": 99,
-            "pts": 47,
-            "pj": 36,
-            "pg": 12,
-            "pe": 11,
-            "pp": 13,
-            "gf": 29,
-            "gc": 35,
-            "dif": -6,
-            "esQuilmes": false
+            "equipo": "Quilmes",
+            "equipoId": 15,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
+            "esQuilmes": true
           },
           {
             "pos": 12,
-            "equipo": "Agropecuario Argentino",
-            "equipoId": 3683,
-            "pts": 46,
-            "pj": 36,
-            "pg": 12,
-            "pe": 10,
-            "pp": 14,
-            "gf": 31,
-            "gc": 39,
-            "dif": -8,
+            "equipo": "Racing (Cba)",
+            "equipoId": 141,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 13,
-            "equipo": "Quilmes",
-            "equipoId": 15,
-            "pts": 45,
-            "pj": 36,
-            "pg": 12,
-            "pe": 9,
-            "pp": 15,
-            "gf": 33,
-            "gc": 30,
-            "dif": 3,
-            "esQuilmes": true
+            "equipo": "San Martín (SJ)",
+            "equipoId": 134,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
+            "esQuilmes": false
           },
           {
             "pos": 14,
-            "equipo": "Chacarita",
-            "equipoId": 127,
-            "pts": 42,
-            "pj": 36,
-            "pg": 12,
-            "pe": 6,
-            "pp": 18,
-            "gf": 29,
-            "gc": 35,
-            "dif": -6,
+            "equipo": "Ferro",
+            "equipoId": 131,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 15,
-            "equipo": "Almagro",
-            "equipoId": 1,
-            "pts": 42,
-            "pj": 36,
-            "pg": 11,
-            "pe": 9,
-            "pp": 16,
-            "gf": 33,
-            "gc": 44,
-            "dif": -11,
+            "equipo": "Aldosivi",
+            "equipoId": 122,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 16,
-            "equipo": "Patronato",
-            "equipoId": 869,
-            "pts": 38,
-            "pj": 36,
-            "pg": 7,
-            "pe": 17,
-            "pp": 12,
-            "gf": 29,
-            "gc": 35,
-            "dif": -6,
+            "equipo": "Gimnasia (J)",
+            "equipoId": 102,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 17,
-            "equipo": "Nueva Chicago",
-            "equipoId": 128,
-            "pts": 37,
-            "pj": 36,
-            "pg": 9,
-            "pe": 10,
-            "pp": 17,
-            "gf": 25,
-            "gc": 36,
-            "dif": -11,
+            "equipo": "Arsenal",
+            "equipoId": 3,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           },
           {
             "pos": 18,
-            "equipo": "Güemes (SE)",
-            "equipoId": 1489,
-            "pts": 27,
-            "pj": 36,
-            "pg": 6,
-            "pe": 9,
-            "pp": 21,
-            "gf": 28,
-            "gc": 62,
-            "dif": -34,
+            "equipo": "Almagro",
+            "equipoId": 1,
+            "pts": 0,
+            "pj": 0,
+            "pg": 0,
+            "pe": 0,
+            "pp": 0,
+            "gf": 0,
+            "gc": 0,
+            "dif": 0,
             "esQuilmes": false
           }
         ]
@@ -674,9 +674,9 @@
           "estado": "Sábado"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
-      "tablaCambio": null
+      "tablaCambio": "2026-12-31T12:30:41.321Z"
     },
     {
       "id": "futbol-reserva",
@@ -1171,7 +1171,7 @@
           "marcadorDesde": "2026-12-31T03:45:32.585Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1616,7 +1616,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -1880,7 +1880,7 @@
           "marcadorDesde": "2026-12-08T01:00:42.790Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-03T03:01:00.092Z"
     },
@@ -2078,7 +2078,7 @@
         "categoria": "Caballeros +35",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2300,7 +2300,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2521,7 +2521,7 @@
         "categoria": "Caballeros +45",
         "nivel": "Cuarta"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2744,7 +2744,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -2968,7 +2968,7 @@
         "categoria": "Caballeros +55",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3211,7 +3211,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3453,7 +3453,7 @@
         "categoria": "Caballeros +65",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -3722,7 +3722,7 @@
         "categoria": "Caballeros +75",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": "2026-12-11T20:15:37.319Z"
     },
@@ -3935,7 +3935,7 @@
         "categoria": "Caballeros +40",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4156,7 +4156,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Intermedia"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4357,7 +4357,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Tercera"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4553,7 +4553,7 @@
         "categoria": "Caballeros +50",
         "nivel": "Quinta"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4775,7 +4775,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Primera"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -4972,7 +4972,7 @@
         "categoria": "Caballeros +60",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5182,7 +5182,7 @@
         "categoria": "Caballeros +70",
         "nivel": "Segunda"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -5357,7 +5357,7 @@
         "categoria": "Caballeros +80",
         "nivel": "Unica"
       },
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -7729,7 +7729,7 @@
         }
       ],
       "partidos": [],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8304,7 +8304,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -8797,7 +8797,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9372,7 +9372,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -9947,7 +9947,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -10522,7 +10522,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     },
@@ -11097,7 +11097,7 @@
           "marcadorDesde": "2026-12-04T16:15:28.605Z"
         }
       ],
-      "actualizado": "2026-12-31T12:15:42.279Z",
+      "actualizado": "2026-12-31T12:30:41.321Z",
       "desactualizado": false,
       "tablaCambio": null
     }
